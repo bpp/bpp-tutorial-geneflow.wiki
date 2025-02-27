@@ -3,7 +3,7 @@ So far we have seen how to estimate phylogenies in a Maximum Likelihood and Baye
 
 
 <p align="center">
-  <img width="700" src="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/ConcatVsSpecies.jpg">
+  <img width="700" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/ConcatVsSpecies.jpg">
 </p>
 
 Schematic of the concatenation and coalescent paradigms in phylogenetics. 
@@ -16,6 +16,6 @@ On the right are depicted so-called two-step species tree methods, in which gene
 
 _Figure and caption (edited) from [Liu et al., 2015](https://nyaspubs.onlinelibrary.wiley.com/doi/full/10.1111/nyas.12747)_
 
-#### Next: [Species Tree Inference with Astral](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-Tree-inference-with-Astral)
+#### Next: [Species Tree Inference with Astral](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Species-Tree-inference-with-Astral)
 
-[Species Tree Inference with Astral](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-Tree-inference-with-Astral) | [BPP assumptions](https://github.com/Pas-Kapli/phylophysalia2023/wiki/BPP-assumptions-models-and-input-files) | [BPP control file](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Control-file-format-and-options) | [Species Tree Inference with BPP](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-tree-inference-(Baobab-dataset)) | [Parameter Estimation with BPP](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Parameter-estimation-under-the-MSC-(Baobab-dataset)) 
+[Species Tree Inference with Astral](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Species-Tree-inference-with-Astral) | [BPP assumptions](https://github.com/bpp/bpp-tutorial-geneflow/wiki/BPP-assumptions-models-and-input-files) | [BPP control file](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Control-file-format-and-options) | [Species Tree Inference with BPP](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Species-tree-inference-(Baobab-dataset)) | [Parameter Estimation with BPP](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Parameter-estimation-under-the-MSC-(Baobab-dataset)) 

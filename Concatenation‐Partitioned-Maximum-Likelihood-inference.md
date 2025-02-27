@@ -40,20 +40,20 @@ There are three common ways to estimate branch lengths (sometimes called branch 
 **linked `-p`**: all partitions share a common set of (global) branch lengths. This is the simplest model with the fewest parameters (#branches). However, it is often considered too unrealistic, since it is known that genes (or genome regions) evolve at different speeds.
 
 <p align="center">
-  <img width="350" src="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/linked.png">
+  <img width="350" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/linked.png">
 </p>
 
 **scaled (proportional) `-spp`**: a global set of branch lengths is estimated like in linked mode, but each partition has an individual scaling factor; per-partition branch lengths are obtained by multiplying the global branch lengths with these individual scalers. This approach is a compromise that allows to model distinct evolutionary rates across partitions while introducing only a moderate number of free parameters (#branches + #partitions).
 
 
 <p align="center">
-  <img width="350" src="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/proportional.png">
+  <img width="350" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/proportional.png">
 </p>
 
 **unlinked `-sp`**: each partition has its own, independent set of branch lengths. This model allows for the highest flexibility, but it also introduces a huge number of free parameters (#branches * #partitions), which makes it prone to overfitting.
 
 <p align="center">
-  <img width="350" src="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/unlinked.png">
+  <img width="350" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/unlinked.png">
 </p>
 
 For closely related taxa it might make sense to use the `linked` option while for more divergent taxa the `proportional` and `unlinked` would be more sensible. The default option in `raxml-ng` is the `proportional` which works well in most cases and would be the most sensible choice for the example dataset.
@@ -63,14 +63,14 @@ For closely related taxa it might make sense to use the `linked` option while fo
 iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -m GTR+G -pre iqtree-T5 -b 100
 
 # Or download the resulting files: 
-wget https://github.com/Pas-Kapli/phylophysalia2023/raw/refs/heads/main/first-day/concat-iqtree-gtr.tar.gz
+wget https://github.com/bpp/bpp-tutorial-geneflow/raw/refs/heads/main/first-day/concat-iqtree-gtr.tar.gz
 tar -xvzf concat-iqtree-gtr.tar.gz
 
 # IQtree command for running under the best fitting model per partition 
 iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -pre iqtree-T6 -b 100 -m TEST
 
 # Or download the resulting files: 
-wget https://github.com/Pas-Kapli/phylophysalia2023/raw/refs/heads/main/first-day/concat-iqtree-model-sel.tar.gz
+wget https://github.com/bpp/bpp-tutorial-geneflow/raw/refs/heads/main/first-day/concat-iqtree-model-sel.tar.gz
 tar -xvzf concat-iqtree-model-sel.tar.gz
 
 # RAxML-ng command:
@@ -85,7 +85,7 @@ raxml-ng --all --msa concatenated.fas --model concatenated.fas.partitions --bs-t
 ```bash
 #Download the published tree:
 cd ../phylo
-wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/first-day/figa-topology.tre
+wget https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/first-day/figa-topology.tre
 iqtree2 -rf figa-topology.tre concat-iqtree-gtr/iqtree-T5.treefile
 ```
 
@@ -100,7 +100,7 @@ cat ../../phylo/all-GTR/*treefile > gene_trees-gtr.nwk
 iqtree2 -t ../concat-iqtree-gtr/iqtree-T5.contree --gcf gene_trees-gtr.nwk --prefix concord
 ```
 
-[Dataset](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset) | [Alignment](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Maximum-Likelihood-Gene-Tree-Inference) | [Concatenation ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
+[Dataset](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Dataset) | [Alignment](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Maximum-Likelihood-Gene-Tree-Inference) | [Concatenation ML Inference](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
 
 
 # OPTIONAL PART
@@ -152,4 +152,4 @@ It will automatically determine the "reasonable" number of threads based on the 
 
 Try alternative parallelization schemes to test whether it will run faster.
 
-[Dataset](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset) | [Alignment](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Maximum-Likelihood-Gene-Tree-Inference) | [Concatenation ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
+[Dataset](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Dataset) | [Alignment](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Maximum-Likelihood-Gene-Tree-Inference) | [Concatenation ML Inference](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)

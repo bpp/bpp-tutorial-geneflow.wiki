@@ -1,13 +1,13 @@
 [Astral](https://github.com/smirarab/ASTRAL) is species tree inference program that takes as input a set of pre-computed unrooted gene-trees. Astral is statistically consistent under the multi-species coalescent model and it is therefore often used as an alternative to the concatenation approach for assessing whether the case under study might be affected by the Anomaly Zone. 
 
-Download the [data](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-tree-inference-(Baobab-dataset)#dataset):
+Download the [data](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Species-tree-inference-(Baobab-dataset)#dataset):
 
 ```bash
 mkdir baobap-astral
 cd baobap-astral
 
 #Download the data in the new folder
-wget https://github.com/Pas-Kapli/phylophysalia2023/raw/main/data/baobap-loci.tar.gz
+wget https://github.com/bpp/bpp-tutorial-geneflow/raw/main/data/baobap-loci.tar.gz
 tar -xvzf baobap-loci.tar.gz
 rm baobap-loci.tar.gz
 ```
@@ -16,7 +16,7 @@ Astral runs in two steps:
 
 ## **Step 1:** Estimation of the gene-trees. 
 
-We saw how to do that on the [first day](https://github.com/Pas-Kapli/phylophysalia2023/wiki/First-Day) of the workshop:
+We saw how to do that on the [first day](https://github.com/bpp/bpp-tutorial-geneflow/wiki/First-Day) of the workshop:
 
 ```bash
 # This will take about 2 minutes
@@ -33,7 +33,7 @@ mv baobap-mltrees.txt species-tree
 cd species-tree
 
 #Or download the file with the trees in the "species-tree" folder if you prefer:
-wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/data/baobap-mltrees.txt
+wget https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/data/baobap-mltrees.txt
 ```
 
 ## **Step 2:** Tree inference with astral.
@@ -60,7 +60,7 @@ Smic:Smi165
 
 Download it as follows:
 ```bash
-wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/data/baobab.Astral.map.txt
+wget https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/data/baobab.Astral.map.txt
 ```
 
 ### Running Astral
@@ -83,9 +83,9 @@ They are sensible only for internal branches and those terminal branches that co
 ### Support values
 Branch support values measure the support for a quadripartition (the four clusters around a branch) and not the bipartition, as is commonly done.
 
-**Q: is your Astral tree compatible with the tree [here](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-tree-inference-(Baobab-dataset)#dataset)**
+**Q: is your Astral tree compatible with the tree [here](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Species-tree-inference-(Baobab-dataset)#dataset)**
 
 
-#### Next: [BPP assumptions](https://github.com/Pas-Kapli/phylophysalia2023/wiki/BPP-assumptions-models-and-input-files)
+#### Next: [BPP assumptions](https://github.com/bpp/bpp-tutorial-geneflow/wiki/BPP-assumptions-models-and-input-files)
 
-[Species Tree Inference with Astral](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-Tree-inference-with-Astral) | [BPP assumptions](https://github.com/Pas-Kapli/phylophysalia2023/wiki/BPP-assumptions-models-and-input-files) | [BPP control file](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Control-file-format-and-options) | [Species Tree Inference with BPP](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-tree-inference-(Baobab-dataset)) | [Parameter Estimation with BPP](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Parameter-estimation-under-the-MSC-(Baobab-dataset)) 
+[Species Tree Inference with Astral](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Species-Tree-inference-with-Astral) | [BPP assumptions](https://github.com/bpp/bpp-tutorial-geneflow/wiki/BPP-assumptions-models-and-input-files) | [BPP control file](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Control-file-format-and-options) | [Species Tree Inference with BPP](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Species-tree-inference-(Baobab-dataset)) | [Parameter Estimation with BPP](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Parameter-estimation-under-the-MSC-(Baobab-dataset)) 

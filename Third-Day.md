@@ -1,7 +1,7 @@
-## [Concatenation vs. Species Tree methods](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation-vs.-Species-Trees)
+## [Concatenation vs. Species Tree methods](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Concatenation-vs.-Species-Trees)
 
 
-## [Species tree inference with Astral (Baobab dataset)](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-Tree-inference-with-Astral)
+## [Species tree inference with Astral (Baobab dataset)](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Species-Tree-inference-with-Astral)
 
 ## Species tree inference with BPP
 

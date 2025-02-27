@@ -7,7 +7,7 @@ There have been several attempts to unravel the relationships among the lacertid
 For our tutorial, we will use a subset of the most recent publication on the Lacertini relationships by [Garcia-Porta et al, 2019](https://www.nature.com/articles/s41467-019-11943-x). In this study, they performed RNA-seq and identified orthologous sequences based on a previously compiled set of markers across vertebrates. 
 
 <p align="center">
-  <img width="350" src="https://github.com/Pas-Kapli/phylophysalia2023/blob/9f007995c7283a619590b072804e05e919b790ec/lacertidae.png">
+  <img width="350" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/9f007995c7283a619590b072804e05e919b790ec/lacertidae.png">
 </p>
 
 The total amount of loci was 6269 and the relevant phylogeny is shown in the Figure above in panel a. 
@@ -16,7 +16,7 @@ For practical reasons, we will use a subset of 50 loci for 20 samples correspond
 ## What makes a phylogeny difficult?
 
 <p align="center">
-  <img width="600" src="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/challenge.png">
+  <img width="600" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/challenge.png">
 </p>
 
 * Short time among speciation events (limited phylogenetic signal, incomplete lineage sorting, hybridization)
@@ -34,7 +34,7 @@ mkdir data alignments concatenation phylo filtered_alignments
 
 # Enter the "data" folder and download the compressed fasta files and uncompress
 cd data 
-wget https://github.com/Pas-Kapli/phylophysalia2023/raw/refs/heads/main/first-day/fasta-files.tar.gz
+wget https://github.com/bpp/bpp-tutorial-geneflow/raw/refs/heads/main/first-day/fasta-files.tar.gz
 tar -xvzf fasta-files.tar.gz
 rm fasta-files.tar.gz
 ```
@@ -49,7 +49,7 @@ You will notice that the sequences are not aligned! We need to align them before
 Type `:q` to exit the alan viewer.
 
 
-Next, [alignment and alignment filtering](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment)
+Next, [alignment and alignment filtering](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Alignment)
 
 
-[Dataset](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset) | [Alignment](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Maximum-Likelihood-Gene-Tree-Inference) | [Concatenation ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
+[Dataset](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Dataset) | [Alignment](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Maximum-Likelihood-Gene-Tree-Inference) | [Concatenation ML Inference](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)

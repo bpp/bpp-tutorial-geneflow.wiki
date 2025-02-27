@@ -14,7 +14,7 @@ SampleName5  SpeciesName
 ```
 The delimiter between `SampleName` and `SpeciesName` may be space(s), tab(s) or a mixture of the two characters. 
 
-See the [Imap file](https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/data/baobab.map.txt) for the Baobab dataset.
+See the [Imap file](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/data/baobab.map.txt) for the Baobab dataset.
 
 
 ## Sequence file
@@ -58,7 +58,7 @@ Omitting sequence labels also constitutes a valid format:
 .
 .
 ```
-See an example [sequence file](https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/data/baobab.reduced.2.txt) consisting of two loci for the Baobab dataset.
+See an example [sequence file](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/data/baobab.reduced.2.txt) consisting of two loci for the Baobab dataset.
 
 ## Control file
 
@@ -157,7 +157,7 @@ Inverse-Gamma is used by default if the distribution is not specified (e.g. thet
 
 In our demo, we use a diffuse prior by setting the shape $a=2$, and we adjust the rate parameter ($b$) to reflect the mean ($a/b$).
 
-![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/plot-prior.png)
+![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/plot-prior.png)
 
 You can use for example R to visualize the distributions and to calculate the 95% prior interval:
 
@@ -180,6 +180,6 @@ qinvgamma(c(0.025, 0.975), a, b)   # calculates the 95% interval
 
 Small $\alpha$ values (e.g. 2,3) represent diffuse priors while larger values like 10,20,100 represent informative priors.
 
-#### Next: [Species Tree Inference with BPP](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-tree-inference-(Baobab-dataset))
+#### Next: [Species Tree Inference with BPP](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Species-tree-inference-(Baobab-dataset))
 
-[Species Tree Inference with Astral](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-Tree-inference-with-Astral) | [BPP assumptions](https://github.com/Pas-Kapli/phylophysalia2023/wiki/BPP-assumptions-models-and-input-files) | [BPP control file](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Control-file-format-and-options) | [Species Tree Inference with BPP](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-tree-inference-(Baobab-dataset)) | [Parameter Estimation with BPP](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Parameter-estimation-under-the-MSC-(Baobab-dataset)) 
+[Species Tree Inference with Astral](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Species-Tree-inference-with-Astral) | [BPP assumptions](https://github.com/bpp/bpp-tutorial-geneflow/wiki/BPP-assumptions-models-and-input-files) | [BPP control file](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Control-file-format-and-options) | [Species Tree Inference with BPP](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Species-tree-inference-(Baobab-dataset)) | [Parameter Estimation with BPP](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Parameter-estimation-under-the-MSC-(Baobab-dataset)) 

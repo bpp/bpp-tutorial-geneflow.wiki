@@ -1,6 +1,6 @@
 In this demo we will infer the parameters for the MSC-I model with the following topology using the Baobabs dataset.
 
-![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/baobab-msci.png)
+![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/baobab-msci.png)
 
 Connect to Amazon cloud with your username and .pem file. Make sure you have changed the permission of the .pem file before connecting.
 ```bash
@@ -39,7 +39,7 @@ mkdir -p DAY-4/BPP/A00/r{1,2}
 
 # download and extract data files
 cd DAY-4
-wget https://github.com/Pas-Kapli/phylophysalia2023/raw/main/data/baobab.tar.gz
+wget https://github.com/bpp/bpp-tutorial-geneflow/raw/main/data/baobab.tar.gz
 tar zxvf baobab.tar.gz
 rm baobab.tar.gz
 
@@ -130,7 +130,7 @@ betaprior = alpha beta
 ```
 where `alpha` and `beta` describe the Beta distribution $Beta(\alpha,\beta)$. Below are some examples of a Beta distribution, and an Inverse Gamma distribution which we used to assign a prior on taus and thetas.
 
-![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/plot-prior-beta-ig.png)
+![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/plot-prior-beta-ig.png)
 
 We typically use `betaprior = 1 1` which is equivalent to a uniform distribution.
 
@@ -168,7 +168,7 @@ Typically, we need to make at least two runs in order to check for convergence. 
 ***
 
 The first part of the output is similar to the [output of the A00 run for the MSC model](Parameter-estimation-under-the-MSC-(Baobab-dataset)#output-screen). In addition, it includes a table detailing the node relationships within the species tree, as well as information on nodes participating in hybridization or introgression events.
-See a sample [output file](https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/out-long/out.long.A00.msci.r1.txt) for the MSC-I analysis.
+See a sample [output file](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/output/out-long/out.long.A00.msci.r1.txt) for the MSC-I analysis.
 
 ```
 Analysis started at: Tue Dec  3 14:49:45 2024
@@ -657,15 +657,15 @@ Species tree network with taus and thetas:
   </tr>
 </table>
 
-![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/baobab-msci-final.png)
+![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/baobab-msci-final.png)
 
 ## Convergence
 
-Try completing 2 runs and analyze convergence. A helpful tool is [Tracer](https://github.com/beast-dev/tracer), but BPP provides some helpful summary statistics too. Here, we provide a python script ([scatter-params.py](https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/scripts/scatter-params.py)) to help plot posteriors for theta and tau parameters. If we are satisfied, we can use one MCMC analysis from BPP or combine them to report parameter estimates. The plotting script can be executed from the command line with
+Try completing 2 runs and analyze convergence. A helpful tool is [Tracer](https://github.com/beast-dev/tracer), but BPP provides some helpful summary statistics too. Here, we provide a python script ([scatter-params.py](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/scripts/scatter-params.py)) to help plot posteriors for theta and tau parameters. If we are satisfied, we can use one MCMC analysis from BPP or combine them to report parameter estimates. The plotting script can be executed from the command line with
 
 ```bash
 # download script
-wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/scripts/scatter-params.py
+wget https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/scripts/scatter-params.py
 
 # add execute permissions
 chmod +x scatter-params.py
@@ -676,11 +676,11 @@ chmod +x scatter-params.py
 
 The script will produce three plots, one for thetas (`thetas.pdf`), one for taus (`taus.pdf`) and one for phis (`phis.pdf`).
 
-![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/fourth-day/output/thetas-short.png)
+![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/fourth-day/output/thetas-short.png)
 
 The below plot shows a longer run
 
-![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/fourth-day/output/thetas-long.png)
+![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/fourth-day/output/thetas-long.png)
 
 
 ## Sample result files
@@ -694,10 +694,10 @@ Below are some results from our runs.
   <td><b>Output</b></td><td><b>Tarball</b></td><td><b>Output</b></td><td><b>Tarball</b></td>
 </tr>
 <tr>
-  <td>1</td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/out-long/out.long.A00.msci.r1.txt">out.long.A00.msci.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/tgz/MSCI-long-r1.tar.gz">MSCI-long.r1.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/out-short/out.short.A00.msci.r1.txt">out.short.A00.msci.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/tgz/MSCI-short-r1.tar.gz">MSCI-short-r1.tar.gz</a></td>
+  <td>1</td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/output/out-long/out.long.A00.msci.r1.txt">out.long.A00.msci.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/output/tgz/MSCI-long-r1.tar.gz">MSCI-long.r1.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/output/out-short/out.short.A00.msci.r1.txt">out.short.A00.msci.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/output/tgz/MSCI-short-r1.tar.gz">MSCI-short-r1.tar.gz</a></td>
 </tr>
 <tr>
-  <td>2</td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/out-long/out.long.A00.msci.r2.txt">out.long.A00.msci.r2.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/tgz/MSCI-long-r2.tar.gz">MSCI-long-r2.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/out-short/out.short.A00.msci.r2.txt">out.short.msci.A00.r2.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/tgz/MSCI-short-r2.tar.gz">MSCI-short-r2.tar.gz</a></td>
+  <td>2</td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/output/out-long/out.long.A00.msci.r2.txt">out.long.A00.msci.r2.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/output/tgz/MSCI-long-r2.tar.gz">MSCI-long-r2.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/output/out-short/out.short.A00.msci.r2.txt">out.short.msci.A00.r2.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/output/tgz/MSCI-short-r2.tar.gz">MSCI-short-r2.tar.gz</a></td>
 </tr>
 
 </table>

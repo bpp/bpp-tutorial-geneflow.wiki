@@ -67,7 +67,7 @@ mv *mafft ../alignments
 cd ../alignments
 
 # Download the alignments if you prefer:
-# wget -cO - https://github.com/Pas-Kapli/phylophysalia2023/raw/main/first-day/alignments.tar.gz?raw=true > alignments.tar.gz
+# wget -cO - https://github.com/bpp/bpp-tutorial-geneflow/raw/main/first-day/alignments.tar.gz?raw=true > alignments.tar.gz
 # tar -xvzf alignments.tar.gz
 # rm alignments.tar.gz
 ```
@@ -90,7 +90,7 @@ We will use a custom python script for a very mild trimming approach that aims t
 Go to the "filtered_alignments" folder and download the `filtering.py`
 ```bash
 cd ../filtered_alignments
-wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/refs/heads/main/first-day/filtering.py
+wget https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/refs/heads/main/first-day/filtering.py
 chmod +x filtering.py
 ```
 
@@ -110,6 +110,6 @@ mv filtering.py ../
 
 ## **Q: How many loci and sequences were removed?**
 
-Next, [Gene Tree reconstruction with Maximum Likelihood](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Gene-tree-Maximum-Likelihood-inference)
+Next, [Gene Tree reconstruction with Maximum Likelihood](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Gene-tree-Maximum-Likelihood-inference)
 
-[Dataset](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Dataset) | [Alignment](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Maximum-Likelihood-Gene-Tree-Inference) | [Concatenation ML Inference](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
+[Dataset](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Dataset) | [Alignment](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Maximum-Likelihood-Gene-Tree-Inference) | [Concatenation ML Inference](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)

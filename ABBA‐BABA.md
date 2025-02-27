@@ -3,7 +3,7 @@ The **D statistic** (commonly referred to as **ABBA-BABA**) is a genome scan met
 The test assumes that any incongruence between the species tree and a gene tree can be due to Incomplete lineage sorting (ILS) or gene flow. It works with two sister species (1,2) a possible source (species 3) and an outgroup (species 4)
 
 <p align="center">
-  <img width="700" src="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/ABBA-BABA-jody.png">
+  <img width="700" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/ABBA-BABA-jody.png">
 </p>
 
 _figure from [Sousa and Hey, 2013](https://www.nature.com/articles/nrg3446)_
@@ -42,7 +42,7 @@ mkdir -p DAY-4/
 
 # download and extract data files
 cd ~/DAY-4
-wget https://github.com/Pas-Kapli/phylophysalia2023/raw/main/data/baobab.tar.gz
+wget https://github.com/bpp/bpp-tutorial-geneflow/raw/main/data/baobab.tar.gz
 tar zxvf baobab.tar.gz
 rm baobab.tar.gz
 

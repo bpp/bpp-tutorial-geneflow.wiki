@@ -2,7 +2,7 @@
 
 For the purpose of this tutorial, our dataset is a subset of baobabs (*Adansonia*) from [Karimi et al. (2020)](https://academic.oup.com/sysbio/article/69/3/462/5613901). In the original study they targeted 380 nuclear loci via hybrid enrichment but for practical reasons we will use a subset of 50 loci.
 
-<img src="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/Karimi2020-Fig2.png" width="900">
+<img src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/Karimi2020-Fig2.png" width="900">
 
 As an **outgroup** we use *Scleronema micranthaum*. Below is the subset of species along with the number of individuals. The dataset consists of 100 loci.
 
@@ -83,7 +83,7 @@ mkdir -p DAY-3/BPP/A01/r{1,2}
 
 # download and extract data files
 cd DAY-3
-wget https://github.com/Pas-Kapli/phylophysalia2023/raw/main/data/baobab.tar.gz
+wget https://github.com/bpp/bpp-tutorial-geneflow/raw/main/data/baobab.tar.gz
 tar zxvf baobab.tar.gz
 rm baobab.tar.gz
 
@@ -156,7 +156,7 @@ where `JOBNAME` is the label provided in the `jobname` control file option.
 
 ## Output screen
 
-The output displayed on the screen is also saved in a file named according to the `jobname` option specified in the control file, with a `.txt` extension. For instance, if `jobname = long-run`, the output file will be named `long-run.txt`. See a sample [output file](https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out.baobab.A01.txt) for the Baobab dataset.
+The output displayed on the screen is also saved in a file named according to the `jobname` option specified in the control file, with a `.txt` extension. For instance, if `jobname = long-run`, the output file will be named `long-run.txt`. See a sample [output file](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/out.baobab.A01.txt) for the Baobab dataset.
 
 **The first part of the output summarizes the input data**. In particular there is a short description of the data for each locus, followed by the alignments in compressed form : i.e. sites with the same likelihood according to the specified substitution model are collapsed into a single site and a weight (number of times observed) is set for each such cluster of sites.
 
@@ -380,14 +380,14 @@ The two best trees differ on the placement of Agre and are illustrated below:
     37879  0.37879  0.37879 (((Adig, (Agra, (Amad, Arub))), Agre), Smic);
     36816  0.36816  0.74694 (((Adig, Agre), (Agra, (Amad, Arub))), Smic);
 ```
-![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/baobab-A01.png)
+![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/baobab-A01.png)
 
 The red annotations indicate the differences between the two trees.
 
 **Part (B) shows the best splits in the sample of trees** along with their posterior probabilities. Each split, often referred to as a *bipartition*, is defined by a specific branch in the tree. Removing this branch divides the tree into two distinct components or subgraphs, thereby partitioning the taxa into two distinct sets.
 The figure below illustrates the concept of bipartitions (or splits):
  
-![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/tree-5-bipart.png)
+![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/tree-5-bipart.png)
 
 
 Back to the BPP output. There are three columns:
@@ -427,19 +427,19 @@ Below are some results from our runs.
   <td><b>Output</b></td><td><b>Tarball</b></td><td><b>Output</b></td><td><b>Tarball</b></td>
 </tr>
 <tr>
-  <td>1</td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-long/out.long.A01.r1.txt">out.long.A01.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A01.long.r1.tar.gz">A01.long.r1.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-short/out.short.A01.r1.txt">out.short.A01.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A01.short.r1.tar.gz">A01.short.r1.tar.gz</a></td>
+  <td>1</td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/out-long/out.long.A01.r1.txt">out.long.A01.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/tgz/A01.long.r1.tar.gz">A01.long.r1.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/out-short/out.short.A01.r1.txt">out.short.A01.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/tgz/A01.short.r1.tar.gz">A01.short.r1.tar.gz</a></td>
 </tr>
 <tr>
-  <td>2</td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-long/out.long.A01.r2.txt">out.long.A01.r2.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A01.long.r2.tar.gz">A01.long.r2.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-short/out.short.A01.r2.txt">out.short.A01.r2.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A01.short.r2.tar.gz">A01.short.r2.tar.gz</a></td>
+  <td>2</td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/out-long/out.long.A01.r2.txt">out.long.A01.r2.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/tgz/A01.long.r2.tar.gz">A01.long.r2.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/out-short/out.short.A01.r2.txt">out.short.A01.r2.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/tgz/A01.short.r2.tar.gz">A01.short.r2.tar.gz</a></td>
 </tr>
 <tr>
-  <td>3</td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-long/out.long.A01.r3.txt">out.long.A01.r3.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A01.long.r3.tar.gz">A01.long.r3.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-short/out.short.A01.r3.txt">out.short.A01.r3.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A01.short.r3.tar.gz">A01.short.r3.tar.gz</a></td>
+  <td>3</td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/out-long/out.long.A01.r3.txt">out.long.A01.r3.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/tgz/A01.long.r3.tar.gz">A01.long.r3.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/out-short/out.short.A01.r3.txt">out.short.A01.r3.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/tgz/A01.short.r3.tar.gz">A01.short.r3.tar.gz</a></td>
 </tr>
 <tr>
-  <td>4</td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-long/out.long.A01.r4.txt">out.long.A01.r4.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A01.long.r4.tar.gz">A01.long.r4.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-short/out.short.A01.r4.txt">out.short.A01.r4.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A01.short.r4.tar.gz">A01.short.r4.tar.gz</a></td>
+  <td>4</td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/out-long/out.long.A01.r4.txt">out.long.A01.r4.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/tgz/A01.long.r4.tar.gz">A01.long.r4.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/out-short/out.short.A01.r4.txt">out.short.A01.r4.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/tgz/A01.short.r4.tar.gz">A01.short.r4.tar.gz</a></td>
 </tr>
 
 </table>
 
-#### Next: [Parameter Estimation with BPP](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Parameter-estimation-under-the-MSC-(Baobab-dataset)) 
-[Species Tree Inference with Astral](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-Tree-inference-with-Astral) | [BPP assumptions](https://github.com/Pas-Kapli/phylophysalia2023/wiki/BPP-assumptions-models-and-input-files) | [BPP control file](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Control-file-format-and-options) | [Species Tree Inference with BPP](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Species-tree-inference-(Baobab-dataset)) | [Parameter Estimation with BPP](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Parameter-estimation-under-the-MSC-(Baobab-dataset)) 
+#### Next: [Parameter Estimation with BPP](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Parameter-estimation-under-the-MSC-(Baobab-dataset)) 
+[Species Tree Inference with Astral](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Species-Tree-inference-with-Astral) | [BPP assumptions](https://github.com/bpp/bpp-tutorial-geneflow/wiki/BPP-assumptions-models-and-input-files) | [BPP control file](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Control-file-format-and-options) | [Species Tree Inference with BPP](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Species-tree-inference-(Baobab-dataset)) | [Parameter Estimation with BPP](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Parameter-estimation-under-the-MSC-(Baobab-dataset)) 

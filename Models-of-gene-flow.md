@@ -5,7 +5,7 @@ BPP implements two models of gene flow, the **mutlispecies coalescent with intro
 The MSC-I model allows episodic (one-off) introgression between species or populations. At the moment only the A00 analysis is available. In other words, the user has to specify the number of introgression events, their direction, and the populations involved. The program will then estimate the parameters in the MSC-I model using MCMC. We are working on implementing MCMC moves that change the MSC-I model.
 The four types of MSC-I models that are implemented are illustrated in the figure below.
 
-![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/msci-models-0.png)
+![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/msci-models-0.png)
 
 * In model (a), two parental species *SH* and *TH* merge to form a hybrid species *H*, at time *&tau;<sub>H</sub>*
 * In model (b), there is introgression from species *RSA* to species *THC* at time &tau;<sub>H</sub> = &tau;<sub>S</sub>, with introgression probability &phi;.
@@ -16,7 +16,7 @@ The MSC-I model involves three types of parameters: the **species divergence or 
 
 The following illustration shows an example of an MSC-I model with one embedded gene tree.
 
-![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/msci-example.png)
+![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/msci-example.png)
 
 ### Specifying an MSC-I model
 
@@ -81,7 +81,7 @@ Model D: ((A,Y)X, (B,X)Y)R;
 ```
 
 ### Alternative way to specify MSCI models (example)
-![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/tree-msci-binary.png)
+![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/tree-msci-binary.png)
 
 The idea is to re-write the MSC-I model as a "binary tree" so that each edge in the MSC-I model appears once in its binary form. Nodes corresponding to hybridization or introgression events are end-points for two edges and thus appear twice in the binary tree: once as a binary node, and once as an unary node.
 The newick notation of the "binary tree" corresponds to the MSC-I model.
@@ -105,7 +105,7 @@ We use the same control file as for the A00 MSC analyses with the following two 
 
 In contrast to the MSC-I model, the MSC-M model (or isolation-with-migration model) allows for continuous migration between populations or species. The following figure illustrates the differences between the MSC-I and the MSC-M model in terms of model specification, parameters and the embedded gene trees.
 
-![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/msci-mscm.png)
+![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/msci-mscm.png)
 
 From left to right: (a) MSC-I model, (b) MSC-M model, (c) MSC-I model from (a) with an embedded gene tree, (d) MSC-M model from (b) with embedded gene tree.
 

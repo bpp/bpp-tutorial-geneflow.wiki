@@ -1,6 +1,6 @@
 **Detailed instructions on installing BPP are available on the [GitHub site](https://github.com/bpp/bpp)**.
 
-For this tutorial we will use **BPP v4.8.2**. You can either [compile BPP from source](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Installation#compiling-bpp-from-source), or [download a pre-compiled binary distribution](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Installation#pre-compiled-bpp-binaries):
+For this tutorial we will use **BPP v4.8.2**. You can either [compile BPP from source](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Installation#compiling-bpp-from-source), or [download a pre-compiled binary distribution](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Installation#pre-compiled-bpp-binaries):
 
 ***
 
@@ -122,7 +122,7 @@ rm bpp-4.8.2-linux-x86_64.tar.gz
 
 ```bash
 cd
-wget https://github.com/Pas-Kapli/phylophysalia2023/raw/main/data/baobab.tar.gz
+wget https://github.com/bpp/bpp-tutorial-geneflow/raw/main/data/baobab.tar.gz
 tar zxvf baobab.tar.gz
 rm baobab.tar.gz
 ```

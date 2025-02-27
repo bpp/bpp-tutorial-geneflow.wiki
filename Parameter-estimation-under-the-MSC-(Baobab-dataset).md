@@ -1,7 +1,7 @@
 ## Running BPP
 
 We will estimate **divergence times** and **population size** parameters using Tree 1 from the A01 analysis:
-![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/tree1.png)
+![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/tree1.png)
 
 Connect to the Amazon cloud using your username and the .pem file. Make sure you have adjusted the .pem file permissions before connecting.
 
@@ -10,7 +10,7 @@ chmod 600 file.pem
 ssh -i file.pem userX@IP
 ```
 
-If you are running BPP on your local computer, follow the [Installation](https://github.com/Pas-Kapli/phylophysalia2023/wiki/Installation) instructions to obtain a BPP binary compatible with your operating system and computer architecture.
+If you are running BPP on your local computer, follow the [Installation](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Installation) instructions to obtain a BPP binary compatible with your operating system and computer architecture.
 
 We will use the following folder structure:
 ```
@@ -45,7 +45,7 @@ mkdir -p DAY-3/BPP/A00/r{1,2}
 
 # download and extract data files (we already did this)
 # cd DAY-3
-# wget https://github.com/Pas-Kapli/phylophysalia2023/raw/main/data/baobab.tar.gz
+# wget https://github.com/bpp/bpp-tutorial-geneflow/raw/main/data/baobab.tar.gz
 # tar zxvf baobab.tar.gz
 # rm baobab.tar.gz
 
@@ -121,7 +121,7 @@ where `JOBNAME` is the label provided in the `jobname` control file option.
 
 ## Output screen
 
-The output displayed on the screen is also saved in a file named according to the `jobname` option specified in the control file, with a `.txt` extension. For instance, if `jobname = long-run`, the output file will be named `long-run.txt`. See a sample [output file](https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out.baobab.A00.txt) for the Baobab dataset.
+The output displayed on the screen is also saved in a file named according to the `jobname` option specified in the control file, with a `.txt` extension. For instance, if `jobname = long-run`, the output file will be named `long-run.txt`. See a sample [output file](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/out.baobab.A00.txt) for the Baobab dataset.
 
 
 **Important note:** The output shown here will differ from the output of your run. The discrepancies can be attributed to several factors. One major reason is the variance due to different seeds used for the pseudorandom number generator. However, a more crucial distinction lies in the scale of the runs. The output presented here is from a run with the following settings:
@@ -375,7 +375,7 @@ theta:10  0.014384  0.003458  0.008173  0.021784  0.007647  0.021203  0.217778  
 theta:11  0.011514  0.005206  0.003476  0.023462  0.002345  0.021522  0.492198  0.435441  1.360213
 ```
 
-![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/baobab.A00.png)
+![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/baobab.A00.png)
 
 <table>
   <tr>
@@ -578,11 +578,11 @@ theta:11  0.011514  0.005206  0.003476  0.023462  0.002345  0.021522  0.492198  
 
 ## Convergence
 
-Try completing 4 runs and analyze convergence. A helpful tool is [Tracer](https://github.com/beast-dev/tracer), but BPP provides some helpful summary statistics too. Here, we provide a python script ([scatter-params.py](https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/scripts/scatter-params.py)) to help plot posteriors for theta and tau parameters. If we are satisfied, we can use one MCMC analysis from BPP or combine them to report parameter estimates. The plotting script can be executed from the command line with
+Try completing 4 runs and analyze convergence. A helpful tool is [Tracer](https://github.com/beast-dev/tracer), but BPP provides some helpful summary statistics too. Here, we provide a python script ([scatter-params.py](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/scripts/scatter-params.py)) to help plot posteriors for theta and tau parameters. If we are satisfied, we can use one MCMC analysis from BPP or combine them to report parameter estimates. The plotting script can be executed from the command line with
 
 ```bash
 # download script
-wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/scripts/scatter-params.py
+wget https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/scripts/scatter-params.py
 
 # add execute permission
 chmod +x scatter-params.py
@@ -593,11 +593,11 @@ chmod +x scatter-params.py
 
 The script will produce two plots, one for thetas (`thetas.pdf`) and one for taus (`taus.pdf`)
 
-![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/third-day/fig/thetas-small.png)
+![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/third-day/fig/thetas-small.png)
 
 The below plot shows a longer run
 
-![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/third-day/fig/thetas-better.png)
+![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/third-day/fig/thetas-better.png)
 
 
 ## Sample result files
@@ -611,16 +611,16 @@ Below are some results from our runs.
   <td><b>Output</b></td><td><b>Tarball</b></td><td><b>Output</b></td><td><b>Tarball</b></td>
 </tr>
 <tr>
-  <td>1</td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-long/out.long.A00.r1.txt">out.long.A00.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A00.long.r1.tar.gz">A00.long.r1.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-short/out.short.A00.r1.txt">out.short.A00.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A00.short.r1.tar.gz">A00.short.r1.tar.gz</a></td>
+  <td>1</td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/out-long/out.long.A00.r1.txt">out.long.A00.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/tgz/A00.long.r1.tar.gz">A00.long.r1.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/out-short/out.short.A00.r1.txt">out.short.A00.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/tgz/A00.short.r1.tar.gz">A00.short.r1.tar.gz</a></td>
 </tr>
 <tr>
-  <td>2</td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-long/out.long.A00.r2.txt">out.long.A00.r2.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A00.long.r2.tar.gz">A00.long.r2.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-short/out.short.A00.r2.txt">out.short.A00.r2.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A00.short.r2.tar.gz">A00.short.r2.tar.gz</a></td>
+  <td>2</td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/out-long/out.long.A00.r2.txt">out.long.A00.r2.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/tgz/A00.long.r2.tar.gz">A00.long.r2.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/out-short/out.short.A00.r2.txt">out.short.A00.r2.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/tgz/A00.short.r2.tar.gz">A00.short.r2.tar.gz</a></td>
 </tr>
 <tr>
-  <td>3</td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-long/out.long.A00.r3.txt">out.long.A00.r3.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A00.long.r3.tar.gz">A00.long.r3.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-short/out.short.A00.r3.txt">out.short.A00.r3.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A00.short.r3.tar.gz">A00.short.r3.tar.gz</a></td>
+  <td>3</td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/out-long/out.long.A00.r3.txt">out.long.A00.r3.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/tgz/A00.long.r3.tar.gz">A00.long.r3.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/out-short/out.short.A00.r3.txt">out.short.A00.r3.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/tgz/A00.short.r3.tar.gz">A00.short.r3.tar.gz</a></td>
 </tr>
 <tr>
-  <td>4</td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-long/out.long.A00.r4.txt">out.long.A00.r4.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A00.long.r4.tar.gz">A00.long.r4.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/out-short/out.short.A00.r4.txt">out.short.A00.r4.txt</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/third-day/output/tgz/A00.short.r4.tar.gz">A00.short.r4.tar.gz</a></td>
+  <td>4</td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/out-long/out.long.A00.r4.txt">out.long.A00.r4.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/tgz/A00.long.r4.tar.gz">A00.long.r4.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/out-short/out.short.A00.r4.txt">out.short.A00.r4.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/output/tgz/A00.short.r4.tar.gz">A00.short.r4.tar.gz</a></td>
 </tr>
 
 </table>
