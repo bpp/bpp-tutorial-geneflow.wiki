@@ -1,6 +1,6 @@
-## [Dataset](Dataset)
-* [Data](Dataset#data)
-* [Pre-processing](Dataset#pre-processing)
+## [Wall lizard dataset](Wall-lizard-dataset)
+* [Sequence data](Wall-lizard-dataset#sequence-data)
+* [Pre-processing](Wall-lizard-dataset#pre-processing)
 
 ## [Sequence alignment](Sequence-alignment)
 * [Alignment](Sequence-alignment#alignment-with-mafft)
