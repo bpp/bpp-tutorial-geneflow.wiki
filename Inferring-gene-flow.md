@@ -1,9 +1,14 @@
 ## [Models of gene flow](Models-of-gene-flow)
-* [Multispecies coalescent with introgression (MSC-I) model](Models-of-gene-flow#multispecies-coalescent-with-introgression-msc-i-model)
-* [Multispecies coalescent with migration (MSC-M) model](Models-of-gene-flow#multispecies-coalescent-with-migration-msc-m-model)
 
-## [Demo: Parameter estimation under the MSC-I (Baobab dataset)](Parameter-estimation-under-the-MSC-I-(Baobab-dataset))
+BPP implements two models of gene flow:
+* [Introgression (MSC-I) model](Introgression-model-(MSC-I)) ([Flouri et al., 2020](https://doi.org/10.1093/molbev/msz296))
+* [Migration (MSC-M) model](Migration-model-(MSC-M)) ([Flouri et al., 2023](https://doi.org/10.1073/pnas.2310708120))
 
-## [Hypothesis testing with BPP](Hypothesis-testing-with-BPP)
+## Demos
+* Baobab dataset
+* [Parameter estimation under the MSC-I model](Parameter-estimation-under-the-MSC-I-(Baobab-dataset))
+* [Parameter estimation under the MSC-M model](Parameter-estimation-under-the-MSC-M-(Baobab-dataset))
+
+## [Bayesian testing of gene flow](Bayesian-testing-of-gene-flow)
 
 ## [Parallelization and checkpointing](Parallelization-and-checkpointing)
