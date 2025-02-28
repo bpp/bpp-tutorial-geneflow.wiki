@@ -7,5 +7,3 @@
 ## [Hypothesis testing with BPP](Hypothesis-testing-with-BPP)
 
 ## [Parallelization and checkpointing](Parallelization-and-checkpointing)
-
-## [Contact, questions, support](Contact-questions-support)
