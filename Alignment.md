@@ -90,14 +90,24 @@ wget https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/refs/heads/main
 chmod u+x filtering.py
 ```
 
-For filtering a single alignment:
+Let's do a test run on a single alignment:
+
 ```bash
 ./filtering.py ../alignments/locus_10.fasta.mafft test.fasta.filtered --diff_threshold 0.4 --missing_threshold 0.5 --alignment_missing_threshold 0.5
+```
 
+This creates a filtered alignment. Have a look and see if it makes sense. Then remove this test file:
+
+```
 rm test.fasta.filter
 ```
 
-For filtering all of the alignments with a `for loop`:
+To see available options, type:
+```
+./filtering.py --help
+```
+
+To filter all of the alignments, run:
 ```bash
 for i in ../alignments/*mafft; do ./filtering.py $i $(basename "$i").filtered --diff_threshold 0.4 --missing_threshold 0.5 --alignment_missing_threshold 0.5; done
 
@@ -105,6 +115,7 @@ mv filtering.py ../
 ```
 
 **Q: How many loci and sequences were removed?**
+
 
 Next, [Gene tree inference using maximum likelihood](Maximum-Likelihood-Gene-Tree-Inference)
 
