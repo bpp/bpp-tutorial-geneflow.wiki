@@ -53,7 +53,4 @@ Type `:q` to exit the alan viewer.
 You will notice that the sequences are not aligned! We need to align them first before doing phylogenetic inference.
 
 
-Next: [alignment and alignment filtering](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Alignment)
-
-
-[Dataset](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Dataset) | [Alignment](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Maximum-Likelihood-Gene-Tree-Inference) | [Concatenation ML Inference](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
+Next, [Alignment filtering](Alignment)
