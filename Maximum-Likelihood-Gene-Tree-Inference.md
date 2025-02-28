@@ -1,19 +1,14 @@
-In the next steps, we will perform phylogenetic inference under Maximum likelihood. There are two very popular tools for this task [RAxML-ng](https://github.com/amkozlov/raxml-ng) and [IQtree](https://github.com/iqtree). The two tools are very similar in their core functions and should provide identical results under identical parameters. The team of RAxML has been focusing more on developing techniques for accelerating the likelihood calculation and covering more efficiently the tree space. The team of IQTree has invested in providing a wider variety of substitution models and auxiliary functions to phylogenetic inference. 
+We are now ready to perform maximum likelihood phylogenetic inference. There are two popular tools for this task [RAxML-ng](https://github.com/amkozlov/raxml-ng) and [IQ-TREE](http://www.iqtree.org). These tools are very similar in their core functions and should provide identical results under identical parameters. The team of RAxML has been focusing more on developing techniques for accelerating the likelihood calculation and covering more efficiently the tree space. The team of IQ-TREE has invested in providing a wider variety of substitution models and auxiliary functions to phylogenetic inference. 
 
-We will be using RAxML as the main tool for the tutorial but the equivalent IQtree commands will also be provided throughout the exercise (except when there is no correspondence among the two tools). 
+In this tutorial, we will be using IQ-TREE but equivalent RAxML-ng commands will be provided when applicable.
 
-Move into the "phylo" folder:
-
-```bash
-cd ../phylo
-```
 
 ## Data and Model
 
 ### Getting help
-`--help` option displays the help menu for both RAxML-ng and IQTree.
+`--help` option displays the help menu for both IQ-TREE and RAxML-ng.
 
-RAxML-NG supports alignments in [FASTA](https://en.wikipedia.org/wiki/FASTA_format) and [PHYLIP](https://en.wikipedia.org/wiki/PHYLIP) formats. IQTree also accepts [NEXUS](https://en.wikipedia.org/wiki/Nexus_file)
+RAxML-NG supports alignments in [FASTA](https://en.wikipedia.org/wiki/FASTA_format) and [PHYLIP](https://en.wikipedia.org/wiki/PHYLIP) formats. IQ-TREE also accepts [NEXUS](https://en.wikipedia.org/wiki/Nexus_file)
 
 Selecting a suitable substitution model is not a straightforward task. The conventional approach involves employing automated model selection methods that maximize the likelihood of a given topology. Despite being a widely adopted practice in phylogenetic inference, some studies challenge this practice and show that for nucleotide data using the most complex model (GTR+G) is expected to be as efficient as using the best fitting model based on model selection ([Abadi et al., 2019](https://www.nature.com/articles/s41467-019-08822-w), [Darriba and Posada, 2015](https://www.biorxiv.org/content/10.1101/023978v2)).
 
@@ -21,8 +16,17 @@ For amino acid data, model selection is even less straightforward given our poor
 
 Our example sequences represent inter-genus relationships and are relatively divergent. In this case, using GTR+G as our model would be a reasonable option. In an empirical dataset like here we cannot possibly evaluate the effect of the model specification on the resulting phylogeny because we don't know the true relationships. We can however assess whether the model selection makes a difference. 
 
+***
 
 ## Maximum Likelihood Tree Inference 
+
+Go to `phylo` folder:
+
+```bash
+cd ../phylo
+```
+
+Then create a new folder called `first`:
 
 ```bash
 mkdir first
@@ -34,7 +38,7 @@ raxml-ng --msa ../../filtered_alignments/locus_1.fasta.mafft.filtered --model GT
 ```
 Note that if you do not specify the `-prefix` option the output files will be named after the locus name. In this case this means that the results would go to the "../../filtered-alignments" folder!
 
-This run produced six output files for IQTree:
+This run produced six output files for IQ-TREE:
 1) `T2iq.treefile`: Best-scoring ML tree
 2) `T2iq.bionj`: Starting tree(s) used for ML inference
 3) `T2iq.log`: Screen log
@@ -42,7 +46,7 @@ This run produced six output files for IQTree:
 5) `T2iq.mldist`: Pairwise distance matrix 
 6) `T2iq.ckp.gz`: checkpoint file for resuming analysis
 
-**Q: Check out the T2iq.treefile with seaview or figtree, does it look like an easy or difficult phylogeny to resolve?**
+**Q: Check out the `T2iq.treefile` with `seaview` or `figtree`, does it look like an easy or difficult phylogeny to resolve?**
 
 Let's run it for all our alignments (this should take **1-2 minutes**):
 ```bash
@@ -55,12 +59,12 @@ mv ../../filtered_alignments/*.filtered.* .
 
 ***
 
-## Model Selection & ML Tree Inference
+## Model Choice
 
-With IQtree it is possible to run model selection before the phylogenetic inference. 
-In fact, it is the default action of the `IQTree` program if there is no model flag (`-m`) specified in the command.
+With IQ-TREE it is possible to run model selection before the phylogenetic inference. 
+In fact, it is the default action of IQ-TREE if no model flag (`-m`) is specified.
 
-Let's run ML search with model selection for all our alignments (this should take **1-2 minutes**):
+Let's run ML search _with model selection_ for all our alignments -- this should take **1-2 minutes**:
 
 ```bash
 cd ../
@@ -70,14 +74,14 @@ for i in ../../filtered_alignments/locus_*.filtered; do iqtree2 -s $i; done
 mv ../../filtered_alignments/*.filtered.* .
 ```
 
-Check one of the *.log files with a terminal editor nano/pico/vi
+Have a look at one of the `*.log` files:
 ```bash
-nano locus_1.fasta.mafft.filtered.log
+less locus_1.fasta.mafft.filtered.log
 ```
 
-**Q: What is the preferred model?**
+**Q: What is the best-fitting model?**
 
-The default option in iqtree is to compare the likelihood or BIC/AIC scores among different models assuming a parsimony starting tree. The model with the highest BIC score is selected as the best-fitting model. 
+The default option in IQ-TREE is to compare the likelihood or BIC/AIC scores among different models assuming a parsimony starting tree. The model with the highest BIC score is selected as the best-fitting model. 
 
 Let's see what were the best-fitting model selected across the loci:
 
@@ -85,19 +89,31 @@ Let's see what were the best-fitting model selected across the loci:
 grep "Best-fit model" *.log | cut -f 3 -d":" | cut -f2 -d" " | sort | uniq -c
 ```
 
-Check what each models is in the [iqtree manual](http://www.iqtree.org/doc/iqtree-doc.pdf) page 139.
+Check what each models is in the [IQ-TREE documentation](http://www.iqtree.org/doc/Substitution-Models).
 
 
-## Comparison of gene-trees (GTR vs. Best Fitting)
+## Comparison of inferred gene trees under GTR and best-fitting models
 
-We will perform a comparison among pairs of trees estimated for each locus using the GTR+G and the best fitting model as inferred above.
+We will compare trees estimated under the GTR+G and the best-fitting model for each locus.
+
+First, prepare a working directory.
 
 ```bash
 cd ..
 mkdir compare-gene-trees
 cd compare-gene-trees
-ls ../../filtered_alignments/*filtered | cut -f4 -d'/' > alig-names.txt
-head alig-names.txt
+```
+
+Get names of alignment files in one file:
+```
+ls ../../filtered_alignments/ | cut -f3 -d$'\t' > alignment_names.txt
+
+head alignment_names.txt
+```
+
+This should give:
+
+```
 locus_10.fasta.mafft.filtered
 locus_11.fasta.mafft.filtered
 locus_12.fasta.mafft.filtered
@@ -108,8 +124,12 @@ locus_18.fasta.mafft.filtered
 locus_19.fasta.mafft.filtered
 locus_1.fasta.mafft.filtered
 locus_20.fasta.mafft.filtered
+```
 
-for i in `cat alig-names.txt`; do iqtree2 -rf ../all-GTR/$i*treefile ../all-modeltest/$i.treefile -pre $i; done
+Then for each alignment, we use IQ-TREE to compute a pairwise Robinson-Foulds (RF) distance between the two inferred trees, using flag `-rf`:
+
+```
+for i in `cat alignment_names.txt`; do iqtree2 -rf ../all-GTR/$i*treefile ../all-modeltest/$i.treefile -pre $i; done
 grep Tree0 *rfdist
 ```
 
@@ -117,11 +137,11 @@ grep Tree0 *rfdist
 
 ***
 
-## ML Tree Inference and Bootstrap Support Values
+## Bootstrap Support Values
 
-To assess the robustness of the ML trees we can use Bootstrap Support values. **Bootstrap values** are a measure of support for the branches in a phylogenetic tree. They are calculated by resampling the original alignment (with replacement) to create multiple bootstrap datasets, inferring a tree for each, and then determining how often each branch appears across all bootstrap trees. High bootstrap values (e.g., >70%) indicate strong support for a branch, while low values suggest uncertainty.
+To assess the robustness of the ML trees, we can calculate bootstrap support values. **Bootstrap values** are a measure of statistical support for branches in a phylogenetic tree. They are calculated by resampling the original alignment with replacement to create multiple bootstrap datasets, inferring a tree for each, and then determining how often each branch appears across all bootstrap trees. High bootstrap values (say, >70%) indicate a strong support for that branch, while low values suggest uncertainty.
 
-Let's run ML with bootstrap support calculation for the first locus (this should take **~2 minutes**):
+Let's run ML with bootstrap support calculation for the first locus -- this should take **~2 minutes**:
 
 ```bash
 cd ../
@@ -135,39 +155,37 @@ raxml-ng --all --msa ../../filtered-alignments/locus_1.fasta.mafft.filtered --mo
 
 ### Additional output files when including bootstrap:
 
-1) prefix.boottrees: Trees inferred for each bootstrap replicate
-2) prefix.contree: Best-scoring ML tree with bootstrap support values
+1) `prefix.boottrees`: Trees inferred for each bootstrap replicate
+2) `prefix.contree`: Best-scoring ML tree with bootstrap support values
 
-**Q: Check your T4iq.contree file does it seem like a well supported phylogeny?**
+**Q: Check your `T4iq.contree` file does it seem like a well supported phylogeny?**
+
 **Q: How do you think of the tree comparisons earlier with respect to the substitution model given this information?** 
 
 
 ***
-[Dataset](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Dataset) | [Alignment](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Maximum-Likelihood-Gene-Tree-Inference) | [Concatenation ML Inference](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
 
-***
-
-## OPTIONAL -Parallel running of Bootstrap analysis for multiple loci:
+## OPTIONAL: Parallel running of Bootstrap analysis for multiple loci:
 
 Running ML with bootstrap for each of the loci serially (i.e., one after the other with a `for loop` as we saw for the tree inference earlier) even though fast, will still take a long time. 
 
 If you have several CPUs available in your computer or server you can use the `parallel` command instead:
 
 ```bash
-cd../
+cd ../
 mkdir bootstrap-all
 cd bootstrap-all
 
-#Store in a file the names of the input files
+# Store in a file the names of the input files
 ls ../../filtered_alignments/ | cut -f3 -d$'\t' > alignment_names.txt
 
-#Execute all the analyses in parallel
+# Execute all the analyses in parallel
 cp ../compare-gene-trees/alig-names.txt .
 parallel --jobs 36 "iqtree2 -s ../../filtered_alignments/{} -m GTR+G -b 100" < alig-names.txt
 mv ../../filtered_alignments/*.filtered.* .
 ```
 
-Assuming you have a lot of CPUs available, the above `parallel` command will execute 36 of the analyses at the same time. BUT be careful, in the case of RAxML-ng, the default option is to optimize the number of threads to use for each dataset.. if you do not specify the number of threads yourself it might overwhelm your machine. To restrict the number of threads use the options `--threads` and `--workers` as follows:
+Assuming you have a lot of CPUs available, the above `parallel` command will execute 36 of the analyses at the same time. BUT be careful, in the case of RAxML-ng, the default option is to optimize the number of threads to use for each dataset. if you do not specify the number of threads yourself it might overwhelm your machine. To restrict the number of threads use the options `--threads` and `--workers` as follows:
 
 ```
 # Execute all the analyses in parallel with a single thread each
@@ -188,11 +206,7 @@ rm bootstrap-all.tar.gz
 for i in *contree; do grep -o ")[0-9][0-9]*:" $i | sed "s/[):]//g" | awk '{ total += $1 } END { print total/NR }' ; done
 
 # RAxML command:
-# the same for loop as above but instead of "*contree" we would need to use "*support"
+# the same for loop as above but instead of `*contree` we would need to use `*support`
 ```
 
 **Q: How are the average bootstrap values? Can you think of some reasons why?**
-
-***
-
-[Dataset](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Dataset) | [Alignment](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Maximum-Likelihood-Gene-Tree-Inference) | [Concatenation ML Inference](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
