@@ -1,3 +1,5 @@
+# Maximum likelihood inference
+
 ## [Dataset](Dataset)
 * [Data](Dataset#data)
 * [Pre-processing](Dataset#pre-processing)
@@ -6,13 +8,11 @@
 * [Alignment with mafft](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Alignment#alignment-with-mafft)
 * [Alignment filtering](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Alignment#alignment-filtering)
 
-## [Gene tree Maximum Likelihood inference](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Maximum-Likelihood-Gene-Tree-Inference)
+## [Maximum Likelihood inference of gene trees](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Maximum-Likelihood-Gene-Tree-Inference)
 * [Data and Model](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Maximum-Likelihood-Gene-Tree-Inference#data-and-model)
 * [Maximum likelihood inference of gene-trees](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Maximum-Likelihood-Gene-Tree-Inference#maximum-likelihood-tree-inference)
 * [Model selection and tree inference](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Maximum-Likelihood-Gene-Tree-Inference#model-selection--ml-tree-inference)
 * [Bootstrap Support Values](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Maximum-Likelihood-Gene-Tree-Inference#ml-tree-inference-and-bootstrap-support-values)
-
-[Older version](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Maximum-Likelihood-Gene-Tree-Inference)
 
 ## [Concatenation-Partitioned Maximum Likelihood inference](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
 * [Concatenation of alignments](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference#concatenation-of-filtered-data)
@@ -21,8 +21,9 @@
 
 ---
 
-## [Concatenation vs. Species Tree methods](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Concatenation-vs.-Species-Trees)
+# Species tree inference
 
+## [Concatenation vs. Species Tree methods](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Concatenation-vs.-Species-Trees)
 
 ## [Species tree inference with Astral (Baobab dataset)](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Species-Tree-inference-with-Astral)
 
@@ -55,6 +56,8 @@
 ## [BPP Documentation](BPP-Documentation)
 
 ---
+
+# Inferring gene flow
 
 ## [ABBA-BABA](https://github.com/bpp/bpp-tutorial-geneflow/wiki/ABBA%E2%80%90BABA)
 
