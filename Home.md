@@ -8,4 +8,6 @@
 - [Introgression models](Introgression-models)
 - [Migration models](Migration-models)
 
+## Species delimitation
+
 Adapted from [Physalia Phylogenomics course](https://github.com/Pas-Kapli/phylophysalia2023)
