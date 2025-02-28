@@ -115,7 +115,8 @@ mv filtering.py ../
 
 **Q: How many loci and sequences were removed?**
 
+***
 
-Next, [Inferring maximum likelihood trees](Inferring-maximum-likelihood-trees)
+Next, [Inferring maximum likelihood gene trees](Inferring-maximum-likelihood-trees)
 
 Previous, [Dataset](Dataset)
