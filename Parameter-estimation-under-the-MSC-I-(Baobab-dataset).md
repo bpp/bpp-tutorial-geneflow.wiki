@@ -2,16 +2,10 @@ In this demo we will infer the parameters for the MSC-I model with the following
 
 ![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/baobab-msci.png)
 
-Connect to Amazon cloud with your username and .pem file. Make sure you have changed the permission of the .pem file before connecting.
-```bash
-chmod 600 file.pem
-ssh -i file.pem userX@IP
-```
-If you are running BPP on **your own PC** please follow the [Installation](Installation) instructions to obtain a BPP binary for your operating system and computer architecture.
-
 We will use the following folder structure:
 ```
-`-- DAY-4
+.
+`-- msci
     |-- baobab
     |   |-- A00
     |   |   |-- baobab.A00.ctl
@@ -20,8 +14,8 @@ We will use the following folder structure:
     |   |   `-- baobab.A01.ctl
     |   |-- baobab.map.txt
     |   `-- baobab.phy
-    `-- BPP
-        `-- A00
+    `-- bpp
+        `-- a00
             |-- r1
             |   `-- baobab.A00.msci.ctl
             `-- r2
@@ -34,30 +28,27 @@ Below are the steps to create the folder structure, download the data files, and
 
 ```bash
 # create folder structure
-cd
-mkdir -p DAY-4/BPP/A00/r{1,2}
+mkdir -p msci/bpp/a00/r{1,2}
 
 # download and extract data files
-cd DAY-4
+cd msci
 wget https://github.com/bpp/bpp-tutorial-geneflow/raw/main/data/baobab.tar.gz
 tar zxvf baobab.tar.gz
 rm baobab.tar.gz
 
 # copy control files to the right folders
-cd ~/DAY-4/BPP/A00/
-cp ../../baobab/A00/baobab.A00.msci.ctl r1
-cp ../../baobab/A00/baobab.A00.msci.ctl r2
+cp baobab/a00/baobab.A00.msci.ctl bpp/a00/r1
+cp baobab/a00/baobab.A00.msci.ctl bpp/a00/r2
 ```
 
 You can check if your folder structure resembles the one described above using the commands:
 ```bash
-cd ~/DAY-4
 tree --charset=ascii
 ```
 
-## Constructing the newick format for an MSC-I model
+## Constructing the newick string for an MSC-I model
 
-To create the newick format for the MSC-I model you can use the BPP `--msci-create` utility. Create a file called `baobab-msci-defs.txt` and use the following specifications to define the MSC-I model:
+Create a file called `baobab-msci-defs.txt` and use the following specification:
 
 ```
 tree (Smic,(Agre,(Adig,(Arub,(Agra,Amad)e)d)c)b)a;
@@ -66,7 +57,7 @@ hybridization d Arub, e Amad as y z tau=yes,yes phi=0.1
 
 You can create the file with the following commands without the need of using an editor:
 ```bash
-cd ~/DAY-4/BPP/A00
+cd msci/bpp/a00
 echo 'tree (Smic,(Agre,(Adig,(Arub,(Agra,Amad)e)d)c)b)a;' > baobab-msci-defs.txt
 echo 'hybridization d Arub, e Amad as y z tau=yes,yes phi=0.1' >> baobab-msci-defs.txt 
 ```
@@ -120,7 +111,9 @@ We will use the following control file for the inference (which already includes
 
     #  threads = 4 1 1
 ```
-## Priors
+
+
+## Prior distribution
 
 Note that we have the new keyword `phiprior` in the control file, which is used to assign a Beta prior on the parameter $\varphi$ (introgression probability).
 
@@ -128,15 +121,16 @@ The syntax is
 ```
 betaprior = alpha beta
 ```
-where `alpha` and `beta` describe the Beta distribution $Beta(\alpha,\beta)$. Below are some examples of a Beta distribution, and an Inverse Gamma distribution which we used to assign a prior on taus and thetas.
+where `alpha` and `beta` describe the Beta distribution $Beta(\alpha,\beta)$, with mean $\alpha / (\alpha + \beta)$. Below are some examples of a Beta distribution, and an Inverse Gamma distribution which we used to assign a prior on taus and thetas.
 
 ![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/plot-prior-beta-ig.png)
 
-We typically use `betaprior = 1 1` which is equivalent to a uniform distribution.
+We typically use `betaprior = 1 1` which is equivalent to the uniform distribution.
+
 
 ## Running BPP
 
-Check that the BPP control files in the `DAY-4/BPP/A00/r1` and `DAY-4/BPP/A00/r2` point to the right PHYLIP (sequence alignment) and map files. They should have the following form:
+Check that the BPP control files in `msci/bpp/a00/r1` and `msci/bpp/a00/r2` point to the right PHYLIP (sequence alignment) and map files. They should have the following form:
 
 ```
  seqfile = ../../../baobab/baobab.phy
@@ -145,7 +139,7 @@ Imapfile = ../../../baobab/baobab.map.txt
 
 You can check by:
 ```bash
-cd ~/DAY-4/BPP/A00/
+cd msci/bpp/a00
 cat r1/baobab.A00.msci.ctl
 cat r2/baobab.A00.msci.ctl
 ```
@@ -153,16 +147,22 @@ cat r2/baobab.A00.msci.ctl
 Finally, run bpp:
 
 ```bash
-cd ~/DAY-4/BPP/A00/r1
+cd r1
 bpp --cfile baobab.A00.msci.ctl
 ```
+
 If you run into problems with core pinning, or BPP exits with the error: "Error while pinning thread to core." then try running BPP with the `--no-pin` option:
 
 ```bash
 bpp --no-pin --cfile baobab.A00.msci.ctl
 ```
 
-Typically, we need to make at least two runs in order to check for convergence. We will compare runs when they finish.
+We should run the program at least twice and compare the outputs to check for convergence.
+
+```bash
+cd ../r2
+bpp --cfile baobab.A00.msci.ctl
+```
 
 ### Synchronization point: Make sure everybody reached this stage
 ***
@@ -213,17 +213,15 @@ z              12       3     N/A      11   [tau = 1, phi = 0.800000, prop_tau =
 z              13     N/A     N/A      10   Mirrored hybridization node [Hybrid = z (12)]   [tau = 1, phi = 0.200000, prop_tau = 0, has_phi = 0]
 ```
 indicate that node `z` is a so-called "hybridization" node, and has two parents (hence listed twice), node e and y with indices 11 and 10.
-Furthermore, it defines the parameter `phi_z : e -> z` ($\varphi_z$) as the proportion of genetic information in **z** originating from ancestor **e**.
+Furthermore, it defines the parameter `phi_z : e -> z` ($\varphi_z$) as the proportion of genetic material in **z** originating from the ancestor **e**.
 
 The next part provides a description of the values printed on screen during the MCMC run. BPP prints many values on screen which we can cluster into three categories:
 
-* The first column is a progress indicator with the percentage of the the completed MCMC run. Negative progress means we are still in the burn-in.
-* The next block of columns shows the acceptance proportions for each activated MCMC move. In our case we have seven active proposals.
-* The remaining columns indicate information about the chain at that point in the run. Those are running means for three thetas and three taus, the phi parameter, the sum of gene tree log-densities, and the mean log-likelihood.
+* The first column is a _progress indicator_ with the percentage of the the completed MCMC run. Negative progress means we are still in the burn-in.
+* The next block of columns shows the _acceptance proportions_ for each activated MCMC move. In our case we have seven active proposals.
+* The remaining columns indicate information about the chain at that point in the run. Those are _running means_ for three thetas and three taus, the phi parameter, the sum of gene tree log-densities, and the mean log-likelihood.
 
-Since finetune was set to 1, BPP optimizes step-length values during burn-in, such that acceptance proportions (Pjump) are around 30%.
-
-BPP typically does four rounds of optimization and prints on screen the Current Pjump (acceptance proportions for each enabled MCMC move at that step), Current finetune (step-length/tuning parameters at that step) and New finetune (the new optimized tuning parameter values).
+Since finetune was set to 1, BPP optimizes step-length values during burn-in, such that acceptance proportions (Pjump) are around 30%. To achieve this, BPP typically does four rounds of optimization during the burn-in and prints on screen the `Current Pjump` (acceptance proportions for each enabled MCMC move at that step), `Current finetune` (step-length/tuning parameters at that step) and `New finetune` (the new optimized tuning parameter values).
 
 ```
 -*- Terms index -*-
@@ -380,288 +378,40 @@ Species tree network with attributes (thetas and tau 95% HPD), and branch length
 
 Species tree network with taus and thetas:
 (Smic , (Agre , (Adig #0.006046, ((z[&phi=0.294449,tau-parent=yes]:0.002276 #0.009404, Arub #0.006775)y:0.002800 #0.007608, (Agra #0.005427, (Amad #0.004796)z[&phi=0.705551,tau-parent=yes]:0.002276 #0.006919)e:0.003533 #0.009769)d:0.004208 #0.010334)c:0.004813 #0.011312)b:0.004929 #0.022607)a:0.012937 #0.034701;
+
+Summarizing parameter estimates using file baobab-msci.conditional_a1b1.txt ...
+
+  param       mean      S.D       2.5%     97.5%    2.5%HPD   97.5%HPD    Effu      Effy       c    
+----------------------------------------------------------------------------------------------------
+   theta:1  0.006041  0.000688  0.004838  0.007523  0.004712  0.007375  1.827058  0.695330  9.160716
+   theta:2  0.005412  0.000668  0.004250  0.006858  0.004138  0.006719  1.599410  0.685441  6.012640
+   theta:4  0.004590  0.001199  0.003356  0.007778  0.003037  0.006595  0.006169  0.006158  1.405462
+   theta:5  0.006729  0.001119  0.005059  0.009142  0.004818  0.008739  0.026362  0.025958  2.446417
+   theta:7  0.034521  0.002783  0.029368  0.040253  0.029034  0.039897  0.017269  0.017055  3.688873
+   theta:8  0.022648  0.001574  0.019720  0.025879  0.019569  0.025715  0.089099  0.084281  2.790774
+   theta:9  0.011088  0.005399  0.003187  0.023908  0.002010  0.021555  0.433799  0.386401  1.394257
+  theta:10  0.010176  0.003939  0.003566  0.018867  0.002840  0.017803  0.089045  0.087924  1.167122
+  theta:11  0.007469  0.002917  0.003550  0.014782  0.002861  0.013308  0.052818  0.052163  1.311810
+  theta:12  0.009605  0.004248  0.003152  0.019590  0.002168  0.017861  0.155713  0.149921  1.329975
+  theta:13  0.006417  0.004368  0.001421  0.017379  0.000753  0.014895  0.021163  0.020992  1.627523
+  theta:14  0.009036  0.005084  0.002452  0.021573  0.001131  0.018489  0.819744  0.486059  6.152731
+phi:13<-12  0.719935  0.162687  0.310731  0.946478  0.379612  0.978126  0.010200  0.010195  1.053041
 ```
-<table>
-  <tr>
-  <td><b>param</b></td>
-  <td><b>mean</b></td>
-  <td><b>median</b></td>
-  <td><b>S.D</b></td>
-  <td><b>min</b></td>
-  <td><b>max</b></td>
-  <td><b>2.5%</b></td>
-  <td><b>97.5%</b></td>
-  <td><b>2.5%HPD</b></td>
-  <td><b>97.5%HPD</b></td>
-  <td><b>ESS</b></td>
-  </tr>
-  <tr>
-  <td><b>theta:1</b></td>
-  <td>0.006046</td>
-  <td>0.005992</td>
-  <td>0.000713</td>
-  <td>0.003682</td>
-  <td>0.010517</td>
-  <td>0.004805</td>
-  <td>0.007586</td>
-  <td>0.004708</td>
-  <td>0.007454</td>
-  <td>91709.650515</td>
-  </tr>
-  <tr>
-  <td><b>theta:2</b></td>
-  <td>0.005427</td>
-  <td>0.005373</td>
-  <td>0.000696</td>
-  <td>0.003257</td>
-  <td>0.011574</td>
-  <td>0.004222</td>
-  <td>0.006948</td>
-  <td>0.004136</td>
-  <td>0.006826</td>
-  <td>81130.730751</td>
-  </tr>
-  <tr>
-  <td><b>theta:4</b></td>
-  <td>0.004796</td>
-  <td>0.004374</td>
-  <td>0.001802</td>
-  <td>0.002407</td>
-  <td>0.057922</td>
-  <td>0.003331</td>
-  <td>0.009903</td>
-  <td>0.002971</td>
-  <td>0.007911</td>
-  <td>368.913065</td>
-  </tr>
-  <tr>
-  <td><b>theta:5</b></td>
-  <td>0.006775</td>
-  <td>0.006599</td>
-  <td>0.001323</td>
-  <td>0.003823</td>
-  <td>0.039991</td>
-  <td>0.005017</td>
-  <td>0.009437</td>
-  <td>0.004803</td>
-  <td>0.008942</td>
-  <td>2619.808775</td>
-  </tr>
-  <tr>
-  <td><b>theta:7</b></td>
-  <td>0.034701</td>
-  <td>0.034601</td>
-  <td>0.002837</td>
-  <td>0.024636</td>
-  <td>0.051332</td>
-  <td>0.029443</td>
-  <td>0.040541</td>
-  <td>0.029184</td>
-  <td>0.040249</td>
-  <td>3212.801087</td>
-  </tr>
-  <tr>
-  <td><b>theta:8</b></td>
-  <td>0.022607</td>
-  <td>0.022554</td>
-  <td>0.001588</td>
-  <td>0.016439</td>
-  <td>0.030289</td>
-  <td>0.019650</td>
-  <td>0.025872</td>
-  <td>0.019580</td>
-  <td>0.025795</td>
-  <td>17414.283618</td>
-  </tr>
-  <tr>
-  <td><b>theta:9</b></td>
-  <td>0.011312</td>
-  <td>0.010355</td>
-  <td>0.005697</td>
-  <td>0.000444</td>
-  <td>0.052990</td>
-  <td>0.003113</td>
-  <td>0.024960</td>
-  <td>0.002043</td>
-  <td>0.022583</td>
-  <td>63263.423686</td>
-  </tr>
-  <tr>
-  <td><b>theta:10</b></td>
-  <td>0.010334</td>
-  <td>0.009946</td>
-  <td>0.004019</td>
-  <td>0.000643</td>
-  <td>0.039277</td>
-  <td>0.003676</td>
-  <td>0.019284</td>
-  <td>0.003099</td>
-  <td>0.018316</td>
-  <td>4247.798937</td>
-  </tr>
-  <tr>
-  <td><b>theta:11</b></td>
-  <td>0.007608</td>
-  <td>0.006940</td>
-  <td>0.003135</td>
-  <td>0.000344</td>
-  <td>0.038886</td>
-  <td>0.003500</td>
-  <td>0.015557</td>
-  <td>0.002807</td>
-  <td>0.013932</td>
-  <td>1227.660414</td>
-  </tr>
-  <tr>
-  <td><b>theta:12</b></td>
-  <td>0.009769</td>
-  <td>0.009076</td>
-  <td>0.004438</td>
-  <td>0.000278</td>
-  <td>0.047740</td>
-  <td>0.003167</td>
-  <td>0.020410</td>
-  <td>0.002233</td>
-  <td>0.018468</td>
-  <td>32069.801571</td>
-  </tr>
-  <tr>
-  <td><b>theta:13</b></td>
-  <td>0.006919</td>
-  <td>0.005463</td>
-  <td>0.004992</td>
-  <td>0.000168</td>
-  <td>0.048492</td>
-  <td>0.001414</td>
-  <td>0.019961</td>
-  <td>0.000720</td>
-  <td>0.017097</td>
-  <td>4135.111121</td>
-  </tr>
-  <tr>
-  <td><b>theta:14</b></td>
-  <td>0.009404</td>
-  <td>0.008289</td>
-  <td>0.005775</td>
-  <td>0.000052</td>
-  <td>0.052938</td>
-  <td>0.001719</td>
-  <td>0.023506</td>
-  <td>0.000865</td>
-  <td>0.020724</td>
-  <td>2150.289066</td>
-  </tr>
-  <tr>
-  <td><b>tau:7</b></td>
-  <td>0.012937</td>
-  <td>0.012927</td>
-  <td>0.000740</td>
-  <td>0.010421</td>
-  <td>0.015464</td>
-  <td>0.011532</td>
-  <td>0.014361</td>
-  <td>0.011532</td>
-  <td>0.014361</td>
-  <td>657.256612</td>
-  </tr>
-  <tr>
-  <td><b>tau:8</b></td>
-  <td>0.004929</td>
-  <td>0.004927</td>
-  <td>0.000169</td>
-  <td>0.004273</td>
-  <td>0.005760</td>
-  <td>0.004605</td>
-  <td>0.005267</td>
-  <td>0.004597</td>
-  <td>0.005259</td>
-  <td>5056.179222</td>
-  </tr>
-  <tr>
-  <td><b>tau:9</b></td>
-  <td>0.004813</td>
-  <td>0.004813</td>
-  <td>0.000159</td>
-  <td>0.004094</td>
-  <td>0.005520</td>
-  <td>0.004505</td>
-  <td>0.005128</td>
-  <td>0.004502</td>
-  <td>0.005124</td>
-  <td>6868.096254</td>
-  </tr>
-  <tr>
-  <td><b>tau:10</b></td>
-  <td>0.004208</td>
-  <td>0.004226</td>
-  <td>0.000250</td>
-  <td>0.002959</td>
-  <td>0.005030</td>
-  <td>0.003659</td>
-  <td>0.004645</td>
-  <td>0.003704</td>
-  <td>0.004679</td>
-  <td>851.046036</td>
-  </tr>
-  <tr>
-  <td><b>tau:11</b></td>
-  <td>0.002800</td>
-  <td>0.002836</td>
-  <td>0.000408</td>
-  <td>0.000252</td>
-  <td>0.004076</td>
-  <td>0.001867</td>
-  <td>0.003465</td>
-  <td>0.002052</td>
-  <td>0.003545</td>
-  <td>1096.984698</td>
-  </tr>
-  <tr>
-  <td><b>tau:12</b></td>
-  <td>0.003533</td>
-  <td>0.003550</td>
-  <td>0.000287</td>
-  <td>0.000719</td>
-  <td>0.004522</td>
-  <td>0.002957</td>
-  <td>0.004025</td>
-  <td>0.002998</td>
-  <td>0.004055</td>
-  <td>969.361546</td>
-  </tr>
-  <tr>
-  <td><b>tau:13</b></td>
-  <td>0.002276</td>
-  <td>0.002435</td>
-  <td>0.000644</td>
-  <td>0.000008</td>
-  <td>0.003721</td>
-  <td>0.000642</td>
-  <td>0.003138</td>
-  <td>0.000709</td>
-  <td>0.003186</td>
-  <td>409.198900</td>
-  </tr>
-  <tr>
-  <td><b>phi:13<-12</b></td>
-  <td>0.705551</td>
-  <td>0.750541</td>
-  <td>0.191548</td>
-  <td>0.000002</td>
-  <td>0.999934</td>
-  <td>0.106836</td>
-  <td>0.952049</td>
-  <td>0.304632</td>
-  <td>0.999934</td>
-  <td>227.342841</td>
-  </tr>
-</table>
+
+Once the run is finished, there will be five output files:
+1. `baobab-msci.txt`: main outpu file containing the above information
+2. `baobab-msci.mcmc.txt`: MCMC sample of model parameters
+3. `baobab-msci.conditional_a1b1.txt`: MCMC sample of $a$ and $b$ parameters of the gamma distributions in Gibbs sampling, used for generating final posterior summaries.
+4. `baobab-msci.FakeTree.tre`: fitted model, which can be visualized in FigTree; see figure below
+5. `baobab-msci.SeedUsed`: a random seed used by BPP
+
 
 ![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/baobab-msci-final.png)
 
+
 ## Convergence
 
-Try completing 2 runs and analyze convergence. A helpful tool is [Tracer](https://github.com/beast-dev/tracer), but BPP provides some helpful summary statistics too. Here, we provide a python script ([scatter-params.py](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/scripts/scatter-params.py)) to help plot posteriors for theta and tau parameters. If we are satisfied, we can use one MCMC analysis from BPP or combine them to report parameter estimates. The plotting script can be executed from the command line with
+Try completing two runs and assess the convergence. A helpful tool is [Tracer](https://github.com/beast-dev/tracer), but BPP provides some helpful summary statistics too. Here, we provide a python script ([scatter-params.py](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/scripts/scatter-params.py)) to help plot posteriors for theta and tau parameters. If we are satisfied, we can use one MCMC analysis from BPP or combine them to report parameter estimates. The plotting script can be executed from the command line with
 
 ```bash
 # download script
@@ -671,7 +421,7 @@ wget https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/
 chmod +x scatter-params.py
 
 # run script on your two mcmc files
-./scatter-params.py mcmc1.txt mcmc2.txt
+./scatter-params.py <mcmc1.txt> <mcmc2.txt>
 ```
 
 The script will produce three plots, one for thetas (`thetas.pdf`), one for taus (`taus.pdf`) and one for phis (`phis.pdf`).
@@ -702,8 +452,6 @@ Below are some results from our runs.
 
 </table>
 
-### Additional options
+### Additional option: Theta models
 
-See the theta models regarding population size parameters. See page 28 of the [BPP manual](https://github.com/bpp/bpp/blob/master/bpp4DOC.pdf)
-
-#### Next: [Optional: Hypothesis testing with BPP](Hypothesis-testing-with-BPP)
+It is possible to constrain theta parameters in the model using the keyword `thetamodel`. For example, we can force theta to remain unchanged after introgression. See section 5.3 in the [BPP manual](https://github.com/bpp/bpp/blob/master/bpp4DOC.pdf)
