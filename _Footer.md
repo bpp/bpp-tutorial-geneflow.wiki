@@ -1,1 +1,1 @@
-[First day](https://github.com/bpp/bpp-tutorial-geneflow/wiki/First-Day) | [Third day](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Third-Day) | [Fourth day](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Fourth-Day)
+[ML](Maximum-likelihood-inference) | [Inferring species trees](Species-tree-inference) | [Inferring gene flow](Inferring-gene-flow) | [Species delimitation](Species-delimitation)
