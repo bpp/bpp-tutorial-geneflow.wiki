@@ -5,8 +5,8 @@
 - [Species tree inference](Species-tree-inference-(Baobab-dataset))
 
 ## [Inferring gene flow](Inferring-gene-flow)
-- [Introgression models](Introgression-models)
-- [Migration models](Migration-models)
+- [Introgression models](Introgression-model-(MSC‐I))
+- [Migration models](Migration-model-(MSC‐M))
 
 ## [Species delimitation](Species-delimitation)
 
