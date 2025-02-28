@@ -25,5 +25,3 @@
 ## [Demo: Parameter estimation under the MSC (Baobab dataset)](Parameter-estimation-under-the-MSC-(Baobab-dataset))
 * [Running BPP](Parameter-estimation-under-the-MSC-(Baobab-dataset)#Running-BPP)
 * [Output files](Parameter-estimation-under-the-MSC-(Baobab-dataset)#Output-files)
-
-## [BPP Documentation](BPP-Documentation)
