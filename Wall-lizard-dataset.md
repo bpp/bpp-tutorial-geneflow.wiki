@@ -1,4 +1,4 @@
-## Data
+## Sequence data
 
 The Lacertidae are the family of the wall lizards or also known as true lizards, or sometimes simply lacertas, which are native to Afro-Eurasia. It is a diverse family with about 360 species in 39 genera. They represent the most common reptile group in Europe.
 
