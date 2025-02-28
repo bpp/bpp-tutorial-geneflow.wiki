@@ -12,7 +12,7 @@
 * [Model choice](Inferring-maximum-likelihood-trees#model-choice)
 * [Bootstrap support](Inferring-maximum-likelihood-trees#bootstrap-support-values)
 
-## [Concatenation trees](Concatenation-trees)
-* [Concatenated alignment](Concatenation-trees#concatenated-alignment)
-* [Concatenated ML tree](Concatenation-trees#concatenated-ml-tree)
-* [Gene concordance factor (gCF)](Concatenation-trees#gene-concordance-factor-gcf)
+## [Concatenation](Concatenation)
+* [Concatenated alignment](Concatenation#concatenated-alignment)
+* [Concatenated ML tree](Concatenation#concatenated-ml-tree)
+* [Gene concordance factor (gCF)](Concatenation#gene-concordance-factor-gcf)
