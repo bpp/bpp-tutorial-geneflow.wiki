@@ -53,4 +53,4 @@ Type `:q` to exit the alan viewer.
 You will notice that the sequences are not aligned! We need to align them first before doing phylogenetic inference.
 
 
-Next, [Alignment filtering](Alignment)
+Next, [Alignment and filtering](Alignment)
