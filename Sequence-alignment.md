@@ -1,4 +1,3 @@
-## Background
 Identifying homologous residues across genes entails aligning the genes, through the addition of gaps within the sequences so that, in the final multiple sequence alignment, the residues in each column of the alignment should have descended from the same ancestral residue.
 
 The most commonly used methods adopt the progressive approach, including Muscle, Clustal and MAFFT. These methods first make a rough estimate of how similar each pair of sequences is and use this information to produce an approximate guide tree of relationships between sequences. They then build up the alignment by first aligning the most similar pair of sequences and progressively adding more distantly related sequences, according to the guide tree, to this fixed alignment. The major drawback of this approach is that the alignment errors early on propagate throughout the alignment of all sequences. To address this problem most of these aligners include refinement steps, in which they improve the guide tree and subsequently the alignment.
@@ -117,6 +116,6 @@ mv filtering.py ../
 **Q: How many loci and sequences were removed?**
 
 
-Next, [Gene tree inference using maximum likelihood](Maximum-Likelihood-Gene-Tree-Inference)
+Next, [Inferring maximum likelihood trees](Inferring-maximum-likelihood-trees)
 
 Previous, [Dataset](Dataset)
