@@ -1,10 +1,8 @@
-## [Concatenation vs. Species Tree methods](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Concatenation-vs.-Species-Trees)
-
 ## [Species tree inference with Astral (Baobab dataset)](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Species-Tree-inference-with-Astral)
 
 ## Species tree inference with BPP
 
-### [Optional: Installation (if running on own computer)](Installation)
+### [Installation](Installation)
 * [Compiling BPP from source](Installation#Compiling-BPP-from-source)
 * [Pre-compiled BPP binaries](Installation#Pre-compiled-BPP-binaries)
 * [Setting up the PATH variable - Linux example](Installation#setting-up-the-path-variable---linux-example)
