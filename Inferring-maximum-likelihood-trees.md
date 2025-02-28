@@ -211,6 +211,8 @@ for i in *contree; do grep -o ")[0-9][0-9]*:" $i | sed "s/[):]//g" | awk '{ tota
 
 **Q: How are the average bootstrap values? Can you think of some reasons why?**
 
-Next, [Concatenation trees](Concatenation-trees)
+***
+
+Next, [Concatenation](Concatenation)
 
 Previous, [Sequence alignment](Sequence-alignment)
