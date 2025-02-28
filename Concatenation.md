@@ -116,8 +116,8 @@ iqtree2 -t ../concat-iqtree-gtr/iqtree-T5.contree --gcf gene_trees-gtr.nwk --pre
 ```
 
 
-# Optional topics
-## Number of starting trees
+## Optional topics
+### Number of starting trees
 
 `--tree pars{N},rand{M}` option specifies the number of starting trees
 
@@ -159,7 +159,7 @@ Use `cat` to examine the `.rfDistances` file.
 **Q: are there topological differences this time? what does this tell us?**
 
 
-## Parallelization
+### Parallelization
 
 By default, RAxML-NG will use a set of heuristics to determine the most efficient parallelization scheme given the specific dataset, analysis parameters and hardware configuration at hand. If multiple tree inferences are requested (e.g., with --search or --all command), then RAxML-NG will consider running multiple searches ("workers") in parallel (coarse-grained parallelization). If the alignment is long then it might be suitable to run with multiple threads (fine-grained parallelization).
 
