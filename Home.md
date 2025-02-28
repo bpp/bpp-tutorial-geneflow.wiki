@@ -1,3 +1,5 @@
+Adapted from [Physalia Phylogenomics course](https://github.com/Pas-Kapli/phylophysalia2023)
+
 # Maximum likelihood inference
 
 ## [Dataset](Dataset)
