@@ -5,33 +5,31 @@ In this demo we will infer the parameters for the MSC-I model with the following
 We will use the following folder structure:
 ```
 .
-`-- msci
-    |-- baobab
-    |   |-- A00
-    |   |   |-- baobab.A00.ctl
-    |   |   `-- baobab.A00.msci.ctl
-    |   |-- A01
-    |   |   `-- baobab.A01.ctl
-    |   |-- baobab.map.txt
-    |   `-- baobab.phy
-    `-- bpp
-        `-- a00
-            |-- r1
-            |   `-- baobab.A00.msci.ctl
-            `-- r2
-                `-- baobab.A00.msci.ctl
+|-- baobab
+|   |-- A00
+|   |   |-- baobab.A00.ctl
+|   |   `-- baobab.A00.msci.ctl
+|   |-- A01
+|   |   `-- baobab.A01.ctl
+|   |-- baobab.map.txt
+|   `-- baobab.phy
+`-- bpp
+    `-- a00
+        |-- r1
+        |   `-- baobab.A00.msci.ctl
+        `-- r2
+            `-- baobab.A00.msci.ctl
 
-9 directories, 7 files
+8 directories, 7 files
 ```
 
 Below are the steps to create the folder structure, download the data files, and copy control files to the folders where we will run BPP:
 
 ```bash
 # create folder structure
-mkdir -p msci/bpp/a00/r{1,2}
+mkdir -p bpp/a00/r{1,2}
 
 # download and extract data files
-cd msci
 wget https://github.com/bpp/bpp-tutorial-geneflow/raw/main/data/baobab.tar.gz
 tar zxvf baobab.tar.gz
 rm baobab.tar.gz
@@ -57,7 +55,7 @@ hybridization d Arub, e Amad as y z tau=yes,yes phi=0.1
 
 You can create the file with the following commands without the need of using an editor:
 ```bash
-cd msci/bpp/a00
+cd bpp/a00
 echo 'tree (Smic,(Agre,(Adig,(Arub,(Agra,Amad)e)d)c)b)a;' > baobab-msci-defs.txt
 echo 'hybridization d Arub, e Amad as y z tau=yes,yes phi=0.1' >> baobab-msci-defs.txt 
 ```
@@ -130,7 +128,7 @@ We typically use `betaprior = 1 1` which is equivalent to the uniform distributi
 
 ## Running BPP
 
-Check that the BPP control files in `msci/bpp/a00/r1` and `msci/bpp/a00/r2` point to the right PHYLIP (sequence alignment) and map files. They should have the following form:
+Check that the BPP control files in `bpp/a00/r1` and `bpp/a00/r2` point to the right PHYLIP (sequence alignment) and map files. They should have the following form:
 
 ```
  seqfile = ../../../baobab/baobab.phy
@@ -139,7 +137,7 @@ Imapfile = ../../../baobab/baobab.map.txt
 
 You can check by:
 ```bash
-cd msci/bpp/a00
+cd bpp/a00
 cat r1/baobab.A00.msci.ctl
 cat r2/baobab.A00.msci.ctl
 ```
