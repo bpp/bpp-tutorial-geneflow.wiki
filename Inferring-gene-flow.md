@@ -6,8 +6,8 @@ BPP implements two models of gene flow:
 
 ## Demos
 * Baobab dataset
-* [Parameter estimation under the MSC-I model](Parameter-estimation-under-the-MSC-I-(Baobab-dataset))
-* [Parameter estimation under the MSC-M model](Parameter-estimation-under-the-MSC-M-(Baobab-dataset))
+* [Parameter estimation under the MSC-I model](Parameter-estimation-under-the-MSC‐I-(Baobab-dataset,-model-A))
+* [Parameter estimation under the MSC-M model](Parameter-estimation-under-the-MSC‐M-(Baobab-dataset))
 
 ## [Bayesian testing of gene flow](Bayesian-testing-of-gene-flow)
 
