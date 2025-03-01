@@ -175,6 +175,8 @@ bpp --cfile baobab.A00.msci.ctl
 ### Synchronization point: Make sure everybody reached this stage
 ***
 
+See a sample output file `baobab-msci.txt` [here](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/output/out-short-mscid/baobab-msci.r1.txt).
+
 ## Screen output
 
 The first part of the output is similar to the [output of the A00 run for the MSC model](Parameter-estimation-under-the-MSC-(Baobab-dataset)#output-screen). In addition, it includes a table detailing the node relationships within the species tree, as well as information on nodes participating in hybridization or introgression events.
@@ -494,7 +496,6 @@ wget https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/
 chmod +x scatter-params.py
 ```
 
-
 Then run script on your two mcmc files:
 ```bash
 ./scatter-params.py <mcmc1.txt> <mcmc2.txt>
@@ -513,6 +514,9 @@ The script will produce three plots, one for thetas (`thetas.pdf`), one for taus
 <p align="center">
   <img width="500" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/fourth-day/output/out-short-mscid/phis.png">
 </p>
+
+## Testing for gene flow using Bayes factors
+
 
 
 ### Additional option: Theta models
