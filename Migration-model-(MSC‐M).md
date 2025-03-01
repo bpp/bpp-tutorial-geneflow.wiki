@@ -57,6 +57,11 @@ migration = 2
 In the above example, $\varpi_{SC}$ is applied to all loci with the default prior $G(2,1)$, but $\varpi_{AC}$ varies among loci according to the shape parameter $\alpha_\varpi = 5$, and the mean rate for all loci $\overline{\varpi}_{AC}$ is assigned the gamma prior $G(2,0.5)$.
 
 
+## Demos
+
+* [Parameter estimation under the MSC-M model](Parameter-estimation-under-the-MSC‐M-(Baobab-dataset))
+
+
 ## References
 
 * Flouri T., Jiao X., Huang J., Rannala B., Yang Z. (2023)
