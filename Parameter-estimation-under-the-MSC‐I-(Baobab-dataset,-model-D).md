@@ -1,6 +1,6 @@
 In this demo we will infer the parameters for the MSC-I model with the following topology using the Baobabs dataset.
 
-![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/baobab-tree1-msci.pdf)
+![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/baobab-tree1-msci.png)
 
 We will use the following folder structure:
 ```
