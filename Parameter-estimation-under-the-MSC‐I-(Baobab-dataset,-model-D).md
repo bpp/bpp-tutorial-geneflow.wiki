@@ -1,6 +1,4 @@
-In this demo we will infer the parameters for the MSC-I model with the following topology using the Baobabs dataset.
-
-![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/baobab-tree1-msci.png)
+This demo we will infer the parameters for the MSC-I model with the following topology using the Baobabs dataset.
 
 <p align="center">
   <img width="450" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/baobab-tree1-msci.png">
@@ -48,40 +46,43 @@ You can check if your folder structure resembles the one described above using t
 tree --charset=ascii
 ```
 
-## Constructing the newick string for an MSC-I model
+## Constructing a newick tree for the MSC-I model
 
 Create a file called `baobab-msci-defs.txt` and use the following specification:
 
 ```
-tree (Smic,(Agre,(Adig,(Arub,(Agra,Amad)e)d)c)b)a;
-hybridization d Arub, e Amad as y z tau=yes,yes phi=0.1
+tree (((((Amad, Arub)e, Agra)d, Adig)c, Agre)b, Smic)a;
+bidirection Adig c, Agre b as x y phi=0.2,0.2
 ```
 
-You can create the file with the following commands without the need of using an editor:
+This can be done by typing
 ```bash
 cd bpp/a00
-echo 'tree (Smic,(Agre,(Adig,(Arub,(Agra,Amad)e)d)c)b)a;' > baobab-msci-defs.txt
-echo 'hybridization d Arub, e Amad as y z tau=yes,yes phi=0.1' >> baobab-msci-defs.txt 
+echo 'tree (((((Amad, Arub)e, Agra)d, Adig)c, Agre)b, Smic)a;' > baobab-msci-defs.txt
+echo 'bidirection Adig c, Agre b as x y phi=0.2,0.2' >> baobab-msci-defs.txt 
 ```
-and then run the `--msci-create` switch:
+
+and then run `bpp` with `--msci-create`:
+
 ```bash
 bpp --msci-create baobab-msci-defs.txt
 ```
 
-You should obtain the following newick string:
+You should obtain the following newick tree:
 ```
-(Smic, (Agre,(Adig,((z[&phi=0.100000,tau-parent=yes],Arub)y,(Agra,(Amad)z[&phi=0.900000,tau-parent=yes])e)d)c)b)a;
+(((((Amad,Arub)e,Agra)d,(Adig,Y[&phi=0.200000])X)c,(Agre,X[&phi=0.200000])Y)b, Smic)a;
 ```
+
 For more information on the `--msci-create` option, see the [documentation](https://github.com/bpp/bpp/releases/download/v4.8.2/msci-create.pdf).
 
-We will use the following control file for the inference (which already includes the correct MSC-I model):
+To perform posterior inference, create a control file called `baobab.A00.msci.ctl` in `bpp/a00/` with the following content:
 
 ```
           seed =  -1
 
        seqfile = ../../../baobab/baobab.phy
       Imapfile = ../../../baobab/baobab.map.txt
-       jobname = model3
+       jobname = baobab-msci
 
  speciesdelimitation = 0
          speciestree = 0
@@ -90,7 +91,7 @@ We will use the following control file for the inference (which already includes
 
   species&tree = 6  Adig Agra Agre Amad Arub Smic
                     3    2    1    2    2    1
-                    (Smic, (Agre,(Adig,((z[&phi=0.200000,tau-parent=yes],Arub)y,(Agra,(Amad)z[&phi=0.800000,tau-parent=yes])e)d)c)b)a;
+                    (((((Amad,Arub)e,Agra)d,(Adig,Y[&phi=0.200000])X)c,(Agre,X[&phi=0.200000])Y)b, Smic)a;
          phase = 0 0 0 0 0 0
                   
         sedata = 1    # 0: no data (prior); 1:seq like
@@ -98,9 +99,9 @@ We will use the following control file for the inference (which already includes
 
      cleandata = 0    # remove sites with ambiguity data (1:yes, 0:no)?
 
-    thetaprior = 2 0.01    # invgamma(a, b) for theta
-      tauprior = 3 0.07    # invgamma(a, b) for root tau
-      phiprior = 1 1       # Beta(a,b)
+    thetaprior = gamma 2 400  # gamma(a, b) for theta
+      tauprior = gamma 3 200  # gamma(a, b) for root tau & Dirichlet(a) for other tau's
+      phiprior = 1 1          # beta(a,b)
 
      locusrate = 0
          clock = 1 
@@ -108,14 +109,19 @@ We will use the following control file for the inference (which already includes
       finetune = 1
          print = 1 0 0 0   # MCMC samples, locusrate, heredityscalars, Genetrees
         burnin = 50000
-      sampfreq = 2
-       nsample = 50000
+      sampfreq = 10
+       nsample = 10000
+```
 
-    #  threads = 4 1 1
+Then symlink (or copy) this to the two run directories:
+
+```bash
+ln -s baobab.A00.msci.ctl r1
+ln -s baobab.A00.msci.ctl r2
 ```
 
 
-## Prior distribution
+## Prior distributions
 
 Note that we have the new keyword `phiprior` in the control file, which is used to assign a Beta prior on the parameter $\varphi$ (introgression probability).
 
@@ -141,7 +147,6 @@ Imapfile = ../../../baobab/baobab.map.txt
 
 You can check by:
 ```bash
-cd bpp/a00
 cat r1/baobab.A00.msci.ctl
 cat r2/baobab.A00.msci.ctl
 ```
@@ -159,8 +164,9 @@ If you run into problems with core pinning, or BPP exits with the error: "Error 
 bpp --no-pin --cfile baobab.A00.msci.ctl
 ```
 
-We should run the program at least twice and compare the outputs to check for convergence.
+We should run the program at least twice and compare the outputs from the two runs to check for convergence.
 
+To do another run:
 ```bash
 cd ../r2
 bpp --cfile baobab.A00.msci.ctl
@@ -169,53 +175,106 @@ bpp --cfile baobab.A00.msci.ctl
 ### Synchronization point: Make sure everybody reached this stage
 ***
 
+## Screen output
+
 The first part of the output is similar to the [output of the A00 run for the MSC model](Parameter-estimation-under-the-MSC-(Baobab-dataset)#output-screen). In addition, it includes a table detailing the node relationships within the species tree, as well as information on nodes participating in hybridization or introgression events.
 See a sample [output file](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/output/out-long/out.long.A00.msci.r1.txt) for the MSC-I analysis.
 
 ```
-Analysis started at: Tue Dec  3 14:49:45 2024
-Using BPP version: 4.8.2
-pver sha1: 1a053a3b61831dc4fb680235a5f6e63e8158ea54
-Command: bpp --cfile baobab.A00.msci.ctl 
-
-Seed: 183243873 (randomly generated)
-Initial species tree: (Smic, (Agre,(Adig,((z[&phi=0.200000,tau-parent=yes],Arub)y,(Agra,(Amad)z[&phi=0.800000,tau-parent=yes])e)d)c)b)a;
+.
+.
+Starting timer..
+Seed: -794801753 (randomly generated)
+Parsing species tree... Done
 Species tree contains hybridization/introgression events.
 
-Hybridization events: 1
-Bidirectional introgressions: 0
+Hybridization events: 0
+Bidirectional introgressions: 1
 Label        Node  Child1  Child2  Parent
-Adig            0     N/A     N/A       8
-Agra            1     N/A     N/A      11
-Agre            2     N/A     N/A       7
-Amad            3     N/A     N/A      12
+Adig            0     N/A     N/A      11
+Agra            1     N/A     N/A       9
+Agre            2     N/A     N/A      12
+Amad            3     N/A     N/A      10
 Arub            4     N/A     N/A      10
 Smic            5     N/A     N/A       6
-a               6       5       7     N/A
-b               7       2       8       6
-c               8       0       9       7
-d               9      10      11       8
-y              10      13       4       9
-e              11       1      12       9
-z              12       3     N/A      11   [tau = 1, phi = 0.800000, prop_tau = 1, has_phi = 1]  phi_z : e -> z
-z              13     N/A     N/A      10   Mirrored hybridization node [Hybrid = z (12)]   [tau = 1, phi = 0.200000, prop_tau = 0, has_phi = 0]
+a               6       7       5     N/A
+b               7       8      12       6
+c               8       9      11       7
+d               9      10       1       8
+e              10       3       4       9
+x              11       0      14       8   [tau = 1, phi = 0.800000, prop_tau = 1, has_phi = 0]
+y              12       2      13       7   [tau = 1, phi = 0.800000, prop_tau = 0, has_phi = 0]
+x              13     N/A     N/A      12   Mirrored bidirection node [Hybrid = x (11)]   [tau = 0, phi = 0.200000, prop_tau = 0, has_phi = 1]  phi_x : y -> x
+y              14     N/A     N/A      11   Mirrored bidirection node [Hybrid = y (12)]   [tau = 0, phi = 0.200000, prop_tau = 0, has_phi = 1]  phi_y : x -> y
+.
+.
+```
 
+The last four lines indicate that nodes `x` and `y` are "hybridization" nodes, each having two parent nodes (hence listed twice). For example, the parents of `x` have indices nodes 8 and 12, which correspond to nodes `c` and `y`, respectively. The last two lines also contain the definition of the two introgression probabilities: `phi_x : y -> x` ($\varphi_x$) and `phi_y : x -> y` ($\varphi_y$).
+
+Next, BPP summarises the input data and the model:
+
+```
  Locus | Model | Sequences | Length | Ambiguous sites | Compressed | Base freqs 
 -------+-------+-----------+--------+-----------------+------------+------------
      1 |  JC69 |        10 |    960 |              12 |         19 |      Fixed 
      2 |  JC69 |        10 |    933 |              72 |         18 |      Fixed 
 .
 .
-.
-```
 
-The last two lines of the table:
+Parsing map file...
+Adi001 Adig
+Adi002 Adig
+Aga001 Agra
+Aga002 Agra
+Age001 Agre
+Ama006 Amad
+Ama018 Amad
+Aru001 Arub
+Aru127 Arub
+Smi165 Smic
+ Done
+
+Per-locus sequences in data and 'species&tree' tag:
+C.File | Data |                Status                | Population
+-------+------+--------------------------------------+-----------
+     3 |    2 | [OK]                                 | Adig      
+     2 |    2 | [OK]                                 | Agra      
+     1 |    1 | [OK]                                 | Agre      
+     2 |    2 | [OK]                                 | Amad      
+     2 |    2 | [OK]                                 | Arub      
+     1 |    1 | [OK]                                 | Smic      
+
+
+Map of populations and ancestors (1 in map indicates ancestor):
+   Species   1  2  3  4  5  6  7  8  9  10  11  12  13  14  15
+ 1 Adig      1  0  0  0  0  0  1  1  1  0   0   1   1   1   0
+ 2 Agra      0  1  0  0  0  0  1  1  1  1   0   0   0   0   0
+ 3 Agre      0  0  1  0  0  0  1  1  1  0   0   1   1   0   1
+ 4 Amad      0  0  0  1  0  0  1  1  1  1   1   0   0   0   0
+ 5 Arub      0  0  0  0  1  0  1  1  1  1   1   0   0   0   0
+ 6 Smic      0  0  0  0  0  1  1  0  0  0   0   0   0   0   0
+ 7 a         0  0  0  0  0  0  1  0  0  0   0   0   0   0   0
+ 8 b         0  0  0  0  0  0  1  1  0  0   0   0   0   0   0
+ 9 c         0  0  0  0  0  0  1  1  1  0   0   0   0   0   0
+10 d         0  0  0  0  0  0  1  1  1  1   0   0   0   0   0
+11 e         0  0  0  0  0  0  1  1  1  1   1   0   0   0   0
+12 x         0  0  0  0  0  0  1  1  1  0   0   1   0   0   0
+13 y         0  0  0  0  0  0  1  1  0  0   0   0   1   0   0
+14 x         0  0  0  0  0  0  1  1  0  0   0   0   1   1   0
+15 y         0  0  0  0  0  0  1  1  1  0   0   1   0   0   1
+
+Generating gene trees.... Done
+
+Initial MSC density and log-likelihood of observing data:
+log-PG0 = 4253.643308   log-L0 = -474669.864998
+
+[EXPERIMENTAL] - New extended IM rubberband algorithm
+Theta proposal: Mixed: Sliding window (0.20) + Inv-G approx Gibbs (0.80))
+Linked thetas: none
+0:00 taken to read and process data..
+Restarting timer...
 ```
-z              12       3     N/A      11   [tau = 1, phi = 0.800000, prop_tau = 1, has_phi = 1]  phi_z : e -> z
-z              13     N/A     N/A      10   Mirrored hybridization node [Hybrid = z (12)]   [tau = 1, phi = 0.200000, prop_tau = 0, has_phi = 0]
-```
-indicate that node `z` is a so-called "hybridization" node, and has two parents (hence listed twice), node e and y with indices 11 and 10.
-Furthermore, it defines the parameter `phi_z : e -> z` ($\varphi_z$) as the proportion of genetic material in **z** originating from the ancestor **e**.
 
 The next part provides a description of the values printed on screen during the MCMC run. BPP prints many values on screen which we can cluster into three categories:
 
@@ -244,72 +303,85 @@ theta3: mean theta of node 4
   tau1: mean tau of node 6
   tau2: mean tau of node 7
   tau3: mean tau of node 8
-  phi1: mean of phi_z : e -> z
+  phi1: mean of phi_x : y -> x
+  phi2: mean of phi_y : x -> y
 log-PG: log-probability of gene trees (MSCi)
  log-L: mean log-L of observing data
 
      |            Acceptance proportions            |
-Prgs | Gage Gspr  th1  th2  thg  tau  mix phis phig | theta1 theta2 theta3    tau1   tau2   tau3    phi1       log-PG          log-L
-------------------------------------------------------------------------------------------------------------------------------------
+Prgs | Gage Gspr  th1  th2  thg  tau  mix phis phig | theta1 theta2 theta3    tau1   tau2   tau3    phi1   phi2       log-PG          log-L
+-------------------------------------------------------------------------------------------------------------------------------------------
+ -45%  0.32 0.41 0.67 0.61 0.94 0.08 0.01 0.99 1.00   0.0059 0.0053 0.0044  0.0134 0.0131 0.0049  0.0966 0.7366   3544.58397  -451106.27456  0:28
+ -40%  0.32 0.41 0.68 0.62 0.94 0.08 0.00 0.99 1.00   0.0059 0.0053 0.0045  0.0134 0.0132 0.0049  0.1003 0.7385   3556.31541  -451094.28833  0:57
+ -37%  0.32 0.41 0.68 0.63 0.94 0.08 0.00 0.99 1.00   0.0059 0.0053 0.0044  0.0132 0.0129 0.0049  0.1216 0.7313   3589.05710  -451089.16198
 
                      Gage    Gspr     th1     th2     tau     mix    phis  
-Current Pjump:     0.32210 0.41077 0.66919 0.61344 0.12646 0.00616 0.99418
+Current Pjump:     0.32121 0.41035 0.68302 0.62502 0.08164 0.00472 0.98733
 Current finetune:  5.00000 0.00100 0.00050 0.00200 0.00100 0.30000 0.00100
-New finetune:      5.43702 0.00148 0.00172 0.00565 0.00040 0.00570 0.21467
+New finetune:      5.41911 0.00148 0.00181 0.00587 0.00025 0.00437 0.09858
 
-=> 'finetune = 1 Gage:5.437019 Gspr:0.001477 th1:0.001715 th2:0.005650 tau:0.000395 mix:0.005697 phis:0.214669'
+=> 'finetune = 1 Gage:5.419111 Gspr:0.001475 th1:0.001805 th2:0.005875 tau:0.000253 mix:0.004365 phis:0.098578'
 
-  -5%  0.32 0.34 0.30 0.39 0.94 0.20 0.51 0.08 1.00   0.0061 0.0054 0.0047  0.0128 0.0049 0.0048  0.7186   3495.93925  -451077.39371  1:33
-
-                     Gage    Gspr     th1     th2     tau     mix    phis  
-Current Pjump:     0.32165 0.33510 0.29918 0.38715 0.20223 0.51328 0.08053
-Current finetune:  5.43702 0.00148 0.00172 0.00565 0.00040 0.00570 0.21467
-New finetune:      5.90246 0.00168 0.00171 0.00772 0.00025 0.01166 0.05358
-
-=> 'finetune = 1 Gage:5.902462 Gspr:0.001685 th1:0.001710 th2:0.007719 tau:0.000255 mix:0.011658 phis:0.053581'
+ -35%  0.32 0.33 0.22 0.29 0.95 0.34 0.64 0.30 1.00   0.0058 0.0053 0.0044  0.0126 0.0117 0.0048  0.2044 0.7045   3550.73115  -451072.03009  1:26
+ -30%  0.32 0.33 0.23 0.31 0.95 0.34 0.63 0.31 1.00   0.0058 0.0052 0.0044  0.0124 0.0115 0.0048  0.2127 0.6949   3572.09331  -451069.88734  1:56
+ -25%  0.32 0.34 0.24 0.32 0.95 0.32 0.61 0.30 1.00   0.0059 0.0053 0.0044  0.0130 0.0124 0.0048  0.1662 0.7154   3542.00140  -451074.89713  2:26
 
 
                      Gage    Gspr     th1     th2     tau     mix    phis  
-Current Pjump:     0.32286 0.31174 0.26369 0.32104 0.31699 0.34000 0.37608
-Current finetune:  5.90246 0.00168 0.00171 0.00772 0.00025 0.01166 0.05358
-New finetune:      6.43645 0.00176 0.00148 0.00836 0.00027 0.01353 0.07052
+Current Pjump:     0.32059 0.33603 0.23604 0.31958 0.31829 0.61232 0.30035
+Current finetune:  5.41911 0.00148 0.00181 0.00587 0.00025 0.00437 0.09858
+New finetune:      5.85973 0.00169 0.00138 0.00633 0.00027 0.01229 0.09871
 
-=> 'finetune = 1 Gage:6.436446 Gspr:0.001762 th1:0.001475 th2:0.008361 tau:0.000272 mix:0.013531 phis:0.070522'
+=> 'finetune = 1 Gage:5.859731 Gspr:0.001688 th1:0.001377 th2:0.006329 tau:0.000271 mix:0.012285 phis:0.098712'
 
-   0%  0.32 0.30 0.34 0.36 0.93 0.30 0.30 0.36 1.00   0.0060 0.0054 0.0043  0.0126 0.0049 0.0048  0.6638   3483.53752  -451074.91541  3:05
+ -20%  0.32 0.31 0.34 0.41 0.94 0.29 0.37 0.28 1.00   0.0059 0.0052 0.0044  0.0133 0.0131 0.0049  0.1382 0.7374   3565.97303  -451079.93841  2:58
+ -15%  0.32 0.31 0.35 0.40 0.94 0.28 0.36 0.28 1.00   0.0059 0.0052 0.0044  0.0134 0.0132 0.0049  0.1275 0.7387   3562.40911  -451079.19182  3:29
+ -12%  0.32 0.31 0.35 0.40 0.94 0.28 0.36 0.28 1.00   0.0059 0.0053 0.0044  0.0134 0.0132 0.0049  0.1248 0.7388   3563.90697  -451078.88961
 
                      Gage    Gspr     th1     th2     tau     mix    phis  
-Current Pjump:     0.32315 0.30354 0.33632 0.35849 0.29838 0.30304 0.35553
-Current finetune:  6.43645 0.00176 0.00148 0.00836 0.00027 0.01353 0.07052
-New finetune:      7.02621 0.00179 0.00169 0.01036 0.00027 0.01369 0.08648
+Current Pjump:     0.32201 0.31235 0.35026 0.40306 0.28029 0.36168 0.27962
+Current finetune:  5.85973 0.00169 0.00138 0.00633 0.00027 0.01229 0.09871
+New finetune:      6.36968 0.00177 0.00166 0.00912 0.00025 0.01539 0.09102
 
-=> 'finetune = 1 Gage:7.026211 Gspr:0.001787 th1:0.001690 th2:0.010359 tau:0.000270 mix:0.013692 phis:0.086478'
+=> 'finetune = 1 Gage:6.369682 Gspr:0.001770 th1:0.001658 th2:0.009116 tau:0.000251 mix:0.015391 phis:0.091021'
 
-   5%  0.32 0.30 0.29 0.22 0.93 0.30 0.30 0.46 1.00   0.0061 0.0054 0.0052  0.0129 0.0049 0.0048  0.6155   3478.90683  -451078.48487  4:38
-  10%  0.32 0.30 0.30 0.24 0.93 0.30 0.30 0.44 1.00   0.0060 0.0054 0.0050  0.0130 0.0049 0.0048  0.6773   3490.21027  -451079.30802  6:11
-  15%  0.32 0.30 0.31 0.24 0.93 0.30 0.30 0.43 1.00   0.0060 0.0054 0.0050  0.0130 0.0049 0.0048  0.6627   3461.78647  -451079.37605  7:44
-  20%  0.32 0.30 0.31 0.25 0.93 0.30 0.30 0.42 1.00   0.0060 0.0054 0.0049  0.0130 0.0049 0.0048  0.6783   3525.40702  -451078.93763  9:17
-  25%  0.32 0.30 0.31 0.25 0.93 0.30 0.30 0.42 1.00   0.0060 0.0054 0.0048  0.0130 0.0049 0.0048  0.6882   3513.66774  -451079.14222  10:49
-  30%  0.32 0.30 0.32 0.26 0.93 0.30 0.31 0.41 1.00   0.0060 0.0054 0.0049  0.0130 0.0049 0.0048  0.7008   3524.37237  -451079.29153  12:22
-  35%  0.32 0.30 0.32 0.26 0.93 0.30 0.31 0.41 1.00   0.0060 0.0054 0.0048  0.0129 0.0049 0.0048  0.7024   3546.28025  -451078.84802  13:55
-  40%  0.32 0.30 0.32 0.26 0.93 0.30 0.31 0.41 1.00   0.0060 0.0054 0.0048  0.0129 0.0049 0.0048  0.7064   3519.00525  -451078.61262  15:28
-  45%  0.32 0.30 0.32 0.26 0.93 0.30 0.30 0.41 1.00   0.0060 0.0054 0.0048  0.0129 0.0049 0.0048  0.7083   3530.47601  -451078.44390  17:00
-  50%  0.32 0.30 0.32 0.26 0.93 0.30 0.30 0.41 1.00   0.0060 0.0054 0.0048  0.0129 0.0049 0.0048  0.7082   3520.59248  -451078.30874  18:33
-  55%  0.32 0.30 0.32 0.26 0.93 0.30 0.30 0.40 1.00   0.0060 0.0054 0.0048  0.0129 0.0049 0.0048  0.7117   3521.83246  -451078.43689  20:06
-  60%  0.32 0.30 0.32 0.27 0.93 0.30 0.30 0.40 1.00   0.0060 0.0054 0.0048  0.0129 0.0049 0.0048  0.7114   3535.56803  -451078.62761  21:39
-  65%  0.32 0.30 0.32 0.27 0.93 0.30 0.30 0.40 1.00   0.0060 0.0054 0.0047  0.0129 0.0049 0.0048  0.7110   3512.17479  -451078.59613  23:11
-  70%  0.32 0.30 0.32 0.27 0.93 0.30 0.30 0.40 1.00   0.0060 0.0054 0.0047  0.0129 0.0049 0.0048  0.7123   3514.93797  -451078.53296  24:44
-  75%  0.32 0.30 0.32 0.27 0.93 0.30 0.30 0.40 1.00   0.0060 0.0054 0.0047  0.0130 0.0049 0.0048  0.7099   3495.25222  -451078.69395  26:17
-  80%  0.32 0.30 0.32 0.27 0.93 0.30 0.30 0.40 1.00   0.0060 0.0054 0.0048  0.0130 0.0049 0.0048  0.7006   3484.34576  -451078.72453  27:50
-  85%  0.32 0.30 0.32 0.27 0.93 0.30 0.30 0.40 1.00   0.0060 0.0054 0.0048  0.0130 0.0049 0.0048  0.7005   3548.81521  -451078.64646  29:22
-  90%  0.32 0.30 0.32 0.27 0.93 0.30 0.30 0.40 1.00   0.0060 0.0054 0.0048  0.0129 0.0049 0.0048  0.7010   3525.24780  -451078.55554  30:55
-  95%  0.32 0.30 0.32 0.27 0.93 0.30 0.30 0.39 1.00   0.0060 0.0054 0.0048  0.0129 0.0049 0.0048  0.7038   3516.26405  -451078.52789  32:28
- 100%  0.32 0.30 0.33 0.27 0.94 0.30 0.30 0.39 1.00   0.0060 0.0054 0.0048  0.0129 0.0049 0.0048  0.7057   3531.22064  -451078.50442  34:01
+ -10%  0.32 0.30 0.22 0.25 0.94 0.29 0.30 0.32 1.00   0.0059 0.0053 0.0044  0.0135 0.0133 0.0049  0.1307 0.7398   3546.67042  -451078.93730  4:00
+  -5%  0.32 0.30 0.24 0.25 0.95 0.32 0.30 0.33 1.00   0.0059 0.0053 0.0044  0.0129 0.0123 0.0049  0.1748 0.7178   3564.90472  -451074.85603  4:31
+   0%  0.32 0.30 0.24 0.25 0.95 0.32 0.30 0.33 1.00   0.0058 0.0053 0.0044  0.0128 0.0124 0.0048  0.1743 0.7211   3569.36430  -451074.64288  5:00
 
-34:01 spent in MCMC
+
+                     Gage    Gspr     th1     th2     tau     mix    phis  
+Current Pjump:     0.32087 0.30239 0.24451 0.25478 0.32167 0.30064 0.32558
+Current finetune:  6.36968 0.00177 0.00166 0.00912 0.00025 0.01539 0.09102
+New finetune:      6.89478 0.00179 0.00132 0.00757 0.00027 0.01543 0.10026
+
+=> 'finetune = 1 Gage:6.894777 Gspr:0.001786 th1:0.001315 th2:0.007569 tau:0.000272 mix:0.015429 phis:0.100258'
+
+   5%  0.32 0.30 0.33 0.34 0.95 0.30 0.30 0.28 1.00   0.0059 0.0053 0.0045  0.0125 0.0122 0.0049  0.1758 0.7203   3533.79472  -451071.55092  5:28
+  10%  0.32 0.30 0.34 0.34 0.95 0.30 0.30 0.28 1.00   0.0059 0.0053 0.0045  0.0128 0.0124 0.0049  0.1636 0.7210   3499.55395  -451073.70877  5:57
+  15%  0.32 0.30 0.34 0.34 0.95 0.30 0.30 0.28 1.00   0.0058 0.0053 0.0045  0.0126 0.0122 0.0048  0.1770 0.7150   3555.84297  -451071.94304  6:26
+  20%  0.32 0.30 0.35 0.34 0.95 0.31 0.30 0.29 1.00   0.0058 0.0052 0.0044  0.0126 0.0120 0.0048  0.1876 0.7104   3570.93935  -451070.94204  6:54
+  25%  0.32 0.30 0.35 0.34 0.95 0.31 0.30 0.29 1.00   0.0058 0.0052 0.0044  0.0126 0.0120 0.0048  0.1900 0.7098   3520.54856  -451070.92273  7:23
+  30%  0.32 0.30 0.35 0.34 0.95 0.31 0.30 0.29 1.00   0.0058 0.0052 0.0044  0.0127 0.0122 0.0048  0.1792 0.7135   3540.97213  -451072.34089  7:51
+  35%  0.32 0.30 0.35 0.34 0.95 0.30 0.29 0.29 1.00   0.0058 0.0052 0.0044  0.0129 0.0124 0.0048  0.1680 0.7177   3588.96851  -451073.57006  8:19
+  40%  0.32 0.30 0.35 0.34 0.95 0.30 0.29 0.29 1.00   0.0058 0.0052 0.0044  0.0129 0.0125 0.0048  0.1646 0.7198   3529.21983  -451074.14537  8:48
+  45%  0.32 0.30 0.36 0.34 0.95 0.30 0.29 0.29 1.00   0.0058 0.0052 0.0044  0.0130 0.0125 0.0048  0.1623 0.7217   3562.01332  -451074.62358  9:17
+  50%  0.32 0.30 0.36 0.34 0.95 0.30 0.29 0.29 1.00   0.0058 0.0052 0.0044  0.0130 0.0126 0.0048  0.1577 0.7231   3572.54096  -451074.85311  9:46
+  55%  0.32 0.30 0.36 0.34 0.95 0.30 0.29 0.29 1.00   0.0058 0.0052 0.0044  0.0130 0.0126 0.0048  0.1586 0.7232   3574.79113  -451074.82793  10:17
+  60%  0.32 0.30 0.36 0.34 0.95 0.29 0.29 0.29 1.00   0.0059 0.0052 0.0044  0.0130 0.0127 0.0048  0.1557 0.7244   3545.94588  -451075.25304  10:47
+  65%  0.32 0.30 0.36 0.34 0.95 0.29 0.29 0.29 1.00   0.0059 0.0052 0.0044  0.0130 0.0126 0.0048  0.1553 0.7240   3514.09940  -451075.13946  11:17
+  70%  0.32 0.30 0.36 0.34 0.95 0.30 0.29 0.29 1.00   0.0058 0.0052 0.0044  0.0130 0.0126 0.0048  0.1576 0.7234   3577.00182  -451075.02462  11:46
+  75%  0.32 0.30 0.36 0.34 0.95 0.29 0.29 0.29 1.00   0.0059 0.0052 0.0044  0.0131 0.0127 0.0048  0.1561 0.7251   3567.12449  -451075.71562  12:15
+  80%  0.32 0.30 0.36 0.34 0.95 0.29 0.29 0.29 1.00   0.0059 0.0052 0.0044  0.0131 0.0127 0.0048  0.1554 0.7250   3571.62652  -451075.78153  12:44
+  85%  0.32 0.30 0.36 0.34 0.95 0.30 0.29 0.29 1.00   0.0059 0.0052 0.0044  0.0131 0.0127 0.0048  0.1574 0.7243   3558.26288  -451075.57401  13:12
+  90%  0.32 0.30 0.36 0.34 0.95 0.30 0.29 0.29 1.00   0.0059 0.0052 0.0044  0.0130 0.0126 0.0048  0.1576 0.7239   3524.88323  -451075.56414  13:40
+  95%  0.32 0.30 0.36 0.34 0.95 0.30 0.29 0.29 1.00   0.0059 0.0052 0.0044  0.0130 0.0126 0.0048  0.1580 0.7239   3582.15262  -451075.61879  14:08
+ 100%  0.32 0.30 0.36 0.34 0.95 0.30 0.29 0.29 1.00   0.0059 0.0052 0.0044  0.0131 0.0127 0.0048  0.1567 0.7247   3557.13007  -451075.81724  14:36
+
+14:36 spent in MCMC
 ```
 
-The last part provides a summary:
+After MCMC sampling is complete, the remaining part provides posterior summaries:
 
 ```
 Node-Index  Node-Type  Node-Label
@@ -324,96 +396,93 @@ Node-Index  Node-Type  Node-Label
 8           Inner      b
 9           Inner      c
 10          Inner      d
-11          Inner      y
-12          Inner      e
-13          Hybrid     z (parental node index: 12)
-14          Hybrid     z (parental node index: 11)
+11          Inner      e
+12          Hybrid     x (parental node index 9)
+13          Hybrid     y (parental node index 8)
+14          Hybrid     x (parental node index 13)
+15          Hybrid     y (parental node index 12)
+
+Resolving potential unidentifiability for BDI x <-> y
+lnL0: -10.508458
+Round  0,  0 points moved...
+  lnL = -10.508458
+
+   0 points reflected
+Printing processed sample into baobab-msci.mcmc.txt.processed
 
 
   param       mean     median      S.D       min       max       2.5%     97.5%    2.5%HPD   97.5%HPD      ESS*        Eff*      rho1  
 ---------------------------------------------------------------------------------------------------------------------------------------
-   theta:1  0.006046  0.005992   0.000713  0.003682  0.010517  0.004805  0.007586  0.004708  0.007454  91709.650515  0.917097  0.011879
-   theta:2  0.005427  0.005373   0.000696  0.003257  0.011574  0.004222  0.006948  0.004136  0.006826  81130.730751  0.811307  0.024243
-   theta:4  0.004796  0.004374   0.001802  0.002407  0.057922  0.003331  0.009903  0.002971  0.007911    368.913065  0.003689  0.647308
-   theta:5  0.006775  0.006599   0.001323  0.003823  0.039991  0.005017  0.009437  0.004803  0.008942   2619.808775  0.026198  0.359550
-   theta:7  0.034701  0.034601   0.002837  0.024636  0.051332  0.029443  0.040541  0.029184  0.040249   3212.801087  0.032128  0.220521
-   theta:8  0.022607  0.022554   0.001588  0.016439  0.030289  0.019650  0.025872  0.019580  0.025795  17414.283618  0.174143  0.186040
-   theta:9  0.011312  0.010355   0.005697  0.000444  0.052990  0.003113  0.024960  0.002043  0.022583  63263.423686  0.632634  0.105424
-  theta:10  0.010334  0.009946   0.004019  0.000643  0.039277  0.003676  0.019284  0.003099  0.018316   4247.798937  0.042478  0.402721
-  theta:11  0.007608  0.006940   0.003135  0.000344  0.038886  0.003500  0.015557  0.002807  0.013932   1227.660414  0.012277  0.456575
-  theta:12  0.009769  0.009076   0.004438  0.000278  0.047740  0.003167  0.020410  0.002233  0.018468  32069.801571  0.320698  0.239177
-  theta:13  0.006919  0.005463   0.004992  0.000168  0.048492  0.001414  0.019961  0.000720  0.017097   4135.111121  0.041351  0.353669
-  theta:14  0.009404  0.008289   0.005775  0.000052  0.052938  0.001719  0.023506  0.000865  0.020724   2150.289066  0.021503  0.094960
-     tau:7  0.012937  0.012927   0.000740  0.010421  0.015464  0.011532  0.014361  0.011532  0.014361    657.256612  0.006573  0.948045
-     tau:8  0.004929  0.004927   0.000169  0.004273  0.005760  0.004605  0.005267  0.004597  0.005259   5056.179222  0.050562  0.836954
-     tau:9  0.004813  0.004813   0.000159  0.004094  0.005520  0.004505  0.005128  0.004502  0.005124   6868.096254  0.068681  0.773535
-    tau:10  0.004208  0.004226   0.000250  0.002959  0.005030  0.003659  0.004645  0.003704  0.004679    851.046036  0.008510  0.723260
-    tau:11  0.002800  0.002836   0.000408  0.000252  0.004076  0.001867  0.003465  0.002052  0.003545   1096.984698  0.010970  0.883066
-    tau:12  0.003533  0.003550   0.000287  0.000719  0.004522  0.002957  0.004025  0.002998  0.004055    969.361546  0.009694  0.648226
-    tau:13  0.002276  0.002435   0.000644  0.000008  0.003721  0.000642  0.003138  0.000709  0.003186    409.198900  0.004092  0.960513
-phi:13<-12  0.705551  0.750541   0.191548  0.000002  0.999934  0.106836  0.952049  0.304632  0.999934    227.342841  0.002273  0.919602
+   theta:1  0.005849  0.005800   0.000688  0.003578  0.009940  0.004641  0.007330  0.004569  0.007224   9986.208979  0.998621  0.014684
+   theta:2  0.005262  0.005215   0.000649  0.003183  0.008292  0.004127  0.006665  0.004067  0.006568  10237.355673  1.023736  0.005371
+   theta:4  0.004445  0.004406   0.000539  0.002895  0.007007  0.003496  0.005620  0.003415  0.005499  10082.301232  1.008230  -0.001069
+   theta:5  0.006219  0.006150   0.000803  0.003896  0.010532  0.004825  0.007965  0.004685  0.007780  10098.420255  1.009842  0.009405
+   theta:7  0.033757  0.033638   0.002843  0.024151  0.047001  0.028521  0.039647  0.028136  0.039215    131.103801  0.013110  0.258467
+   theta:8  0.009387  0.008101   0.005724  0.000156  0.039408  0.001808  0.023530  0.000921  0.021010    248.338498  0.024834  0.425168
+   theta:9  0.014915  0.014825   0.001591  0.009557  0.022386  0.012089  0.018263  0.012059  0.018214    110.487477  0.011049  0.543591
+  theta:10  0.016262  0.016032   0.003535  0.005511  0.040398  0.009931  0.023750  0.009703  0.023410   3046.377211  0.304638  0.217857
+  theta:11  0.007273  0.006540   0.004001  0.000257  0.029966  0.001575  0.016789  0.000632  0.014871   6941.576652  0.694158  0.105135
+  theta:12  0.005666  0.004968   0.003340  0.000181  0.026425  0.001125  0.013845  0.000652  0.012241   8162.401110  0.816240  0.054259
+  theta:13  0.017956  0.017792   0.006189  0.000150  0.048453  0.005088  0.030793  0.005086  0.030781    294.195517  0.029420  0.357363
+     tau:7  0.013076  0.013069   0.000846  0.010836  0.015727  0.011621  0.014661  0.011559  0.014593     34.775156  0.003478  0.956230
+     tau:8  0.012689  0.012720   0.001054  0.009072  0.015581  0.010683  0.014504  0.010775  0.014572     29.469507  0.002947  0.968117
+     tau:9  0.004843  0.004844   0.000161  0.004238  0.005421  0.004523  0.005158  0.004524  0.005158   1031.370566  0.103137  0.716672
+    tau:10  0.003627  0.003625   0.000190  0.002908  0.004330  0.003261  0.004007  0.003243  0.003986   2343.988014  0.234399  0.503285
+    tau:11  0.003360  0.003369   0.000198  0.002581  0.003992  0.002949  0.003728  0.002964  0.003740   2666.929425  0.266693  0.518095
+    tau:12  0.004605  0.004619   0.000216  0.003559  0.005317  0.004139  0.004986  0.004138  0.004984   1687.610350  0.168761  0.503691
+    tau:13  0.004605  0.004619   0.000216  0.003559  0.005317  0.004139  0.004986  0.004138  0.004984   1687.610350  0.168761  0.503691
+phi:14<-13  0.156107  0.154812   0.072394  0.000037  0.428450  0.014930  0.297696  0.000037  0.276364     65.489330  0.006549  0.700277
+phi:15<-12  0.724406  0.727535   0.057785  0.463846  0.924433  0.604892  0.830219  0.613397  0.835491    252.719212  0.025272  0.234032
 
-       lnL  -451078.569687  -451078.259000  24.268703  -451189.626000  -450974.965000  -451126.941000  -451031.786000  -451125.916000  -451030.930000   7341.583387  0.073416  0.252027
+       lnL  -451075.675359  -451075.327500  24.651807  -451176.021000  -450985.951000  -451124.549000  -451028.660000  -451123.709000  -451028.027000    539.392134  0.053939  0.190325
 
-List of nodes, taus and thetas:
-Node (+1)       Tau      Theta    Label
-0          0.000000   0.006046    Adig [ Adig ]
-1          0.000000   0.005427    Agra [ Agra ]
-2          0.000000  -1.000000    Agre [ Agre ]
-3          0.000000   0.004796    Amad [ Amad ]
-4          0.000000   0.006775    Arub [ Arub ]
-5          0.000000  -1.000000    Smic [ Smic ]
-6          0.012937   0.034701       a [ Adig Agra Agre Amad Arub Smic ]
-7          0.004929   0.022607       b [ Adig Agra Agre Amad Arub ]
-8          0.004813   0.011312       c [ Adig Agra Amad Arub ]
-9          0.004208   0.010334       d [ Agra Amad Arub ]
-10         0.002800   0.007608       y [ Amad Arub ]
-11         0.003533   0.009769       e [ Agra Amad ]
-12         0.002276   0.006919       z [ Amad ]
-13         0.002276   0.009404       z [ Amad ]
 
 Species tree network:
-(Smic, (Agre,(Adig,((z[&phi=0.294449,tau-parent=yes],Arub)y,(Agra,(Amad)z[&phi=0.705551,tau-parent=yes])e)d)c)b)a;
+(((((Amad,Arub)e,Agra)d,(Adig,y[&phi=0.724406])x)c,(Agre,x[&phi=0.156107])y)b, Smic)a;
 
 Species tree network with attributes (thetas and tau 95% HPD), and branch lengths (tau difference):
-(Smic: 0.012937, (Agre: 0.004929, (Adig: 0.004813, ((z: 0.000525, Arub: 0.002800)y[&height_95%_HPD={0.00205200, 0.00354500}, theta=0.0076080]: 0.001407, (Agra: 0.003533, (Amad: 0.002276)z[&height_95%_HPD={0.00070900, 0.00318600}, theta=0.0069192]: 0.001257)e[&height_95%_HPD={0.00299800, 0.00405500}, theta=0.0097689]: 0.000675)d[&height_95%_HPD={0.00370400, 0.00467900}, theta=0.0103340]: 0.000605)c[&height_95%_HPD={0.00450200, 0.00512400}, theta=0.0113123]: 0.000116)b[&height_95%_HPD={0.00459700, 0.00525900}, theta=0.0226065]: 0.008008)a[&height_95%_HPD={0.01153200, 0.01436100}, theta=0.0347010];
+(((((Amad: 0.003360, Arub: 0.003360)e[&height_95%_HPD={0.00296400, 0.00374000}, theta=0.0072728]: 0.000267, Agra: 0.003627)d[&height_95%_HPD={0.00324300, 0.00398600}, theta=0.0162619]: 0.001216, (Adig: 0.004605, y)x[&height_95%_HPD={0.00413800, 0.00498400}, theta=0.0056665]: 0.000238)c[&height_95%_HPD={0.00452400, 0.00515800}, theta=0.0149149]: 0.007847, (Agre: 0.004605, x)y[&height_95%_HPD={0.00413800, 0.00498400}, theta=0.0179562]: 0.008084)b[&height_95%_HPD={0.01077500, 0.01457200}, theta=0.0093870]: 0.000387, Smic: 0.013076)a[&height_95%_HPD={0.01155900, 0.01459300}, theta=0.0337574];
 
 Species tree network with taus and thetas:
-(Smic , (Agre , (Adig #0.006046, ((z[&phi=0.294449,tau-parent=yes]:0.002276 #0.009404, Arub #0.006775)y:0.002800 #0.007608, (Agra #0.005427, (Amad #0.004796)z[&phi=0.705551,tau-parent=yes]:0.002276 #0.006919)e:0.003533 #0.009769)d:0.004208 #0.010334)c:0.004813 #0.011312)b:0.004929 #0.022607)a:0.012937 #0.034701;
+(((((Amad #0.004445, Arub #0.006219)e:0.003360 #0.007273, Agra #0.005262)d:0.003627 #0.016262, (Adig #0.005849, y)x[&phi=0.843893]:0.004605 #0.005666)c:0.004843 #0.014915, (Agre , x)y[&phi=0.275594]:0.004605 #0.017956)b:0.012689 #0.009387, Smic )a:0.013076 #0.033757;
+
+FigTree tree is in baobab-msci.FakeTree.tre
 
 Summarizing parameter estimates using file baobab-msci.conditional_a1b1.txt ...
 
   param       mean      S.D       2.5%     97.5%    2.5%HPD   97.5%HPD    Effu      Effy       c    
 ----------------------------------------------------------------------------------------------------
-   theta:1  0.006038  0.000687  0.004837  0.007521  0.004754  0.007411  3.721156  0.862468  9.151633
-   theta:2  0.005413  0.000669  0.004249  0.006860  0.004131  0.006715  2.592236  0.819976  6.016131
-   theta:4  0.004771  0.001707  0.003358  0.009691  0.002952  0.007742  0.003508  0.003505  1.282471
-   theta:5  0.006752  0.001277  0.005051  0.009301  0.004796  0.008791  0.025967  0.025644  1.938617
-   theta:7  0.034696  0.002804  0.029502  0.040473  0.029143  0.040092  0.033224  0.032448  3.576019
-   theta:8  0.022604  0.001579  0.019655  0.025843  0.019554  0.025717  0.172468  0.155356  2.767326
-   theta:9  0.011051  0.005409  0.003154  0.023879  0.002010  0.021558  0.789998  0.647090  1.388027
-  theta:10  0.010302  0.003967  0.003677  0.019063  0.003022  0.018069  0.040915  0.040676  1.167315
-  theta:11  0.007530  0.003029  0.003527  0.015157  0.002819  0.013586  0.011881  0.011849  1.296254
-  theta:12  0.009600  0.004234  0.003198  0.019543  0.002295  0.017872  0.335981  0.308929  1.352500
-  theta:13  0.006488  0.004404  0.001434  0.017534  0.000711  0.014979  0.036359  0.035837  1.668170
-  theta:14  0.008859  0.005126  0.002129  0.021449  0.000984  0.018307  0.020153  0.019832  5.099156
-phi:13<-12  0.705658  0.191303  0.109500  0.951500  0.306500  0.999500  0.002275  0.002274  1.036804
+   theta:1  0.005837  0.000665  0.004676  0.007270  0.004559  0.007132  1.495599  0.646056  8.279819
+   theta:2  0.005243  0.000623  0.004154  0.006586  0.004059  0.006466  4.675128  0.930942  7.157320
+   theta:4  0.004434  0.000520  0.003526  0.005555  0.003431  0.005442  4.564332  0.933249  6.776672
+   theta:5  0.006211  0.000773  0.004871  0.007891  0.004760  0.007742  5.790023  0.976600  6.722669
+   theta:7  0.033760  0.002817  0.028521  0.039517  0.028183  0.039156  0.013061  0.012950  2.933831
+   theta:8  0.009071  0.005620  0.001846  0.023237  0.000773  0.020682  0.021123  0.021046  1.210392
+   theta:9  0.014908  0.001567  0.012056  0.018224  0.011818  0.017973  0.009805  0.009779  1.389252
+  theta:10  0.016253  0.003510  0.009978  0.023764  0.009529  0.023230  0.350036  0.317527  1.413411
+  theta:11  0.007117  0.003867  0.001592  0.016295  0.000824  0.014646  0.722229  0.633418  1.240902
+  theta:12  0.005370  0.003086  0.001125  0.012869  0.000469  0.011292  1.015977  0.781320  1.419672
+  theta:13  0.017865  0.005923  0.004883  0.030107  0.005298  0.030481  0.028692  0.028314  1.870696
+phi:14<-13  0.156806  0.072199  0.014482  0.297885  0.000223  0.276942  0.006234  0.006227  1.251353
+phi:15<-12  0.724741  0.057088  0.606228  0.829097  0.608968  0.831381  0.020109  0.019873  2.440936
 ```
 
 Once the run is finished, there will be five output files:
-1. `baobab-msci.txt`: main outpu file containing the above information
+1. `baobab-msci.txt`: main output file containing the above information
 2. `baobab-msci.mcmc.txt`: MCMC sample of model parameters
 3. `baobab-msci.conditional_a1b1.txt`: MCMC sample of $a$ and $b$ parameters of the gamma distributions in Gibbs sampling, used for generating final posterior summaries.
 4. `baobab-msci.FakeTree.tre`: fitted model, which can be visualized in FigTree; see figure below
 5. `baobab-msci.SeedUsed`: a random seed used by BPP
 
 
-![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/baobab-msci-final.png)
+<p align="center">
+  <img width="450" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/baobab-tree1-msci-est.png">
+</p>
 
 
-## Convergence
+## Convergence check
 
-Try completing two runs and assess the convergence. A helpful tool is [Tracer](https://github.com/beast-dev/tracer), but BPP provides some helpful summary statistics too. Here, we provide a python script ([scatter-params.py](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/scripts/scatter-params.py)) to help plot posteriors for theta and tau parameters. If we are satisfied, we can use one MCMC analysis from BPP or combine them to report parameter estimates. The plotting script can be executed from the command line with
+Try completing two runs and check the convergence of MCMC. A helpful tool is [Tracer](https://github.com/beast-dev/tracer), but BPP provides some helpful summary statistics too. Here, we provide a python script ([scatter-params.py](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/scripts/scatter-params.py)) to help plot posteriors for theta and tau parameters. If we are satisfied, we can use one MCMC analysis from BPP or combine them to report parameter estimates. The plotting script can be executed from the command line with
 
 ```bash
 # download script
@@ -421,18 +490,27 @@ wget https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/
 
 # add execute permissions
 chmod +x scatter-params.py
+```
 
-# run script on your two mcmc files
+
+Then run script on your two mcmc files:
+```bash
 ./scatter-params.py <mcmc1.txt> <mcmc2.txt>
 ```
 
 The script will produce three plots, one for thetas (`thetas.pdf`), one for taus (`taus.pdf`) and one for phis (`phis.pdf`).
 
-![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/fourth-day/output/thetas-short.png)
+<p align="center">
+  <img width="450" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/fourth-day/output/out-short-mscid/thetas.png">
+</p>
 
-The below plot shows a longer run
+<p align="center">
+  <img width="450" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/fourth-day/output/out-short-mscid/taus.png">
+</p>
 
-![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/fourth-day/output/thetas-long.png)
+<p align="center">
+  <img width="450" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/fourth-day/output/out-short-mscid/phis.png">
+</p>
 
 
 ## Sample result files
