@@ -122,6 +122,8 @@ bpp --cfile baobab.A00.mscm.ctl
 ### Synchronization point: Make sure everybody reached this stage
 ***
 
+See a sample output file `baobab-mscm.txt` [here](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/output/out-short-mscm/baobab-mscm.r1.txt).
+
 ## Screen output
 
 The first part of the output is similar to the [output of the A00 run for the MSC model](Parameter-estimation-under-the-MSC-(Baobab-dataset)#output-screen).
