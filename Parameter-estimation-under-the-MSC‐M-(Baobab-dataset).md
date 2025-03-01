@@ -391,7 +391,7 @@ The script will produce one plot for thetas (`thetas.pdf`) and one for taus (`ta
 </p>
 
 
-## Testing of gene flow
+## Testing for gene flow using Bayes factors
 
 The estimates of the two migration rates are $M_{\text{Agre} \rightarrow \text{Adig}} = 0.0239\ (0.0131,\ 0.0355)$ (`M:3->1`) and $M_{\text{Adig} \rightarrow \text{Agre}} = 0.0466\ (0.0054,\ 0.0946)$ (`M:1->3`). 
 
