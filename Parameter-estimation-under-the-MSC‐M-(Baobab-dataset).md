@@ -81,7 +81,7 @@ ln -s baobab.A00.mscm.ctl r2
 
 Notice how the keywords `wprior` and `migration` specify the migration model shown in the figure above. 
 - The keyword `migration = 2` specifies that there are two migration events. The next line `Adig Agre` means migration from `Adig` to `Agre`, and the following line indicates another migration event from `Agre` to `Adig`.
-- The line `wprior = 20 1` assigns the gamma prior $G(20,1)$, with mean 20, to both migration rates $\varpi_{\text{Agre} \rightarrow \text{Adig}} = m_{\text{Agre} \rightarrow \text{Adig}} / \mu$ and $varpi_{\text{Adig} \rightarrow \text{Agre}} = m_{\text{Adig} \rightarrow \text{Agre}} / \mu$.
+- The line `wprior = 20 1` assigns the gamma prior $G(20,1)$, with mean 20, to both migration rates $\varpi_{\text{Agre} \rightarrow \text{Adig}} = m_{\text{Agre} \rightarrow \text{Adig}} / \mu$ and $\varpi_{\text{Adig} \rightarrow \text{Agre}} = m_{\text{Adig} \rightarrow \text{Agre}} / \mu$.
 
 Since BPP v4.8, migration rates are parameterized in terms of mutation-scaled migration rates: $\varpi_{\text{A} \rightarrow \text{B}} = 4 M_{\text{A} \rightarrow \text{B}} / \theta_B = m_{\text{A} \rightarrow \text{B}} / \mu$ where $\mu$ is the mutation rate per site per generation. In the output, BPP provides posterior summaries of both $M$ and $\varpi$ parameters.
 
@@ -348,6 +348,48 @@ theta:11   0.007514   0.006882   0.004081  0.000175   0.028616   0.001590   0.01
 
 FigTree tree is in baobab-mscm.FigTree.tre
 ```
+
+Once the run is finished, there will be several output files:
+- `baobab-mscm.txt`: main output file containing the above information
+- `baobab-mscm.mcmc.txt`: MCMC sample of model parameters
+- `baobab-mscm.conditional_a1b1.txt`: MCMC sample of $a$ and $b$ parameters of the gamma distributions in Gibbs sampling, used for generating final posterior summaries.
+- `baobab-mscm.FakeTree.tre`: fitted model, which can be visualised in FigTree
+- `baobab-mscm.pdf`: visualization of the fitted model; see figure below
+- `baobab-mscm.SeedUsed`: a random seed used by BPP
+
+<p align="center">
+  <img width="600" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/fourth-day/output/out-short-mscm/baobab-mscm.png">
+</p>
+
+## Convergence check
+
+Try completing two runs and check the convergence of MCMC. A helpful tool is [Tracer](https://github.com/beast-dev/tracer), but BPP provides some helpful summary statistics too. Here, we provide a python script ([scatter-params.py](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/scripts/scatter-params.py)) to help plot posteriors for theta and tau parameters. If we are satisfied, we can use one MCMC analysis from BPP or combine them to report parameter estimates. The plotting script can be executed from the command line with
+
+```bash
+# download script
+wget https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/scripts/scatter-params.py
+
+# add execute permissions
+chmod +x scatter-params.py
+```
+
+Then run script on your two mcmc files:
+```bash
+./scatter-params.py <mcmc1.txt> <mcmc2.txt>
+```
+
+The script will produce one plot for thetas (`thetas.pdf`) and one for taus (`taus.pdf`).
+
+<p align="center">
+  <img width="500" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/fourth-day/output/out-short-mscm/thetas.png">
+</p>
+
+<p align="center">
+  <img width="500" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/fourth-day/output/out-short-mscm/taus.png">
+</p>
+
+
+## Testing of gene flow
 
 The estimates of the two migration rates are $M_{\text{Agre} \rightarrow \text{Adig}} = 0.0239\ (0.0131,\ 0.0355)$ (`M:3->1`) and $M_{\text{Adig} \rightarrow \text{Agre}} = 0.0466\ (0.0054,\ 0.0946)$ (`M:1->3`). 
 
