@@ -475,7 +475,7 @@ Once the run is finished, there will be five output files:
 5. `baobab-msci.SeedUsed`: a random seed used by BPP
 
 From the posterior estimates, we have detected some gene flow between `Adig` and `Agre` in both directions, with 
-$\varphi_{y \rightarrow x} = 0.157\,(0.000,\,0.277)$ from `Agre` to `Adig` (`phi:14<-13`) and $\varphi_{x \rightarrow y} = 0.725\,(0.609,\,0.831)$ in the opposite direction at time $\tau_x = \tau_y = 0.00460\,(0.00414,\,0.00498)$ (`tau:12` and `tau:13`). Numbers in the parentheses are the 95% HPD interval.
+$\varphi_{y \rightarrow x} = 0.157\ (0.000,\ 0.277)$ from `Agre` to `Adig` (`phi:14<-13`) and $\varphi_{x \rightarrow y} = 0.725\ (0.609,\ 0.831)$ in the opposite direction at time $\tau_x = \tau_y = 0.00460\ (0.00414,\ 0.00498)$ (`tau:12` and `tau:13`). Numbers in the parentheses are the 95% HPD interval.
 
 <p align="center">
   <img width="600" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/baobab-tree1-msci-est.png">
