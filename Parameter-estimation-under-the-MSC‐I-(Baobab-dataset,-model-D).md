@@ -541,8 +541,11 @@ Usage:
  example: savage-dickey.py 0.01 "phi_x<-w" 1 1 mcmc.model2.txt
 ```
 
-Let's test whether each of the estimated introgression probabilities is significantly greater than zero. To simplify the notation, let $\varphi_y$ denote $\varphi_{y \rightarrow x}$ for \text{Agre} \rightarrow \text{Adig} introgression. Consider testing $H_0:  \varphi_y = 0$ against $H_1:  \varphi_y > 0$. We can use the posterior MCMC sample of $\varphi_y$ to approximate the Bayes factor 
-$$ B_{10,\varepsilon} = \frac{\mathbf{P}(\phi)}{\mathbf{P}(\phi | X)} $$
+Let's test whether each of the estimated introgression probabilities is significantly greater than zero. To simplify the notation, let $\varphi_y$ denote $\varphi_{y \rightarrow x}$ for $\text{Agre} \rightarrow \text{Adig}$ introgression. Consider testing $H_0:  \varphi_y = 0$ against $H_1:  \varphi_y > 0$. We can use the posterior MCMC sample of $\varphi_y$ to approximate the Bayes factor 
+
+$$ B_{10,\varepsilon} = \frac{\mathbf{P}(\phi)}{\mathbf{P}(\phi | X)}
+$$
+
 where $\mathbf{P}(\phi)$ is the probability of the null region ${\phi :  \varphi_y < \varepsilon}$  under the prior distribution while $\mathbf{P}(\phi | X)$ is an analogous probability under the posterior distribution.
 
 First, try $\varepsilon = 0.01$:
