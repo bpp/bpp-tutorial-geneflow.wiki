@@ -471,12 +471,14 @@ Once the run is finished, there will be five output files:
 1. `baobab-msci.txt`: main output file containing the above information
 2. `baobab-msci.mcmc.txt`: MCMC sample of model parameters
 3. `baobab-msci.conditional_a1b1.txt`: MCMC sample of $a$ and $b$ parameters of the gamma distributions in Gibbs sampling, used for generating final posterior summaries.
-4. `baobab-msci.FakeTree.tre`: fitted model, which can be visualized in FigTree; see figure below
+4. `baobab-msci.FakeTree.tre`: fitted model, which can be visualised in FigTree; see figure below
 5. `baobab-msci.SeedUsed`: a random seed used by BPP
 
+From the posterior estimates, we have detected some gene flow between `Adig` and `Agre` in both directions, with 
+$\varphi_{y \rightarrow x} = 0.157 (0, 0.277)$ from `Agre` to `Adig` (`phi:14<-13`) and $\varphi_{x \rightarrow y} = 0.725 (0.609, 0.831)$ in the opposite direction at time $\tau_x = \tau_y = 0.00460 (0.00414, 0.00498)$ (`tau:12` and `tau:13`). Numbers in the parentheses are the 95% HPD interval.
 
 <p align="center">
-  <img width="450" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/baobab-tree1-msci-est.png">
+  <img width="600" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/baobab-tree1-msci-est.png">
 </p>
 
 
@@ -501,36 +503,17 @@ Then run script on your two mcmc files:
 The script will produce three plots, one for thetas (`thetas.pdf`), one for taus (`taus.pdf`) and one for phis (`phis.pdf`).
 
 <p align="center">
-  <img width="450" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/fourth-day/output/out-short-mscid/thetas.png">
+  <img width="500" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/fourth-day/output/out-short-mscid/thetas.png">
 </p>
 
 <p align="center">
-  <img width="450" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/fourth-day/output/out-short-mscid/taus.png">
+  <img width="500" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/fourth-day/output/out-short-mscid/taus.png">
 </p>
 
 <p align="center">
-  <img width="450" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/fourth-day/output/out-short-mscid/phis.png">
+  <img width="500" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/fourth-day/output/out-short-mscid/phis.png">
 </p>
 
-
-## Sample result files
-
-Below are some results from our runs. 
-<table>
-<tr>
-  <td rowspan=2><b>#</b></td><td colspan=2><b>Long run</b></td><td colspan=2><b>Short run</b></td>
-</tr>
-<tr>
-  <td><b>Output</b></td><td><b>Tarball</b></td><td><b>Output</b></td><td><b>Tarball</b></td>
-</tr>
-<tr>
-  <td>1</td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/output/out-long/out.long.A00.msci.r1.txt">out.long.A00.msci.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/output/tgz/MSCI-long-r1.tar.gz">MSCI-long.r1.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/output/out-short/out.short.A00.msci.r1.txt">out.short.A00.msci.r1.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/output/tgz/MSCI-short-r1.tar.gz">MSCI-short-r1.tar.gz</a></td>
-</tr>
-<tr>
-  <td>2</td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/output/out-long/out.long.A00.msci.r2.txt">out.long.A00.msci.r2.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/output/tgz/MSCI-long-r2.tar.gz">MSCI-long-r2.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/output/out-short/out.short.A00.msci.r2.txt">out.short.msci.A00.r2.txt</a></td><td><a href="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/output/tgz/MSCI-short-r2.tar.gz">MSCI-short-r2.tar.gz</a></td>
-</tr>
-
-</table>
 
 ### Additional option: Theta models
 
