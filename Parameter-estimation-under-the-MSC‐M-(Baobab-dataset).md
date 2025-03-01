@@ -81,7 +81,7 @@ ln -s baobab.A00.mscm.ctl r2
 
 Notice how the keywords `wprior` and `migration` specify the migration model shown in the figure above. 
 - The keyword `migration = 2` specifies that there are two migration events. The next line `Adig Agre` means migration from `Adig` to `Agre`, and the following line indicates another migration event from `Agre` to `Adig`.
-- The line `wprior = 2 1` assigns the gamma prior $G(20,1)$, with mean 2, to both migration rates $\varpi_{\text{Agre} \rightarrow \text{Adig}} = m_{\text{Agre} \rightarrow \text{Adig}} / \mu$ and $varpi_{\text{Adig} \rightarrow \text{Agre}} = m_{\text{Adig} \rightarrow \text{Agre}} / \mu$.
+- The line `wprior = 20 1` assigns the gamma prior $G(20,1)$, with mean 20, to both migration rates $\varpi_{\text{Agre} \rightarrow \text{Adig}} = m_{\text{Agre} \rightarrow \text{Adig}} / \mu$ and $varpi_{\text{Adig} \rightarrow \text{Agre}} = m_{\text{Adig} \rightarrow \text{Agre}} / \mu$.
 
 Since BPP v4.8, migration rates are parameterized in terms of mutation-scaled migration rates: $\varpi_{\text{A} \rightarrow \text{B}} = 4 M_{\text{A} \rightarrow \text{B}} / \theta_B = m_{\text{A} \rightarrow \text{B}} / \mu$ where $\mu$ is the mutation rate per site per generation. In the output, BPP provides posterior summaries of both $M$ and $\varpi$ parameters.
 
@@ -349,6 +349,8 @@ theta:11   0.007514   0.006882   0.004081  0.000175   0.028616   0.001590   0.01
 FigTree tree is in baobab-mscm.FigTree.tre
 ```
 
-The estimates of the two migration rates are:
+The estimates of the two migration rates are $M_{\text{Agre} \rightarrow \text{Adig}} = 0.0239\ (0.0131,\ 0.0355)$ (`M:3->1`) and $M_{\text{Adig} \rightarrow \text{Agre}} = 0.0466\ (0.0054,\ 0.0946)$ (`M:1->3`). 
+
+Q: Are these values large or small?
 
 
