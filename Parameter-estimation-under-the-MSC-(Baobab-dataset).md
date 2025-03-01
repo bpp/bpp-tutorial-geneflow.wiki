@@ -3,15 +3,6 @@
 We will estimate **divergence times** and **population size** parameters using Tree 1 from the A01 analysis:
 ![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/tree1.png)
 
-Connect to the Amazon cloud using your username and the .pem file. Make sure you have adjusted the .pem file permissions before connecting.
-
-```bash
-chmod 600 file.pem
-ssh -i file.pem userX@IP
-```
-
-If you are running BPP on your local computer, follow the [Installation](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Installation) instructions to obtain a BPP binary compatible with your operating system and computer architecture.
-
 We will use the following folder structure:
 ```
 |-- baobab
