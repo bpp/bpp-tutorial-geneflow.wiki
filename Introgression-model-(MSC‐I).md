@@ -102,6 +102,10 @@ We use the same control file as for the A00 MSC analyses with the following two 
 2. We introduce a new keyword `phiprior = a b` which specifies a Beta(a,b) prior for the introgression probability parameter.
 
 
+## Demos
+* [Parameter estimation under the MSC-I model (A)](Parameter-estimation-under-the-MSC‐I-(Baobab-dataset,-model-A))
+* [Parameter estimation under the MSC-I model (D)](Parameter-estimation-under-the-MSC‐I-(Baobab-dataset,-model-D))
+
 ## References
 
 * Flouri T., Jiao X., Rannala B., Yang Z. (2020)
