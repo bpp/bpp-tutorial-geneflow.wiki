@@ -81,9 +81,9 @@ ln -s baobab.A00.mscm.ctl r2
 
 Notice how the keywords `wprior` and `migration` specify the migration model shown in the figure above. 
 - The keyword `migration = 2` specifies that there are two migration events. The next line `Adig Agre` means migration from `Adig` to `Agre`, and the following line indicates another migration event from `Agre` to `Adig`.
-- The line `wprior = 2 1` gives both migration rates $\varpi_{\text{Agre} \rightarrow \text{Adig}}$ and $varpi_{\text{Adig} \rightarrow \text{Agre}}$ a gamma prior: $G(20,1)$, with mean 2. 
+- The line `wprior = 2 1` assigns the gamma prior $G(20,1)$, with mean 2, to both migration rates $\varpi_{\text{Agre} \rightarrow \text{Adig}} = m_{\text{Agre} \rightarrow \text{Adig}} / \mu$ and $varpi_{\text{Adig} \rightarrow \text{Agre}} = m_{\text{Adig} \rightarrow \text{Agre}} / \mu$.
 
-Since BPP v4.8, migration rates are parameterized in terms of mutation-scaled migration rates: $\varpi_{\text{Agre} \rightarrow \text{Adig}} = m_{\text{Agre} \rightarrow \text{Adig}} / \mu$ and $varpi_{\text{Adig} \rightarrow \text{Agre}} = m_{\text{Adig} \rightarrow \text{Agre}} / \mu$ where $\mu$ is the mutation rate per site per generation. In the output, BPP provides posterior summaries of both $M$ and $\varpi$ parameters.
+Since BPP v4.8, migration rates are parameterized in terms of mutation-scaled migration rates: $\varpi_{\text{A} \rightarrow \text{B}} = 4 M_{\text{A} \rightarrow \text{B}} / \theta_B = m_{\text{A} \rightarrow \text{B}} / \mu$ where $\mu$ is the mutation rate per site per generation. In the output, BPP provides posterior summaries of both $M$ and $\varpi$ parameters.
 
 It is possible to specify different priors for different migration rates or to allow the migration rate to vary across loci. See [Migration model in BPP](Migration-model-(MSC‐M)) and [BPP manual](https://github.com/bpp/bpp/releases/download/v4.8.2/bpp4DOC.pdf) for more details.
 
