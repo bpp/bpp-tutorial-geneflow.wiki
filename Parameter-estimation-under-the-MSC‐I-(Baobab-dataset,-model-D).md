@@ -515,10 +515,91 @@ The script will produce three plots, one for thetas (`thetas.pdf`), one for taus
   <img width="500" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/fourth-day/output/out-short-mscid/phis.png">
 </p>
 
-## Testing for gene flow using Bayes factors
-
-
 
 ### Additional option: Theta models
 
 It is possible to constrain theta parameters in the model using the keyword `thetamodel`. For example, we can force theta to remain unchanged after introgression. See section 5.3 in the [BPP manual](https://github.com/bpp/bpp/blob/master/bpp4DOC.pdf)
+
+
+## Testing for gene flow using Bayes factors
+
+The method is described [here](Hypothesis-testing-with-BPP#bayes-factor-approximation-with-the-savage-dickey-density-ratio).
+
+We will use a custom script `savage-dickey.py` to parse the MCMC sample in `baobab-msci.mcmc.txt`.
+
+First, get the script:
+
+```bash
+wget https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/scripts/savage-dickey.py
+chmod +x savage-dickey.py
+```
+
+Usage:
+```
+./savage-dickey.py
+ usage: savage-dickey.py cutoff column beta_prior_a beta_prior_b mcmcfile
+ example: savage-dickey.py 0.01 "phi_x<-w" 1 1 mcmc.model2.txt
+```
+
+Let's test whether each of the estimated introgression probabilities is significantly greater than zero. To simplify the notation, let $\varphi_y$ denote $\varphi_{y \rightarrow x}$ for \text{Agre} \rightarrow \text{Adig} introgression. Consider testing $H_0:  \varphi_y = 0$ against $H_1:  \varphi_y > 0$. We can use the posterior MCMC sample of $\varphi_y$ to approximate the Bayes factor 
+$$ B_{10,\varepsilon} = \frac{\mathbf{P}(\phi)}{\mathbf{P}(\phi | X)} $$
+where $\mathbf{P}(\phi)$ is the probability of the null region ${\phi :  \varphi_y < \varepsilon}$  under the prior distribution while $\mathbf{P}(\phi | X)$ is an analogous probability under the posterior distribution.
+
+First, try $\varepsilon = 0.01$:
+```bash
+./savage-dickey.py 0.01 "phi:14<-13:x<-y" 1 1 r1/baobab-msci.mcmc.txt
+Cutoff: 0.01
+Prior: Beta(1.0,1.0)
+Parameter: phi:14<-13:x<-y
+MCMC file: r1/baobab-msci.mcmc.txt
+
+Prior: 0.01
+Posterior: 0.0163
+Bayes factor: 0.6134969325153375
+```
+
+If we use a smaller threshold for the null set, $\varepsilon = 0.001$, we get:
+```bash
+./savage-dickey.py 0.001 "phi:14<-13:x<-y" 1 1 r1/baobab-msci.mcmc.txt
+Cutoff: 0.001
+Prior: Beta(1.0,1.0)
+Parameter: phi:14<-13:x<-y
+MCMC file: r1/baobab-msci.mcmc.txt
+
+Prior: 0.001
+Posterior: 0.0022
+Bayes factor: 0.45454545454545453
+```
+
+In both cases, the Bayes factor falls between 0.01 and 100, so the test is indeterminate, and there is no strong evidence for introgression from `Agre` to `Adig`.
+
+Similarly, we can test the other direction, `Adig` $\rightarrow$ `Agre`: 
+```bash
+./savage-dickey.py 0.01 "phi:15<-12:y<-x" 1 1 r1/baobab-msci.mcmc.txt 
+Cutoff: 0.01
+Prior: Beta(1.0,1.0)
+Parameter: phi:15<-12:y<-x
+MCMC file: r1/baobab-msci.mcmc.txt
+
+savage-dickey.py:19: RuntimeWarning: divide by zero encountered in scalar divide
+  bf = prior / posterior
+Prior: 0.01
+Posterior: 0.0
+Bayes factor: inf
+```
+
+```bash
+./savage-dickey.py 0.001 "phi:15<-12:y<-x" 1 1 r1/baobab-msci.mcmc.txt
+Cutoff: 0.001
+Prior: Beta(1.0,1.0)
+Parameter: phi:15<-12:y<-x
+MCMC file: r1/baobab-msci.mcmc.txt
+
+savage-dickey.py:19: RuntimeWarning: divide by zero encountered in scalar divide
+  bf = prior / posterior
+Prior: 0.001
+Posterior: 0.0
+Bayes factor: inf
+```
+
+Both values of $\varepsilon$ (0.01 and 0.001) give the Bayes factor of infinity because all values of $\varphi_{x \rightarrow y}$ in the posterior sample are outside of the null set, giving an estimate $P(\phi | X) = 0$.  We conclude that there is overwhelming evidence for introgression from `Adig` into `Agre`.
