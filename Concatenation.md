@@ -43,13 +43,13 @@ There are three common ways to estimate branch lengths of a partitioned alignmen
   <img width="350" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/linked.png">
 </p>
 
-**scaled (proportional) `-spp`**: a global set of branch lengths is estimated like in linked mode, but each partition has an individual scaling factor; per-partition branch lengths are obtained by multiplying the global branch lengths with these individual scalers. This approach is a compromise that allows to model distinct evolutionary rates across partitions while introducing only a moderate number of free parameters (number of branches + number of partitions).
+**scaled (proportional) `-p`**: a global set of branch lengths is estimated like in linked mode, but each partition has an individual scaling factor; per-partition branch lengths are obtained by multiplying the global branch lengths with these individual scalers. This approach is a compromise that allows to model distinct evolutionary rates across partitions while introducing only a moderate number of free parameters (number of branches + number of partitions).
 
 <p align="center">
   <img width="350" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/proportional.png">
 </p>
 
-**unlinked `-sp`**: each partition has its own independent set of branch lengths. This model allows for the highest flexibility, but it also introduces a huge number of free parameters (number of branches x number of partitions), which makes it prone to overfitting.
+**unlinked `-Q`**: each partition has its own independent set of branch lengths. This model allows for the highest flexibility, but it also introduces a huge number of free parameters (number of branches x number of partitions), which makes it prone to overfitting.
 
 <p align="center">
   <img width="350" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/unlinked.png">
