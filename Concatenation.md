@@ -63,6 +63,11 @@ Here, we will run IQ-TREE in the `proportional` model under the GTR+G model. Thi
 iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -m GTR+G -pre iqtree-T5 -b 100
 ```
 
+For a faster run using approximate bootstrap, use 
+```bash
+iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -m GTR+G -pre iqtree-T5 -B 1000
+```
+
 The resulting files:
 ```bash
 wget https://github.com/bpp/bpp-tutorial-geneflow/raw/refs/heads/main/first-day/concat-iqtree-gtr.tar.gz
