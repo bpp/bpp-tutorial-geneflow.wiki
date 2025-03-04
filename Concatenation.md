@@ -37,7 +37,7 @@ DNA, locus_20.fasta.mafft.filter = 10888-12333
 
 There are three common ways to estimate branch lengths of a partitioned alignment, sometimes called branch linkage modes:
     
-**linked `-p`**: all partitions share a common set of (global) branch lengths. This is the simplest model with the fewest parameters (#branches). However, it is often considered _too unrealistic_ since it is known that different genes or genome regions can evolve at different speeds.
+**linked `-q`**: all partitions share a common set of (global) branch lengths. This is the simplest model with the fewest parameters (#branches). However, it is often considered _too unrealistic_ since it is known that different genes or genome regions can evolve at different speeds.
 
 <p align="center">
   <img width="350" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/linked.png">
@@ -89,6 +89,8 @@ RAxML-NG command:
 ```bash
 raxml-ng --all --msa concatenated.fas --model concatenated.fas.partitions --bs-trees 100 --brlen scaled --prefix T5
 ```
+
+For the linked and unlinked model, use `--brlen linked` and `--brlen unlinked`, respectively.
 
 **Q: Check the average bootstrap support, did it improve compared to the individual gene-trees?**
 
