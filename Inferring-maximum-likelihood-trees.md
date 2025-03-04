@@ -81,7 +81,7 @@ less locus_1.fasta.mafft.filtered.log
 
 **Q: What is the best-fitting model?**
 
-The default option in IQ-TREE is to compare the likelihood or BIC/AIC scores among different models assuming a parsimony starting tree. The model with the highest BIC score is selected as the best-fitting model. 
+The default option in IQ-TREE is to compare the likelihood or BIC/AIC scores among different models assuming a parsimony starting tree. The model with the smallest BIC score is selected as the best-fitting model. 
 
 Let's see what were the best-fitting model selected across the loci:
 
