@@ -119,4 +119,4 @@ mv filtering.py ../
 
 Next, [Inferring maximum likelihood gene trees](Inferring-maximum-likelihood-trees)
 
-Previous, [Dataset](Dataset)
+Previous, [Dataset](Wall-lizard-dataset)
