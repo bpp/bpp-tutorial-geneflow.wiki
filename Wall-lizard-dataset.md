@@ -54,4 +54,4 @@ You will notice that the sequences are not aligned! We need to align them first 
 
 ***
 
-Next, [Alignment and filtering](Alignment)
+Next, [Alignment and filtering](Sequence-alignment)
