@@ -42,14 +42,7 @@ As an **outgroup** we use *Scleronema micranthaum*. Below is the subset of speci
 </tr>
 </table>
 
-## Running BPP on the Amazon cloud
-
-Connect to Amazon cloud with your username and .pem file. Make sure you have changed the permission of the .pem file before connecting.
-
-```bash
-chmod 600 file.pem
-ssh -i file.pem userX@IP
-```
+## Running BPP
 
 If you are running BPP on **your own PC** please follow the [Installation](Installation) instructions to obtain a BPP binary for your operating system and computer architecture.
 
