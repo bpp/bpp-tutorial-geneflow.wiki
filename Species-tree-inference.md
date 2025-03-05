@@ -1,4 +1,4 @@
-## [Species tree inference with Astral (Baobab dataset)](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Species-Tree-inference-with-Astral)
+<!-- ## [Species tree inference with Astral (Baobab dataset)](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Species-Tree-inference-with-Astral) -->
 
 ## Species tree inference with BPP
 
