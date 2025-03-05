@@ -34,11 +34,11 @@ The steps below outline how to create the folder structure and copy the control 
 cd
 mkdir -p DAY-3/BPP/A00/r{1,2}
 
-# download and extract data files (we already did this)
-# cd DAY-3
-# wget https://github.com/bpp/bpp-tutorial-geneflow/raw/main/data/baobab.tar.gz
-# tar zxvf baobab.tar.gz
-# rm baobab.tar.gz
+# download and extract data files only if we haven't done this before!
+cd DAY-3
+wget https://github.com/bpp/bpp-tutorial-geneflow/raw/main/data/baobab.tar.gz
+tar zxvf baobab.tar.gz
+rm baobab.tar.gz
 
 # copy control files to the right folders
 cd ~/DAY-3/BPP/A00/
