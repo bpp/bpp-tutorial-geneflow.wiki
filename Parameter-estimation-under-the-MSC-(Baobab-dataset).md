@@ -1,5 +1,7 @@
 ## Running BPP
 
+If you are running BPP on your own PC please follow the [Installation](https://github.com/bpp/bpp-tutorial-geneflow/wiki/Installation) instructions to obtain a BPP binary for your operating system and computer architecture.
+
 We will estimate **divergence times** and **population size** parameters using Tree 1 from the A01 analysis:
 ![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/tree1.png)
 
