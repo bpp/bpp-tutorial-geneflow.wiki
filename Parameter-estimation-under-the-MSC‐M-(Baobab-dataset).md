@@ -393,8 +393,80 @@ The script will produce one plot for thetas (`thetas.pdf`) and one for taus (`ta
 
 ## Testing for gene flow using Bayes factors
 
-The estimates of the two migration rates are $M_{\text{Agre} \rightarrow \text{Adig}} = 0.0239\ (0.0131,\ 0.0355)$ (`M:3->1`) and $M_{\text{Adig} \rightarrow \text{Agre}} = 0.0466\ (0.0054,\ 0.0946)$ (`M:1->3`). 
+The estimates of the two migration rates are $w_{\text{Adig} \rightarrow \text{Agre}} = 8.224\ (10.681,\ 26.604)$ (`W:1->3:Adig->Agre`) and $M_{\text{Agre} \rightarrow \text{Adig}} = 16.820\ (9.447,\ 24.111)$ (`W:3->1:Agre->Adig`). 
 
-Q: Are these values large or small?
+Q: Are these values large or small? Do they provide strong evidence for gene flow?
 
+Consider testing $H_0:  w_{\text{Adig} \rightarrow \text{Agre}} = 0$ against $H_1:  w_{\text{Adig} \rightarrow \text{Agre}} > 0$. We use the posterior MCMC sample of $\varphi_y$ to approximate the Bayes factor 
 
+$$ B_{10,\varepsilon} = \frac{\mathbf{P}(\phi)}{\mathbf{P}(\phi | X)}
+$$
+
+where $\mathbf{P}(\phi)$ is the probability of the null region ${\phi :  \varphi_y < \varepsilon}$  under the prior distribution while $\mathbf{P}(\phi | X)$ is an analogous probability under the posterior distribution.
+
+We will use a custom script savage-dickey.py to parse the MCMC sample in baobab-msci.mcmc.txt.
+```bash
+wget https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/scripts/savage-dickey-gamma.py
+chmod +x savage-dickey-gamma.py
+```
+
+First, try $\varepsilon = 0.01$:
+```bash
+./savage-dickey.py 0.01 "W:1->3:Adig->Agre" 20 1 r1/baobab-mscm.mcmc.txt
+Cutoff: 0.01
+Prior: Gamma(20.0,1.0)
+Parameter: W:1->3:Adig->Agre
+MCMC file: r1/baobab-mscm.mcmc.txt
+
+/Users/yuttapong/proj/workshop/msc/bpp/a00/savage-dickey-gamma.py:19: RuntimeWarning: divide by zero encountered in scalar divide
+  bf = prior / posterior
+Prior: 4.071357979530874e-59
+Posterior: 0.0
+Bayes factor: inf
+```
+
+If we use a smaller threshold for the null set, $\varepsilon = 0.001$, we get:
+```bash
+./savage-dickey.py 0.001 "W:1->3:Adig->Agre" 20 1 r1/baobab-mscm.mcmc.txt
+Cutoff: 0.001
+Prior: Gamma(20.0,1.0)
+Parameter: W:1->3:Adig->Agre
+MCMC file: r1/baobab-mscm.mcmc.txt
+
+/Users/yuttapong/proj/workshop/msc/bpp/a00/savage-dickey-gamma.py:19: RuntimeWarning: divide by zero encountered in scalar divide
+  bf = prior / posterior
+Prior: 4.10640490283015e-79
+Posterior: 0.0
+Bayes factor: inf
+```
+
+Similarly, we can test for gene flow in the other direction, `Agre` $\rightarrow$ `Adig`: 
+```bash
+./savage-dickey.py 0.01 "W:3->1:Agre->Adig" 20 1 r1/baobab-mscm.mcmc.txt 
+Cutoff: 0.01
+Prior: Gamma(20.0,1.0)
+Parameter: W:3->1:Agre->Adig
+MCMC file: r1/baobab-mscm.mcmc.txt
+
+savage-dickey-gamma.py:19: RuntimeWarning: divide by zero encountered in scalar divide
+  bf = prior / posterior
+Prior: 4.071357979530874e-59
+Posterior: 0.0
+Bayes factor: inf
+```
+
+```bash
+./savage-dickey.py 0.001 "W:3->1:Agre->Adig" 20 1 r1/baobab-mscm.mcmc.txt 
+Cutoff: 0.001
+Prior: Gamma(20.0,1.0)
+Parameter: W:3->1:Agre->Adig
+MCMC file: r1/baobab-mscm.mcmc.txt
+
+savage-dickey-gamma.py:19: RuntimeWarning: divide by zero encountered in scalar divide
+  bf = prior / posterior
+Prior: 4.10640490283015e-79
+Posterior: 0.0
+Bayes factor: inf
+```
+
+In all cases, the Bayes factors are infinity because all values, suggesting that there is strong evidence for introgression from `Adig` into `Agre` and from `Agre` into `Adig`.
