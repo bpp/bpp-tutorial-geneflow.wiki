@@ -118,7 +118,7 @@ nano r1/baobab.A01.ctl
 pico r1/baobab.A01.ctl
 ```
 
-Note: In case you open the vi/vim editor accidentally and don't know how to get out, press ESC a few times and then type `:q!`.
+**Note:** In case you open the vi/vim editor accidentally and don't know how to get out, press ESC a few times and then type `:q!`.
 
 Finally, run bpp:
 
