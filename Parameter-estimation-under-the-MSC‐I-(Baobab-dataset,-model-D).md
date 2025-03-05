@@ -533,6 +533,7 @@ First, get the script:
 wget https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day/scripts/savage-dickey.py
 chmod +x savage-dickey.py
 ```
+The script requires `pandas` and `scipy`.
 
 Usage:
 ```
