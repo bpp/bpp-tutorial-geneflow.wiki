@@ -48,7 +48,7 @@ In `bpp/a00/`, create a control file `baobab.A00.mscm.ctl` with the following co
                     (((((Amad, Arub), Agra), Adig), Agre), Smic);
          phase = 0 0 0 0 0 0
                   
-        sedata = 1    # 0: no data (prior); 1:seq like
+       usedata = 1    # 0: no data (prior); 1:seq like
          nloci = 100  # number of data sets in seqfile
 
      cleandata = 0    # remove sites with ambiguity data (1:yes, 0:no)?
