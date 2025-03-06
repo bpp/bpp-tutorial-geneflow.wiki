@@ -113,11 +113,11 @@ To perform posterior inference, create a control file called `baobab.A00.msci.ct
        nsample = 10000
 ```
 
-Then symlink (or copy) this to the two run directories:
+Then copy this to the two run directories:
 
 ```bash
-ln -s baobab.A00.msci.ctl r1
-ln -s baobab.A00.msci.ctl r2
+cp baobab.A00.msci.ctl r1
+cp baobab.A00.msci.ctl r2
 ```
 
 
