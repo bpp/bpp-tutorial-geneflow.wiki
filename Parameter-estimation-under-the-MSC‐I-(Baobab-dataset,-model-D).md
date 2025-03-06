@@ -127,7 +127,7 @@ Note that we have the new keyword `phiprior` in the control file, which is used 
 
 The syntax is
 ```
-betaprior = alpha beta
+phiprior = alpha beta
 ```
 where `alpha` and `beta` describe the Beta distribution $Beta(\alpha,\beta)$, with mean $\alpha / (\alpha + \beta)$. Below are some examples of a Beta distribution, and an Inverse Gamma distribution which we used to assign a prior on taus and thetas.
 
