@@ -410,7 +410,16 @@ wget https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day
 chmod +x savage-dickey-gamma.py
 ```
 
-First, try $\varepsilon = 0.01$:
+__Q: What values of $\varepsilon$ should we use?
+
+
+First, try $\varepsilon$ that gives 1% of the prior tail. This can be calculated in R as:
+```R
+qgamma(0.01, 20, 1, lower.tail=TRUE)
+```
+which gives 11.08213.
+
+
 ```bash
 ./savage-dickey.py 0.01 "W:1->3:Adig->Agre" 20 1 r1/baobab-mscm.mcmc.txt
 Cutoff: 0.01
