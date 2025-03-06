@@ -38,7 +38,7 @@ In `bpp/a00/`, create a control file `baobab.A00.mscm.ctl` with the following co
 
        seqfile = ../../../baobab/baobab.phy
       Imapfile = ../../../baobab/baobab.map.txt
-       jobname = baobab-msci
+       jobname = baobab-mscm
 
  speciesdelimitation = 0
          speciestree = 0
