@@ -5,11 +5,10 @@ BPP implements two models of gene flow:
 * [Migration (MSC-M) model](Migration-model-(MSC‐M)) ([Flouri et al., 2023](https://doi.org/10.1073/pnas.2310708120))
 
 ## Demos
-* Baobab dataset
 * [Parameter estimation under the MSC-I model (A)](Parameter-estimation-under-the-MSC‐I-(Baobab-dataset,-model-A))
 * [Parameter estimation under the MSC-I model (D)](Parameter-estimation-under-the-MSC‐I-(Baobab-dataset,-model-D))
 * [Parameter estimation under the MSC-M model](Parameter-estimation-under-the-MSC‐M-(Baobab-dataset))
 
-## [Bayesian testing of gene flow](Bayesian-testing-of-gene-flow)
+## [Bayesian testing of gene flow](Hypothesis-testing-with-BPP#bayes-factor-approximation-with-the-savage-dickey-density-ratio)
 
 ## [Parallelization and checkpointing](Parallelization-and-checkpointing)
