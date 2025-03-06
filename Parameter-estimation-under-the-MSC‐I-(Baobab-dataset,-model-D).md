@@ -94,7 +94,7 @@ To perform posterior inference, create a control file called `baobab.A00.msci.ct
                     (((((Amad,Arub)e,Agra)d,(Adig,Y[&phi=0.200000])X)c,(Agre,X[&phi=0.200000])Y)b, Smic)a;
          phase = 0 0 0 0 0 0
                   
-        sedata = 1    # 0: no data (prior); 1:seq like
+       usedata = 1    # 0: no data (prior); 1:seq like
          nloci = 100  # number of data sets in seqfile
 
      cleandata = 0    # remove sites with ambiguity data (1:yes, 0:no)?
