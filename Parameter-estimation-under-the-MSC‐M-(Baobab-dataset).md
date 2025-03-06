@@ -70,11 +70,11 @@ In `bpp/a00/`, create a control file `baobab.A00.mscm.ctl` with the following co
        nsample = 10000
 ```
 
-Then symlink (or copy) this to the two run directories:
+Then copy this to the two run directories:
 
 ```bash
-ln -s baobab.A00.mscm.ctl r1
-ln -s baobab.A00.mscm.ctl r2
+cp baobab.A00.mscm.ctl r1
+cp baobab.A00.mscm.ctl r2
 ```
 
 ## Prior distributions
