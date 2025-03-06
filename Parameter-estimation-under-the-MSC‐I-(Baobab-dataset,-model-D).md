@@ -91,7 +91,7 @@ To perform posterior inference, create a control file called `baobab.A00.msci.ct
 
   species&tree = 6  Adig Agra Agre Amad Arub Smic
                     3    2    1    2    2    1
-                    (((((Amad,Arub)e,Agra)d,(Adig,Y[&phi=0.200000])X)c,(Agre,X[&phi=0.200000])Y)b, Smic)a;
+                    (((((Amad,Arub)e,Agra)d,(Adig,y[&phi=0.200000])x)c,(Agre,x[&phi=0.200000])y)b, Smic)a;
          phase = 0 0 0 0 0 0
                   
        usedata = 1    # 0: no data (prior); 1:seq like
