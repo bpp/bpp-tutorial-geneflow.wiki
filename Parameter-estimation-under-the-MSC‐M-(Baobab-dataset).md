@@ -410,7 +410,7 @@ wget https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/fourth-day
 chmod +x savage-dickey-gamma.py
 ```
 
-__Q: What values of $\varepsilon$ should we use?
+__Q: What values of $\varepsilon$ should we use?__
 
 
 First, try $\varepsilon$ that gives 1% of the prior tail. This can be calculated in R as:
@@ -421,65 +421,54 @@ which gives 11.08213.
 
 
 ```bash
-./savage-dickey.py 0.01 "W:1->3:Adig->Agre" 20 1 r1/baobab-mscm.mcmc.txt
-Cutoff: 0.01
+./savage-dickey-gamma.py 11.08213 "W:1->3:Adig->Agre" 20 1 r1/baobab-mscm.mcmc.txt
+Cutoff: 11.08213
 Prior: Gamma(20.0,1.0)
 Parameter: W:1->3:Adig->Agre
-MCMC file: r1/baobab-mscm.mcmc.txt
+MCMC file: r4/baobab-mscm-m5.mcmc.txt
 
-/Users/yuttapong/proj/workshop/msc/bpp/a00/savage-dickey-gamma.py:19: RuntimeWarning: divide by zero encountered in scalar divide
-  bf = prior / posterior
-Prior: 4.071357979530874e-59
-Posterior: 0.0
-Bayes factor: inf
+Prior: 0.009999994418491292
+Posterior: 0.9999
+Bayes factor: 0.010000994517943087
 ```
 
-If we use a smaller threshold for the null set, $\varepsilon = 0.001$, we get:
+If we use a smaller threshold for the null set for the prior lower tail of 0.1%, we get:
 ```bash
-./savage-dickey.py 0.001 "W:1->3:Adig->Agre" 20 1 r1/baobab-mscm.mcmc.txt
-Cutoff: 0.001
+./savage-dickey-gamma.py 8.958213 "W:1->3:Adig->Agre" 20 1 r1/baobab-mscm.mcmc.txt
+Cutoff: 8.958213
 Prior: Gamma(20.0,1.0)
 Parameter: W:1->3:Adig->Agre
-MCMC file: r1/baobab-mscm.mcmc.txt
+MCMC file: r4/baobab-mscm-m5.mcmc.txt
 
-/Users/yuttapong/proj/workshop/msc/bpp/a00/savage-dickey-gamma.py:19: RuntimeWarning: divide by zero encountered in scalar divide
-  bf = prior / posterior
-Prior: 4.10640490283015e-79
-Posterior: 0.0
-Bayes factor: inf
+Prior: 0.0009999996499439417
+Posterior: 0.9995
+Bayes factor: 0.0010004998998938885
 ```
 
 Similarly, we can test for gene flow in the other direction, `Agre` $\rightarrow$ `Adig`: 
 ```bash
-./savage-dickey.py 0.01 "W:3->1:Agre->Adig" 20 1 r1/baobab-mscm.mcmc.txt 
-Cutoff: 0.01
+./savage-dickey-gamma.py 11.08213 "W:3->1:Agre->Adig" 20 1 r1/baobab-mscm.mcmc.txt 
+Cutoff: 11.08213
 Prior: Gamma(20.0,1.0)
 Parameter: W:3->1:Agre->Adig
-MCMC file: r1/baobab-mscm.mcmc.txt
+MCMC file: r4/baobab-mscm-m5.mcmc.txt
 
-savage-dickey-gamma.py:19: RuntimeWarning: divide by zero encountered in scalar divide
-  bf = prior / posterior
-Prior: 4.071357979530874e-59
-Posterior: 0.0
-Bayes factor: inf
+Prior: 0.009999994418491292
+Posterior: 1.0
+Bayes factor: 0.009999994418491292
 ```
 
 ```bash
-./savage-dickey.py 0.001 "W:3->1:Agre->Adig" 20 1 r1/baobab-mscm.mcmc.txt 
-Cutoff: 0.001
+./savage-dickey-gamma.py 8.958213 "W:3->1:Agre->Adig" 20 1 r1/baobab-mscm.mcmc.txt 
+Cutoff: 8.958213
 Prior: Gamma(20.0,1.0)
 Parameter: W:3->1:Agre->Adig
-MCMC file: r1/baobab-mscm.mcmc.txt
+MCMC file: r4/baobab-mscm-m5.mcmc.txt
 
-savage-dickey-gamma.py:19: RuntimeWarning: divide by zero encountered in scalar divide
-  bf = prior / posterior
-Prior: 4.10640490283015e-79
-Posterior: 0.0
-Bayes factor: inf
+Prior: 0.0009999996499439417
+Posterior: 1.0
+Bayes factor: 0.0009999996499439417
 ```
-
-In all cases, the Bayes factors are infinity because all values, suggesting that there is strong evidence for introgression from `Adig` into `Agre` and from `Agre` into `Adig`.
-
 
 __Q: Notice the posterior means of $w$ are similar to the prior mean. How robust are these estimates to the prior specification?__
 
