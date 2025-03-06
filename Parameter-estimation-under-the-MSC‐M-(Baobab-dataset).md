@@ -4,7 +4,7 @@ This demo we will infer the parameters in the following MSC-M model:
   <img width="450" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/baobab-tree1-mscm.png">
 </p>
 
-This is based on a species tree obtained from A01 analysis of the Baobab dataset in [this tutorial](Species-tree-inference-(Baobab-dataset)), allowing for gene flow between `Adig` and `Agre` in both directions at rate $M_{\text{Agre} \rightarrow \text{Adig}} = 4 N_\text{Adig} m_{\text{Agre} \rightarrow \text{Adig}}$ individuals per generation from `Agre` to `Adig` forward in time and $M_{\text{Adig} \rightarrow \text{Agre}} = 4 N_\text{Agre} m_{\text{Adig} \rightarrow \text{Agre}}$ in the opposite direction during the entire time period that these two lineages coexist.
+This is based on a species tree obtained from A01 analysis of the Baobab dataset in [this tutorial](Species-tree-inference-(Baobab-dataset)), allowing for gene flow between `Adig` and `Agre` in both directions at rate $M_{\text{Agre} \rightarrow \text{Adig}} = N_\text{Adig} m_{\text{Agre} \rightarrow \text{Adig}}$ individuals per generation from `Agre` to `Adig` forward in time and $M_{\text{Adig} \rightarrow \text{Agre}} = N_\text{Agre} m_{\text{Adig} \rightarrow \text{Agre}}$ in the opposite direction during the entire time period that these two lineages coexist.
 
 We will use the following folder structure:
 ```
