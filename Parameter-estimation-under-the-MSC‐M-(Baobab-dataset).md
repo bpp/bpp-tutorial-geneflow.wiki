@@ -470,3 +470,7 @@ Bayes factor: inf
 ```
 
 In all cases, the Bayes factors are infinity because all values, suggesting that there is strong evidence for introgression from `Adig` into `Agre` and from `Agre` into `Adig`.
+
+
+### Q: Notice the posterior means of $w$ are similar to the prior mean. How robust are these estimates to the prior specification?
+
