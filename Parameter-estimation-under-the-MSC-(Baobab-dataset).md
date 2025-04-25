@@ -586,11 +586,11 @@ chmod +x scatter-params.py
 
 The script will produce a plots, one for thetas (`thetas.pdf`) and one for taus (`taus.pdf`)
 
-![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/third-day/fig/posterior.png)
+![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/third-day/fig/posterior-short.png)
 
 The below plot shows a longer run
 
-![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/third-day/fig/thetas-better.png)
+![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/third-day/fig/posterior.png)
 
 
 ## Sample result files
