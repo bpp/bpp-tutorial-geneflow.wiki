@@ -571,7 +571,7 @@ theta:11  0.011514  0.005206  0.003476  0.023462  0.002345  0.021522  0.492198  
 
 ## Convergence
 
-Try completing 4 runs and analyze convergence. A helpful tool is [Tracer](https://github.com/beast-dev/tracer), but BPP provides some helpful summary statistics too. Here, we provide a python script ([scatter-params.py](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/scripts/scatter-params.py)) to help plot posteriors for theta and tau parameters. If we are satisfied, we can use one MCMC analysis from BPP or combine them to report parameter estimates. The plotting script can be executed from the command line with
+Try completing 4 runs and analyze convergence. A helpful tool is [Tracer](https://github.com/beast-dev/tracer), but BPP provides some helpful summary statistics too. Here, we provide a python script ([scatter-params.py](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/scripts/scatter-params.py)) to help plot posterior means and 95% CI for theta and tau parameters. If we are satisfied, we can use one MCMC analysis from BPP or combine them to report parameter estimates. The plotting script can be executed from the command line with
 
 ```bash
 # download script
@@ -584,9 +584,9 @@ chmod +x scatter-params.py
 ./scatter-params.py mcmc1.txt mcmc2.txt
 ```
 
-The script will produce two plots, one for thetas (`thetas.pdf`) and one for taus (`taus.pdf`)
+The script will produce a plots, one for thetas (`thetas.pdf`) and one for taus (`taus.pdf`)
 
-![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/third-day/fig/thetas-small.png)
+![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/third-day/fig/posterior.png)
 
 The below plot shows a longer run
 
