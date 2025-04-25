@@ -584,6 +584,11 @@ chmod +x scatter-params.py
 ./scatter-params.py mcmc1.txt mcmc2.txt
 ```
 
+**Note:** If you are using {ana,mini,''}conda or similar package managers and get an error when running the above command, then please run the script using:
+```bash
+python3 scatter-params.py mcmc1.txt mcmc2.txt
+```
+
 The script will produce a plots, one for thetas (`thetas.pdf`) and one for taus (`taus.pdf`)
 
 ![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/third-day/fig/posterior-short.png)
