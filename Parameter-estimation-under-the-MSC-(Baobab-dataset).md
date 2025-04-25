@@ -589,7 +589,7 @@ chmod +x scatter-params.py
 python3 scatter-params.py mcmc1.txt mcmc2.txt
 ```
 
-The script will produce a plots, one for thetas (`thetas.pdf`) and one for taus (`taus.pdf`)
+The script will produce scatter plots that visualise the posterior means and 95\% CI for parameters &tau; and &theta;
 
 ![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/third-day/fig/posterior-short.png)
 
