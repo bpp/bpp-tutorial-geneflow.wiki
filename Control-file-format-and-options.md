@@ -138,6 +138,8 @@ sampfreq = 5           # log sample every 5th step (after burnin)
 # threads = 2          # threads = threads_count
   threads = 2 1 1      # threads = threads_count starting_core step
 ```
+
+For more information please check the [BPP Documentation project](https://bpp.github.io/bpp-manual/bpp-4-manual/) or the [BPP Manual](https://github.com/bpp/bpp/releases/download/v4.8.4/bpp4DOC.pdf)
 ### Priors on theta and tau
 
 All $\theta$ parameters (both modern and extinct ancestral species) in the MSC model are assigned one of the following four available priors:
