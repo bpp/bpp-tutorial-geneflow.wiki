@@ -16,7 +16,7 @@ We will use the following folder structure:
 |   |-- baobab.map.txt
 |   `-- baobab.phy
 `-- bpp
-    `-- a00
+    `-- A00
         |-- r1
         |   `-- baobab.A00.msci.ctl
         `-- r2
@@ -29,7 +29,7 @@ Below are the steps to create the folder structure, download the data files, and
 
 ```bash
 # create folder structure
-mkdir -p bpp/a00/r{1,2}
+mkdir -p bpp/A00/r{1,2}
 
 # download and extract data files
 wget https://github.com/bpp/bpp-tutorial-geneflow/raw/main/data/baobab.tar.gz
@@ -37,8 +37,8 @@ tar zxvf baobab.tar.gz
 rm baobab.tar.gz
 
 # copy control files to the right folders
-cp baobab/A00/baobab.A00.msci.ctl bpp/a00/r1
-cp baobab/A00/baobab.A00.msci.ctl bpp/a00/r2
+cp baobab/A00/baobab.A00.msci.ctl bpp/A00/r1
+cp baobab/A00/baobab.A00.msci.ctl bpp/A00/r2
 ```
 
 You can check if your folder structure resembles the one described above using the commands:
@@ -57,7 +57,7 @@ bidirection Adig c, Agre b as x y phi=0.2,0.2
 
 This can be done by typing
 ```bash
-cd bpp/a00
+cd bpp/A00
 echo 'tree (((((Amad, Arub)e, Agra)d, Adig)c, Agre)b, Smic)a;' > baobab-msci-defs.txt
 echo 'bidirection Adig c, Agre b as x y phi=0.2,0.2' >> baobab-msci-defs.txt 
 ```
@@ -70,12 +70,12 @@ bpp --msci-create baobab-msci-defs.txt
 
 You should obtain the following newick tree:
 ```
-(((((Amad,Arub)e,Agra)d,(Adig,Y[&phi=0.200000])X)c,(Agre,X[&phi=0.200000])Y)b, Smic)a;
+(((((Amad,Arub)e,Agra)d,(Adig,y[&phi=0.200000])x)c,(Agre,x[&phi=0.200000])y)b, Smic)a;
 ```
 
 For more information on the `--msci-create` option, see the [documentation](https://github.com/bpp/bpp/releases/download/v4.8.2/msci-create.pdf).
 
-To perform posterior inference, create a control file called `baobab.A00.msci.ctl` in `bpp/a00/` with the following content:
+To perform posterior inference, create a control file called `baobab.A00.msci.ctl` in `bpp/A00/` with the following content:
 
 ```
           seed =  -1
@@ -138,7 +138,7 @@ We typically use `betaprior = 1 1` which is equivalent to the uniform distributi
 
 ## Running BPP
 
-Check that the BPP control files in `bpp/a00/r1` and `bpp/a00/r2` point to the right PHYLIP (sequence alignment) and map files. They should have the following form:
+Check that the BPP control files in `bpp/A00/r1` and `bpp/A00/r2` point to the right PHYLIP (sequence alignment) and map files. They should have the following form:
 
 ```
  seqfile = ../../../baobab/baobab.phy
