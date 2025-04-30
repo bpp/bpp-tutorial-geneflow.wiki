@@ -37,8 +37,8 @@ tar zxvf baobab.tar.gz
 rm baobab.tar.gz
 
 # copy control files to the right folders
-cp baobab/a00/baobab.A00.msci.ctl bpp/a00/r1
-cp baobab/a00/baobab.A00.msci.ctl bpp/a00/r2
+cp baobab/A00/baobab.A00.msci.ctl bpp/a00/r1
+cp baobab/A00/baobab.A00.msci.ctl bpp/a00/r2
 ```
 
 You can check if your folder structure resembles the one described above using the commands:
