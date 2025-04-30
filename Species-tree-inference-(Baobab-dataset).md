@@ -17,13 +17,15 @@ As an **outgroup** we use *Scleronema micranthaum*. Below is the subset of speci
 <td>Adig</td>
 <td>3</td>
 </tr>
-<td><i>A. grandidierii</i></td>
-<td>Agra</td>
-<td>2</td>
 <tr>
 <td><i>A. gregorii</i></td>
 <td>Agre</td>
 <td>1</td>
+</tr>
+<tr>
+<td><i>A. grandidierii</i></td>
+<td>Agra</td>
+<td>2</td>
 </tr>
 <tr>
 <td><i>A. madagascariensis</i></td>
