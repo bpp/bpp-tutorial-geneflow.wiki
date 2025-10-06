@@ -11,7 +11,7 @@
 ## [Species delimitation](Species-delimitation)
 
 ## BPP resources
-- Current [manual in PDF format](https://github.com/bpp/bpp/releases/download/v4.8.2/bpp4DOC.pdf) (v4.8.2)
+- Current [manual in PDF format](https://github.com/bpp/bpp/releases/download/v4.8.4/bpp4DOC.pdf) (v4.8.4)
 - Online [documentation](https://bpp.github.io/bpp-manual/)
 - [BPP Discussion forum](https://groups.google.com/g/bpp-discussion-group)
 - GitHub [Issue tracker](https://github.com/bpp/bpp/issues)
