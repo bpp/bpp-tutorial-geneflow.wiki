@@ -67,13 +67,11 @@ cd ../alignments
 # rm alignments.tar.gz
 ```
 
-Use `alan` to display one of the alignments in the terminal:
+You will now notice that the sequences are now aligned:
 
 ```bash
-alan locus_1.fasta.mafft
+less locus_1.fasta.mafft
 ```
-
-You will now notice that the sequences are now aligned!
 
 
 ## Alignment Filtering
