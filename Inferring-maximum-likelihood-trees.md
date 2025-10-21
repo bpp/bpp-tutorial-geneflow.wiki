@@ -31,10 +31,7 @@ Then create a new folder called `first`:
 ```bash
 mkdir first
 cd first
-iqtree2 -s ../../filtered_alignments/locus_1.fasta.mafft.filtered -m GTR+G -pre T2iq
-
-#RAxML-ng command:
-raxml-ng --msa ../../filtered_alignments/locus_1.fasta.mafft.filtered --model GTR+G --prefix T2
+iqtree3 -s ../../filtered_alignments/locus_1.fasta.mafft.filtered -m GTR+G -pre T2iq
 ```
 Note that if you do not specify the `-prefix` option the output files will be named after the locus name. In this case this means that the results would go to the "../../filtered-alignments" folder!
 
@@ -42,7 +39,7 @@ This run produced six output files for IQ-TREE:
 1) `T2iq.treefile`: Best-scoring ML tree
 2) `T2iq.bionj`: Starting tree(s) used for ML inference
 3) `T2iq.log`: Screen log
-4) `T2iq.iqtree`: Provides information about the alignment, the optimised substitution model parameters and the ML tree - also includes information for simulating similar alignments with iqtree2
+4) `T2iq.iqtree`: Provides information about the alignment, the optimised substitution model parameters and the ML tree - also includes information for simulating similar alignments with iqtree
 5) `T2iq.mldist`: Pairwise distance matrix 
 6) `T2iq.ckp.gz`: checkpoint file for resuming analysis
 
@@ -53,7 +50,7 @@ Let's run it for all our alignments (this should take **1-2 minutes**):
 cd ../
 mkdir all-GTR
 cd all-GTR
-for i in ../../filtered_alignments/locus_*.filtered; do iqtree2 -s $i -m GTR+G; done
+for i in ../../filtered_alignments/locus_*.filtered; do iqtree3 -s $i -m GTR+G; done
 mv ../../filtered_alignments/*.filtered.* .
 ```
 
@@ -70,7 +67,7 @@ Let's run ML search _with model selection_ for all our alignments -- this should
 cd ../
 mkdir all-modeltest
 cd all-modeltest
-for i in ../../filtered_alignments/locus_*.filtered; do iqtree2 -s $i; done
+for i in ../../filtered_alignments/locus_*.filtered; do iqtree3 -s $i; done
 mv ../../filtered_alignments/*.filtered.* .
 ```
 
@@ -129,7 +126,7 @@ locus_20.fasta.mafft.filtered
 Then for each alignment, we use IQ-TREE to compute a pairwise Robinson-Foulds (RF) distance between the two inferred trees, using flag `-rf`:
 
 ```
-for i in `cat alignment_names.txt`; do iqtree2 -rf ../all-GTR/$i*treefile ../all-modeltest/$i.treefile -pre $i; done
+for i in `cat alignment_names.txt`; do iqtree3 -rf ../all-GTR/$i*treefile ../all-modeltest/$i.treefile -pre $i; done
 grep Tree0 *rfdist
 ```
 
@@ -147,7 +144,7 @@ Let's run ML with bootstrap support calculation for the first locus -- this shou
 cd ../
 mkdir bootstrap
 cd bootstrap
-iqtree2 -s ../../filtered_alignments/locus_1.fasta.mafft.filtered -m GTR+G -pre T4iq -b 100
+iqtree3 -s ../../filtered_alignments/locus_1.fasta.mafft.filtered -m GTR+G -pre T4iq -b 100
 
 #RAxML-ng command:
 raxml-ng --all --msa ../../filtered-alignments/locus_1.fasta.mafft.filtered --model GTR+G --bs-trees 100 -prefix T4
@@ -181,7 +178,7 @@ ls ../../filtered_alignments/ | cut -f3 -d$'\t' > alignment_names.txt
 
 # Execute all the analyses in parallel
 cp ../compare-gene-trees/alig-names.txt .
-parallel --jobs 36 "iqtree2 -s ../../filtered_alignments/{} -m GTR+G -b 100" < alig-names.txt
+parallel --jobs 36 "iqtree3 -s ../../filtered_alignments/{} -m GTR+G -b 100" < alig-names.txt
 mv ../../filtered_alignments/*.filtered.* .
 ```
 
