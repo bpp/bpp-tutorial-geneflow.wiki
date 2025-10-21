@@ -135,7 +135,7 @@ Although the default settings is a reasonable choice for many practical cases, c
 raxml-ng --msa concatenated.fas --model partitions.txt --prefix T6 --tree pars{15},rand{15}
 
 # IQ-TREE
-iqtree -s concatenated.fas -spp partitions.txt -pre T6 -ntop 15
+iqtree -s concatenated.fas -p partitions.txt -pre T6 -ntop 15
 ```
 
 Conversely, we can perform a quick-and-dirty search from a single random starting tree using the `--search1` command:
