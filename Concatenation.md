@@ -60,12 +60,12 @@ For closely related taxa, it maybe sensible to use the `linked` option (`-p`) wh
 Here, we will run IQ-TREE in the `proportional` model under the GTR+G model. This takes ~25 minutes on a single thread.
 
 ```bash
-iqtree3 -s concatenated.fas -spp concatenated.fas.partitions -m GTR+G -pre iqtree-T5 -b 100
+iqtree3 -s concatenated.fas -p concatenated.fas.partitions -m GTR+G -pre iqtree-T5 -b 100
 ```
 
 For a faster run using approximate bootstrap, use 
 ```bash
-iqtree3 -s concatenated.fas -spp concatenated.fas.partitions -m GTR+G -pre iqtree-T5 -B 1000
+iqtree3 -s concatenated.fas -p concatenated.fas.partitions -m GTR+G -pre iqtree-T5 -B 1000
 ```
 
 The resulting files:
@@ -76,7 +76,7 @@ tar -xvzf concat-iqtree-gtr.tar.gz
 
 Alternatively, we can use the best-fitting model for each partition:
 ```bash
-iqtree3 -s concatenated.fas -spp concatenated.fas.partitions -pre iqtree-T6 -b 100 -m TEST
+iqtree3 -s concatenated.fas -p concatenated.fas.partitions -pre iqtree-T6 -b 100 -m TEST
 ```
 
 The resulting files:
