@@ -177,8 +177,8 @@ cd bootstrap-all
 ls ../../filtered_alignments/ | cut -f3 -d$'\t' > alignment_names.txt
 
 # Execute all the analyses in parallel
-cp ../compare-gene-trees/alig-names.txt .
-parallel --jobs 36 "iqtree3 -s ../../filtered_alignments/{} -m GTR+G -b 100" < alig-names.txt
+cp ../compare-gene-trees/alignment_names.txt .
+parallel --jobs 36 "iqtree3 -s ../../filtered_alignments/{} -m GTR+G -b 100" < alignment_names.txt
 mv ../../filtered_alignments/*.filtered.* .
 ```
 
@@ -187,7 +187,7 @@ Assuming you have a lot of CPUs available, the above `parallel` command will exe
 ```
 # Execute all the analyses in parallel with a single thread each
 
-#parallel --jobs 36 "raxml-ng --all --msa {} --model GTR+G --bs-trees 100 --threads 1 --workers 1" < alig-names.txt
+#parallel --jobs 36 "raxml-ng --all --msa {} --model GTR+G --bs-trees 100 --threads 1 --workers 1" < alignment_names.txt
 
 #mv ../../filtered-alignments/*.raxml.* .
 ```
@@ -199,6 +199,8 @@ Let's now see the average bootstrap support per locus:
 wget https://github.com/bpp/bpp-tutorial-geneflow/raw/refs/heads/main/first-day/bootstrap-all.tar.gz
 tar -xvzf bootstrap-all.tar.gz
 rm bootstrap-all.tar.gz
+
+cd bootstrap-all
 
 for i in *contree; do grep -o ")[0-9][0-9]*:" $i | sed "s/[):]//g" | awk '{ total += $1 } END { print total/NR }' ; done
 
