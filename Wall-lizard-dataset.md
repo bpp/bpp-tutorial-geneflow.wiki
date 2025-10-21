@@ -44,11 +44,10 @@ Have a look at the data:
 less -S locus_1.fasta
 ```
 
-You can use [`alan`](https://github.com/mpdunne/alan) to display one of the alignments in the terminal:
+Have a look at the sequence data, for example:
 ```sh
-alan locus_1.fasta
+less locus_1.fasta
 ```
-Type `:q` to exit the alan viewer.
 
 You will notice that the sequences are not aligned! We need to align them first before doing phylogenetic inference.
 
