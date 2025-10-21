@@ -6,7 +6,7 @@ We can use IQ-TREE to concatenate multiple alignments into a single alignment. M
  
 ```bash
 cd ../../concatenation
-iqtree2 -p ../filtered_alignments/ --out-aln concatenated.fas
+iqtree3 -p ../filtered_alignments/ --out-aln concatenated.fas
 ```
 Check the output files by typing `ls`:
 ```
@@ -60,12 +60,12 @@ For closely related taxa, it maybe sensible to use the `linked` option (`-p`) wh
 Here, we will run IQ-TREE in the `proportional` model under the GTR+G model. This takes ~25 minutes on a single thread.
 
 ```bash
-iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -m GTR+G -pre iqtree-T5 -b 100
+iqtree3 -s concatenated.fas -spp concatenated.fas.partitions -m GTR+G -pre iqtree-T5 -b 100
 ```
 
 For a faster run using approximate bootstrap, use 
 ```bash
-iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -m GTR+G -pre iqtree-T5 -B 1000
+iqtree3 -s concatenated.fas -spp concatenated.fas.partitions -m GTR+G -pre iqtree-T5 -B 1000
 ```
 
 The resulting files:
@@ -76,7 +76,7 @@ tar -xvzf concat-iqtree-gtr.tar.gz
 
 Alternatively, we can use the best-fitting model for each partition:
 ```bash
-iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -pre iqtree-T6 -b 100 -m TEST
+iqtree3 -s concatenated.fas -spp concatenated.fas.partitions -pre iqtree-T6 -b 100 -m TEST
 ```
 
 The resulting files:
@@ -108,7 +108,7 @@ wget https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/first-day/
 Compute the RF distance:
 
 ```bash
-iqtree2 -rf figa-topology.tre concat-iqtree-gtr/iqtree-T5.treefile
+iqtree3 -rf figa-topology.tre concat-iqtree-gtr/iqtree-T5.treefile
 ```
 
 ## Gene concordance factor (gCF)
@@ -119,7 +119,7 @@ Concordance analysis in IQ-TREE quantifies the proportion of gene trees supporti
 mkdir concordance
 cd concordance
 cat ../../phylo/all-GTR/*treefile > gene_trees-gtr.nwk
-iqtree2 -t ../concat-iqtree-gtr/iqtree-T5.contree --gcf gene_trees-gtr.nwk --prefix concord
+iqtree3 -t ../concat-iqtree-gtr/iqtree-T5.contree --gcf gene_trees-gtr.nwk --prefix concord
 ```
 
 
