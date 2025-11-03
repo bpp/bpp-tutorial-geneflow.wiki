@@ -83,6 +83,8 @@ Model D: ((A,Y)X, (B,X)Y)R;
 
 ### Alternative way to specify MSCI models (example)
 ![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/tree-msci-binary.png)
+<img src="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/figs/tree-msci-binary.png" alt="drawing"/>
+
 
 The idea is to re-write the MSC-I model as a "binary tree" so that each edge in the MSC-I model appears once in its binary form. Nodes corresponding to hybridization or introgression events are end-points for two edges and thus appear twice in the binary tree: once as a binary node, and once as an unary node.
 The newick notation of the "binary tree" corresponds to the MSC-I model.
