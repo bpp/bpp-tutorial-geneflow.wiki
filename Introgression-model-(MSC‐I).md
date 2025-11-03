@@ -2,9 +2,7 @@ The multispecies coalescent with introgression (MSC-I) model allows episodic or 
 
 Four types of MSC-I models that are implemented are illustrated in the figure below.
 
-![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/msci-models-0.png)
 <img src="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/master/figs/msci-models-0.png" alt="drawing"/>
-
 
 * In model (a), two parental species *SH* and *TH* merge to form a hybrid species *H*, at time *&tau;<sub>H</sub>*
 * In model (b), there is introgression from species *RSA* to species *THC* at time &tau;<sub>H</sub> = &tau;<sub>S</sub>, with introgression probability &phi;.
