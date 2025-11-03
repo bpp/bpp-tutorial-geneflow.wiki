@@ -82,7 +82,6 @@ Model D: ((A,Y)X, (B,X)Y)R;
 ```
 
 ### Alternative way to specify MSCI models (example)
-![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/tree-msci-binary.png)
 <img src="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/figs/tree-msci-binary.png" alt="drawing"/>
 
 
