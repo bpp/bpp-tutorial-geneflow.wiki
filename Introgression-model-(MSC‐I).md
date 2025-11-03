@@ -16,7 +16,6 @@ The MSC-I model has three types of parameters:
 
 The following illustration shows an example of an MSC-I model with one embedded gene tree.
 
-![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/msci-example.png)
 <img src="https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/master/figs/msci-example.png" alt="drawing"/>
 
 
