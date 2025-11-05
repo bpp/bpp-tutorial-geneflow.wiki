@@ -1,8 +1,10 @@
-This demo we will infer the parameters for the MSC-I model with the following topology using the Baobabs dataset.
+We will perform posterior inference of parameters in a given MSC-I model with the following topology using the Baobabs dataset.
 
 <p align="center">
   <img width="450" src="https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/baobab-tree1-msci.png">
 </p>
+
+**Question**: How many parameters are there in this model?
 
 We will use the following folder structure:
 ```
@@ -35,10 +37,6 @@ mkdir -p bpp/A00/r{1,2}
 wget https://github.com/bpp/bpp-tutorial-geneflow/raw/main/data/baobab.tar.gz
 tar zxvf baobab.tar.gz
 rm baobab.tar.gz
-
-# copy control files to the right folders
-cp baobab/A00/baobab.A00.msci.ctl bpp/A00/r1
-cp baobab/A00/baobab.A00.msci.ctl bpp/A00/r2
 ```
 
 You can check if your folder structure resembles the one described above using the commands:
@@ -55,7 +53,7 @@ tree (((((Amad, Arub)e, Agra)d, Adig)c, Agre)b, Smic)a;
 bidirection Adig c, Agre b as x y phi=0.2,0.2
 ```
 
-This can be done by typing
+This can be done, for example, by typing
 ```bash
 cd bpp/A00
 echo 'tree (((((Amad, Arub)e, Agra)d, Adig)c, Agre)b, Smic)a;' > baobab-msci-defs.txt
@@ -75,7 +73,7 @@ You should obtain the following newick tree:
 
 For more information on the `--msci-create` option, see the [documentation](https://github.com/bpp/bpp/releases/download/v4.8.2/msci-create.pdf).
 
-To perform posterior inference, create a control file called `baobab.A00.msci.ctl` in `bpp/A00/` with the following content:
+To use this model, open the control file `baobab/A00/baobab.A00.msci.ctl` in a text editor and replace line 14 (second line below `species&tree`) with the above newick tree. The control file should look like this:
 
 ```
           seed =  -1
@@ -113,11 +111,12 @@ To perform posterior inference, create a control file called `baobab.A00.msci.ct
        nsample = 10000
 ```
 
-Then copy this to the two run directories:
+Then copy this control file to the two run directories:
 
 ```bash
-cp baobab.A00.msci.ctl r1
-cp baobab.A00.msci.ctl r2
+# copy control files to the right folders
+cp baobab/A00/baobab.A00.msci.ctl bpp/A00/r1
+cp baobab/A00/baobab.A00.msci.ctl bpp/A00/r2
 ```
 
 
@@ -498,7 +497,7 @@ chmod +x scatter-params.py
 
 Then run script on your two mcmc files:
 ```bash
-./scatter-params.py <mcmc1.txt> <mcmc2.txt>
+python3 scatter-params.py <mcmc1.txt> <mcmc2.txt>
 ```
 
 The script will produce three plots, one for thetas (`thetas.pdf`), one for taus (`taus.pdf`) and one for phis (`phis.pdf`).
@@ -537,7 +536,7 @@ The script requires `pandas` and `scipy`.
 
 Usage:
 ```
-./savage-dickey.py
+python3 savage-dickey.py
  usage: savage-dickey.py cutoff column beta_prior_a beta_prior_b mcmcfile
  example: savage-dickey.py 0.01 "phi_x<-w" 1 1 mcmc.model2.txt
 ```
@@ -551,7 +550,7 @@ where $\mathbf{P}(\phi)$ is the probability of the null region ${\phi :  \varphi
 
 First, try $\varepsilon = 0.01$:
 ```bash
-./savage-dickey.py 0.01 "phi:14<-13:x<-y" 1 1 r1/baobab-msci.mcmc.txt
+python3 savage-dickey.py 0.01 "phi:14<-13:x<-y" 1 1 r1/baobab-msci.mcmc.txt
 Cutoff: 0.01
 Prior: Beta(1.0,1.0)
 Parameter: phi:14<-13:x<-y
@@ -564,7 +563,7 @@ Bayes factor: 0.6134969325153375
 
 If we use a smaller threshold for the null set, $\varepsilon = 0.001$, we get:
 ```bash
-./savage-dickey.py 0.001 "phi:14<-13:x<-y" 1 1 r1/baobab-msci.mcmc.txt
+python3 savage-dickey.py 0.001 "phi:14<-13:x<-y" 1 1 r1/baobab-msci.mcmc.txt
 Cutoff: 0.001
 Prior: Beta(1.0,1.0)
 Parameter: phi:14<-13:x<-y
@@ -579,7 +578,7 @@ In both cases, the Bayes factor falls between 0.01 and 100, so the test is indet
 
 Similarly, we can test the other direction, `Adig` $\rightarrow$ `Agre`: 
 ```bash
-./savage-dickey.py 0.01 "phi:15<-12:y<-x" 1 1 r1/baobab-msci.mcmc.txt 
+python3 savage-dickey.py 0.01 "phi:15<-12:y<-x" 1 1 r1/baobab-msci.mcmc.txt 
 Cutoff: 0.01
 Prior: Beta(1.0,1.0)
 Parameter: phi:15<-12:y<-x
@@ -593,7 +592,7 @@ Bayes factor: inf
 ```
 
 ```bash
-./savage-dickey.py 0.001 "phi:15<-12:y<-x" 1 1 r1/baobab-msci.mcmc.txt
+python3 savage-dickey.py 0.001 "phi:15<-12:y<-x" 1 1 r1/baobab-msci.mcmc.txt
 Cutoff: 0.001
 Prior: Beta(1.0,1.0)
 Parameter: phi:15<-12:y<-x
