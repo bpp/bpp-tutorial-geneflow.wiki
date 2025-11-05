@@ -146,8 +146,8 @@ mkdir bootstrap
 cd bootstrap
 iqtree3 -s ../../filtered_alignments/locus_1.fasta.mafft.filtered -m GTR+G -pre T4iq -b 100
 
-#RAxML-ng command:
-raxml-ng --all --msa ../../filtered-alignments/locus_1.fasta.mafft.filtered --model GTR+G --bs-trees 100 -prefix T4
+# RAxML-ng command:
+# raxml-ng --all --msa ../../filtered-alignments/locus_1.fasta.mafft.filtered --model GTR+G --bs-trees 100 -prefix T4
 ```
 
 ### Additional output files when including bootstrap:
