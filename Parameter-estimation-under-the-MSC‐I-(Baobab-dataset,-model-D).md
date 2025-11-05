@@ -546,7 +546,7 @@ Let's test whether each of the estimated introgression probabilities is signific
 $$ B_{10,\varepsilon} = \frac{\mathbf{P}(\phi)}{\mathbf{P}(\phi | X)}
 $$
 
-where $\mathbf{P}(\phi)$ is the probability of the null region ${\phi :  \varphi_y < \varepsilon}$  under the prior distribution while $\mathbf{P}(\phi | X)$ is an analogous probability under the posterior distribution.
+where $\mathbf{P}(\phi)$ is the probability of the null region $\{\phi :  \varphi_y < \varepsilon\}$  under the prior distribution while $\mathbf{P}(\phi | X)$ is an analogous probability under the posterior distribution.
 
 First, try $\varepsilon = 0.01$:
 ```bash
