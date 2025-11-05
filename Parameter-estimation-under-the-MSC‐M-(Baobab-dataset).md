@@ -18,7 +18,7 @@ We will use the following folder structure:
 |   |-- baobab.map.txt
 |   `-- baobab.phy
 `-- bpp
-    `-- a00
+    `-- A00
         |-- r1
         |   `-- baobab.A00.msci.ctl
         `-- r2
@@ -31,7 +31,7 @@ See [this tutorial](Parameter-estimation-under-the-MSC‐I-(Baobab-dataset,-mode
 
 ## Control file
 
-In `bpp/a00/`, create a control file `baobab.A00.mscm.ctl` with the following content:
+In `bpp/A00/`, create a control file `baobab.A00.mscm.ctl` using your favourite text editor with the following content:
 
 ```
           seed =  -1
@@ -90,7 +90,7 @@ It is possible to specify different priors for different migration rates or to a
 
 ## Running BPP
 
-Check that the BPP control files in `bpp/a00/r1` and `bpp/a00/r2` point to the right PHYLIP (sequence alignment) and map files. They should have the following form:
+Make sure that the BPP control files in `bpp/A00/r1` and `bpp/A00/r2` point to the right PHYLIP (sequence alignment) and map files. They should have the following lines:
 
 ```
  seqfile = ../../../baobab/baobab.phy
