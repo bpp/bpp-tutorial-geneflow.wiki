@@ -44,12 +44,7 @@ Have a look at the data:
 less -S locus_1.fasta
 ```
 
-Have a look at the sequence data, for example:
-```sh
-less locus_1.fasta
-```
-
-You will notice that the sequences are not aligned! We need to align them first before doing phylogenetic inference.
+You will notice that the sequences are not aligned. We need to align them first before doing phylogenetic inference.
 
 ***
 
