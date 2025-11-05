@@ -96,7 +96,7 @@ Let's do a test run on a single alignment:
 This creates a filtered alignment. Have a look and see if it makes sense. Then remove this test file:
 
 ```
-rm test.fasta.filter
+rm test.fasta.filtered
 ```
 
 To see available options, type:
