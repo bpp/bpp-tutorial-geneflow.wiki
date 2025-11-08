@@ -10,5 +10,3 @@ BPP implements two models of gene flow:
 * [Parameter estimation under the MSC-M model](Parameter-estimation-under-the-MSC‐M-(Baobab-dataset))
 
 ## [Bayesian testing of gene flow](Hypothesis-testing-with-BPP#bayes-factor-approximation-with-the-savage-dickey-density-ratio)
-
-## [Parallelization and checkpointing](Parallelization-and-checkpointing)
