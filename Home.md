@@ -10,6 +10,8 @@
 
 ## [Species delimitation](Species-delimitation)
 
+## [Parallelization and checkpointing](Parallelization-and-checkpointing)
+
 ## BPP resources
 - Current [manual in PDF format](https://github.com/bpp/bpp/releases/download/v4.8.4/bpp4DOC.pdf) (v4.8.4)
 - Online [documentation](https://bpp.github.io/bpp-manual/)
