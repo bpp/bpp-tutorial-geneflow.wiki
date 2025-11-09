@@ -1,11 +1,30 @@
 We will use HHSD for species delimitation on a simulated dataset.
 
+### Installation
+
+`hhsd` is a pipeline for hierarchical heuristic species delimitation using genomic sequence data under the muiltispecies coalescent model.
+
+```bash
+git clone http://github.com/abacus-gene/hhsd
+cd hhsd
+
+# create a python virtual environment and use it
+python3 -m venv $HOME/hhsd
+source $HOME/hhsd/bin/activate
+
+# install
+pip install .
+
+# run:
+hhsd
+```
+
 ### Dataset
 We will use the following simulated dataset for the purpose of this tutorial.
 
 ```bash
 # create directory for the practical
-mkdir hhsd-practical
+mkdir -p hhsd-practical
 cd hhsd-practical
 
 # download and extract
