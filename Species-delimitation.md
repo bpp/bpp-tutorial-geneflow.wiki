@@ -1,7 +1,6 @@
 We will use HHSD for species delimitation on a simulated dataset.
 
-
-You can check the [BPP tutorial on species delimitation](https://github.com/bpp/bpp-tutorial/wiki).
+![alt](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/figs/xabcd.png)
 
 
 ### Merge algorithm
@@ -179,3 +178,6 @@ Number of species after iteration 1:  1
 All modifications rejected. Final delimitation reached.
 Quitting hhsd
 ```
+
+
+You can also check the [BPP tutorial on species delimitation](https://github.com/bpp/bpp-tutorial/wiki).
