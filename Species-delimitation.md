@@ -129,6 +129,8 @@ Quitting hhsd
 hhsd --cfile simulated_split_analysis.txt
 ```
 
+Compare the output of the program with the following output:
+
 ```
 < Checking control file arguments... >
  
