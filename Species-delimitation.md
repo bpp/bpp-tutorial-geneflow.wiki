@@ -3,6 +3,16 @@ We will use HHSD for species delimitation on a simulated dataset.
 ### Dataset
 We will use the following simulated dataset for the purpose of this tutorial.
 
+```bash
+# create directory for the practical
+mkdir hhsd-practical
+cd hhsd-practical
+
+# download and extract
+wget https://github.com/bpp/bpp-tutorial-geneflow/raw/refs/heads/main/data/xabcd-data.tar.gz
+tar zxvf xabcd-data.tar.gz
+```
+
 ![alt](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/figs/xabcd.png)
 
 In panel (a) we have an isolation-by-distance model in which populations A,B,C, and D represent geographical populations of the same species, while population X is a distinct species that split from and remains in complete isolation with population A.
