@@ -6,6 +6,8 @@ You can check the [BPP tutorial on species delimitation](https://github.com/bpp/
 
 ### Merge algorithm
 
+The merge algorithm is used to establish an empirical maximum bound for the number of species.
+
 ```bash
 hhsd --cfile simulated_merge_analysis.txt
 ```
@@ -124,6 +126,8 @@ Quitting hhsd
 ```
 
 ### Split algorithm
+
+The split algorithm is used to establish an empirical minimu bound for the number of species.
 
 ```bash
 hhsd --cfile simulated_split_analysis.txt
