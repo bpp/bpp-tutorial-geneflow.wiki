@@ -122,3 +122,54 @@ Number of species after iteration 3:  2
 All modifications rejected. Final delimitation reached.
 Quitting hhsd
 ```
+
+### Split algorithm
+
+```bash
+hhsd --cfile simulated_split_analysis.txt
+```
+
+```
+< Checking control file arguments... >
+ 
+filepath for output direcectory inferred to be:
+        /home/xflouris/GIT/hhsd/examples/simulated_xabcd/res_sim_split
+filepath for seqfile inferred to be:
+        /home/xflouris/GIT/hhsd/examples/simulated_xabcd/sequences.txt
+filepath for Imapfile inferred to be:
+        /home/xflouris/GIT/hhsd/examples/simulated_xabcd/starting_imap.txt
+ 
+ 
+< Analysis started >
+ 
+> Starting state of split analysis
+ 
+Number of species in starting delimitation:  1
+'XABCD'
+ 
+--XABCD
+ 
+<<< Iteration 1 >>>
+ 
+> Finished BPP run                             
+ 
+> Estimated tau and theta parameters:
+ 
+          theta  2.5% HPD  97.5% HPD       tau  2.5% HPD  97.5% HPD
+X      0.009893  0.008555   0.011254                               
+ABCD   0.044186  0.041158   0.047182                               
+XABCD  0.036549  0.032354   0.041046  0.010257  0.009491   0.011007
+                                                                                                  
+> Proposal results:
+ 
+node 1  GDI 1  2.5% HPD  97.5% HPD node 2  GDI 2  2.5% HPD  97.5% HPD  split accepted?
+     X   0.87      0.84       0.91   ABCD   0.37      0.35        0.4            False
+ 
+Number of species after iteration 1:  1
+'XABCD'
+ 
+--XABCD
+ 
+All modifications rejected. Final delimitation reached.
+Quitting hhsd
+```
