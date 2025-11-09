@@ -1,5 +1,118 @@
-What are species and how to delimit them?
+We will use HHSD for species delimitation on a simulated dataset.
 
-_Under construction_
 
 You can check the [BPP tutorial on species delimitation](https://github.com/bpp/bpp-tutorial/wiki).
+
+```
+(hhsd) zeus ~/GIT/hhsd/examples/simulated_xabcd $ hhsd --cfile simulated_merge_analysis.txt 
+ 
+< Checking control file arguments... >
+ 
+filepath for output direcectory inferred to be:
+        /home/xflouris/GIT/hhsd/examples/simulated_xabcd/res_sim_merge
+filepath for seqfile inferred to be:
+        /home/xflouris/GIT/hhsd/examples/simulated_xabcd/sequences.txt
+filepath for Imapfile inferred to be:
+        /home/xflouris/GIT/hhsd/examples/simulated_xabcd/starting_imap.txt
+ 
+ 
+< Analysis started >
+ 
+> Starting state of merge analysis
+ 
+Number of species in starting delimitation:  5
+'X', 'A', 'B', 'C', 'D'
+ 
+   /-X
+  |
+--|      /-A
+  |   /-|
+  |  |   \-B
+   \-|
+     |   /-C
+      \-|
+         \-D
+ 
+<<< Iteration 1 >>>
+ 
+> Finished BPP run                             
+ 
+> Estimated tau and theta parameters:
+ 
+          theta  2.5% HPD  97.5% HPD       tau  2.5% HPD  97.5% HPD
+X      0.009861  0.008557   0.011247                               
+A      0.013857  0.006546   0.022701                               
+B      0.020490  0.008039   0.037940                               
+C      0.021628  0.007307   0.040693                               
+D      0.026472  0.008322   0.052707                               
+XABCD  0.036778  0.032467   0.041222  0.010169  0.009402   0.010927
+ABCD   0.043263  0.039679   0.046988  0.000685  0.000537   0.000826
+AB     0.012888  0.006416   0.019730  0.000336  0.000172   0.000498
+CD     0.020391  0.008676   0.032593  0.000297  0.000095   0.000493
+                                                                                                  
+> Proposal results:
+ 
+node 1  GDI 1  2.5% HPD  97.5% HPD node 2  GDI 2  2.5% HPD  97.5% HPD  merge accepted?
+     A   0.05      0.02       0.08      B   0.04      0.01       0.06             True
+     C   0.03      0.01       0.05      D   0.03      0.00       0.05             True
+ 
+Number of species after iteration 1:  3
+'X', 'AB', 'CD'
+ 
+   /-X
+--|
+  |   /-AB
+   \-|
+      \-CD
+ 
+<<< Iteration 2 >>>
+ 
+> Finished BPP run                             
+ 
+> Estimated tau and theta parameters:
+ 
+          theta  2.5% HPD  97.5% HPD       tau  2.5% HPD  97.5% HPD
+X      0.009867  0.008533   0.011227                               
+AB     0.019410  0.014721   0.024317                               
+CD     0.028544  0.020744   0.036846                               
+XABCD  0.036795  0.032381   0.041186  0.010181  0.009446    0.01094
+ABCD   0.042878  0.039300   0.046532  0.000689  0.000531    0.00085
+                                                                                                  
+> Proposal results:
+ 
+node 1  GDI 1  2.5% HPD  97.5% HPD node 2  GDI 2  2.5% HPD  97.5% HPD  merge accepted?
+    AB   0.07      0.05       0.08     CD   0.05      0.03       0.06             True
+ 
+Number of species after iteration 2:  2
+'X', 'ABCD'
+ 
+   /-X
+--|
+   \-ABCD
+ 
+<<< Iteration 3 >>>
+ 
+> Finished BPP run                             
+ 
+> Estimated tau and theta parameters:
+ 
+          theta  2.5% HPD  97.5% HPD       tau  2.5% HPD  97.5% HPD
+X      0.009878  0.008545   0.011248                               
+ABCD   0.044190  0.041126   0.047163                               
+XABCD  0.036586  0.032283   0.040968  0.010236  0.009497   0.010988
+                                                                                                  
+> Proposal results:
+ 
+node 1  GDI 1  2.5% HPD  97.5% HPD node 2  GDI 2  2.5% HPD  97.5% HPD  merge accepted?
+     X   0.87      0.84       0.91   ABCD   0.37      0.34        0.4            False
+ 
+Number of species after iteration 3:  2
+'X', 'ABCD'
+ 
+   /-X
+--|
+   \-ABCD
+ 
+All modifications rejected. Final delimitation reached.
+Quitting hhsd
+```
