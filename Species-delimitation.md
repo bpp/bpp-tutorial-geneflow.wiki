@@ -3,9 +3,15 @@ We will use HHSD for species delimitation on a simulated dataset.
 
 You can check the [BPP tutorial on species delimitation](https://github.com/bpp/bpp-tutorial/wiki).
 
+
+### Merge algorithm
+
+```bash
+hhsd --cfile simulated_merge_analysis.txt
 ```
-(hhsd) zeus ~/GIT/hhsd/examples/simulated_xabcd $ hhsd --cfile simulated_merge_analysis.txt 
- 
+
+Compare the output of the program with the following output:
+```
 < Checking control file arguments... >
  
 filepath for output direcectory inferred to be:
