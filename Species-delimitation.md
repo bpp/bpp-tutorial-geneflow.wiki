@@ -5,10 +5,15 @@ We will use the following simulated dataset for the purpose of this tutorial.
 
 ![alt](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/figs/xabcd.png)
 
-In (a) we have an isolation-by-distance model in which populations A,B,C, and D represent geographical populations of the same species, while population X is a distinct species that split from and remains in complete isolation with population A.
+In panel (a) we have an isolation-by-distance model in which populations A,B,C, and D represent geographical populations of the same species, while population X is a distinct species that split from and remains in complete isolation with population A.
 The model was used to simulate multilocus sequence data. The parameters used are:
-
 $\tau_{XABCD} = 0.04$, $\tau_{XABC} = 0.03$, $\tau_{XAB} = 0.02$, and $\tau_{XA} = 0.01$ for divergence times, and $\theta = 0.01$ for all populations, with $M=Nm=2$ between any 2 adjacent populations of the species ABCD.
+
+Panel (b) shows an incorrect species delimitation and phylogeny produced in Bayesian model selection using BPP under the MSC model assuming no gene flow, with every node receiving 100% posterior support.
+
+Panel (c) shows the output from the HHSD pipeline applying the **merge algorithm** under the MSC model to the simulated data. The species tree of panel (b) is used as the guide tree (initial delimitation). A merge is accepted if either $gdi_A$ or $gdi_B$ is $< 0.2$. The algorithm recognizes 2 species: X and ABCD.
+
+Panel (d) shows the output from the **split algorithm**. A split is accepted if both $gdi_A$ and $gdi_B$ are $>0.5$ and at least one of them is $>0.7$. The algorithm infers 1 species (XABCD).
 
 ### Merge algorithm
 
