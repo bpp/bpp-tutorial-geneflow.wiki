@@ -1,7 +1,14 @@
 We will use HHSD for species delimitation on a simulated dataset.
 
+### Dataset
+We will use the following simulated dataset for the purpose of this tutorial.
+
 ![alt](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/figs/xabcd.png)
 
+In (a) we have an isolation-by-distance model in which populations A,B,C, and D represent geographical populations of the same species, while population X is a distinct species that split from and remains in complete isolation with population A.
+The model was used to simulate multilocus sequence data. The parameters used are:
+
+$ \tau_{XABCD} = 0.04$, $\tau_{XABC} = 0.03$, $\tau_{XAB} = 0.02$, and $\tau_{XA} = 0.01$ for divergence times, and $\theta = 0.01$ for all populations, with $M=Nm=2$ between any 2 adjacent populations of the species ABCD.
 
 ### Merge algorithm
 
