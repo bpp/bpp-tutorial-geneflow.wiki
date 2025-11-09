@@ -21,7 +21,7 @@ hhsd
 **Note:** We need to run the command
 ```bash
 source $HOME/hhsd/bin/activate
-```bash
+```
 every time we open a new terminal, or alternatively add it to `.bashrc`
 
 ### Dataset
