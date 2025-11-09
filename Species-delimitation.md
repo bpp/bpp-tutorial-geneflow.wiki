@@ -18,6 +18,11 @@ pip install .
 # run:
 hhsd
 ```
+**Note:** We need to run the command
+```bash
+source $HOME/hhsd/bin/activate
+```bash
+every time we open a new terminal, or alternatively add it to `.bashrc`
 
 ### Dataset
 We will use the following simulated dataset for the purpose of this tutorial.
